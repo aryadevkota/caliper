@@ -21,6 +21,8 @@ from caliper.guardrails import (
     wrap_untrusted_query,
 )
 from caliper.hardware_db import get_machine, list_all_machines
+from caliper.events import ActivityTrace, AgentCancelled, checkpoint, announce
+from caliper.providers import ollama_available, ollama_client, gemini_client
 from caliper.mechanics import diagnose_stitch_defect as diagnose_defect_engine
 from caliper.tools import (
     OLLAMA_TOOLS,
@@ -419,6 +421,7 @@ class CaliperAgent:
         current_dials: Optional[Dict[str, Any]] = None,
     ) -> AgentResult:
         """Executes the agent for a given sewing calibration or diagnostic goal."""
+        checkpoint()
         q = goal.strip() if goal else ""
         if not q:
             return AgentResult(
@@ -504,24 +507,39 @@ class CaliperAgent:
         if provider_to_use == "gemini":
             try:
                 return self._run_gemini(q, defect_mode, safety_mode, machine_override, history=history, current_dials=current_dials)
+            except AgentCancelled:
+                raise
             except Exception as e:
+                checkpoint()
                 # Fallback to local Ollama or Deterministic Engine
                 ollama_avail = self._check_ollama_available()
                 if ollama_avail:
                     try:
                         return self._run_ollama(q, defect_mode, safety_mode, machine_override, history=history, current_dials=current_dials)
+                    except AgentCancelled:
+                        raise
                     except Exception:
-                        pass
-                return self._run_deterministic(q, defect_mode, safety_mode, machine_override, fallback_reason="Gemini unavailable", history=history, current_dials=current_dials)
+                        checkpoint()
+                return self._offline_after_failure(q, defect_mode, safety_mode, machine_override, "Gemini unavailable", history, current_dials)
 
         elif provider_to_use == "ollama":
             try:
                 return self._run_ollama(q, defect_mode, safety_mode, machine_override, history=history, current_dials=current_dials)
+            except AgentCancelled:
+                raise
             except Exception as e:
-                return self._run_deterministic(q, defect_mode, safety_mode, machine_override, fallback_reason="Ollama unavailable", history=history, current_dials=current_dials)
+                checkpoint()
+                return self._offline_after_failure(q, defect_mode, safety_mode, machine_override, "Ollama unavailable", history, current_dials)
 
         else:
             return self._run_deterministic(q, defect_mode, safety_mode, machine_override, history=history, current_dials=current_dials)
+
+    def _offline_after_failure(self, goal, defect_mode, safety_mode, machine_override, reason, history, current_dials):
+        result = self._run_deterministic(goal, defect_mode, safety_mode, machine_override,
+            fallback_reason=reason, history=history, current_dials=current_dials)
+        if result.stopped_reason == "completed":
+            result.stopped_reason = f"fallback_executed ({reason})"
+        return result
 
     def _resolve_provider(self) -> str:
         """Determines the active provider based on environment and availability."""
@@ -545,13 +563,7 @@ class CaliperAgent:
 
     def _check_ollama_available(self) -> bool:
         """Verifies if local Ollama daemon is reachable on localhost:11434."""
-        try:
-            import urllib.request
-            req = urllib.request.Request("http://localhost:11434/api/tags", headers={"User-Agent": "CaliperAgent"})
-            with urllib.request.urlopen(req, timeout=1.5) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return ollama_available()
 
     def _find_machine_in_query(self, query: str, override: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """Matches a sewing machine from query tokens or database lookup."""
@@ -727,12 +739,12 @@ class CaliperAgent:
         history: Optional[List[Dict[str, str]]] = None,
         current_dials: Optional[Dict[str, Any]] = None,
     ) -> AgentResult:
-        import ollama
+        client = ollama_client()
 
         # Model selection: prefer llama3.1:latest, then qwen2.5:0.5b
         model_name = self.model or DEFAULT_OLLAMA_MODEL
 
-        trace: List[Dict[str, Any]] = []
+        trace: List[Dict[str, Any]] = ActivityTrace()
         dials_line = self._format_dials_context(current_dials)
         isolated_goal = f"{dials_line}\n{wrap_untrusted_query(goal)}" if dials_line else wrap_untrusted_query(goal)
         messages: List[Dict[str, Any]] = [
@@ -758,7 +770,8 @@ class CaliperAgent:
             machine_context = matched_machine
 
         for step in range(1, self.max_steps + 1):
-            resp = ollama.chat(
+            checkpoint()
+            resp = client.chat(
                 model=model_name,
                 messages=messages,
                 tools=OLLAMA_TOOLS,
@@ -793,6 +806,8 @@ class CaliperAgent:
                 thought = msg.content if msg.content else f"Calling tool {tool_name} to fulfill user request."
 
                 # Tool guardrail validation
+                checkpoint()
+                announce(tool_name, "running")
                 valid, err_msg = validate_tool_call(tool_name, tool_args)
                 if not valid:
                     observation = err_msg
@@ -867,14 +882,12 @@ class CaliperAgent:
         history: Optional[List[Dict[str, str]]] = None,
         current_dials: Optional[Dict[str, Any]] = None,
     ) -> AgentResult:
-        from google import genai
         from google.genai import types
 
-        api_key = self.api_key or os.environ.get("GEMINI_API_KEY")
-        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20000)) if api_key else genai.Client(http_options=types.HttpOptions(timeout=20000))
+        client = gemini_client(self.api_key)
         model_name = self.model or DEFAULT_GEMINI_MODEL
 
-        trace: List[Dict[str, Any]] = []
+        trace: List[Dict[str, Any]] = ActivityTrace()
         stopped_reason = "completed"
         machine_context: Dict[str, Any] = {}
 
@@ -904,6 +917,7 @@ class CaliperAgent:
                 temperature=0.2,
             )
 
+            checkpoint()
             resp = client.models.generate_content(
                 model=model_name,
                 contents=contents,
@@ -940,6 +954,8 @@ class CaliperAgent:
                 thought = f"Invoking tool {tool_name} to compute precise physical calibration parameters."
 
                 # Tool guardrail validation
+                checkpoint()
+                announce(tool_name, "running")
                 valid, err_msg = validate_tool_call(tool_name, tool_args)
                 if not valid:
                     observation = err_msg
@@ -1015,15 +1031,29 @@ class CaliperAgent:
         the real tools, and outputting the formatted response and trace so that
         the agent NEVER fails even without internet or when offline.
         """
-        trace: List[Dict[str, Any]] = []
+        trace: List[Dict[str, Any]] = ActivityTrace()
         if re.search(r"\b(scrap test looks good|test stitch looks good)\b", goal, re.I):
             return AgentResult(provider="deterministic", final_answer="Glad the scrap test worked. Keep the setup as a starting point and retest when fabric or layers change.")
         if re.search(r"\b(pattern|draft|yardage|circle skirt)\b", goal, re.I):
-            return AgentResult(provider="deterministic", stopped_reason="needs_clarification", final_answer="Pattern drafting and yardage conversations need the AI connection. You can use the measurement form to draft a circle skirt without AI.")
+            from caliper.offline_studio import parse_studio_request
+            parsed = parse_studio_request(goal)
+            if parsed:
+                name, args = parsed
+                valid, _ = validate_tool_call(name, args)
+                if valid:
+                    try:
+                        announce(name, "running")
+                        obs = TOOLS[name](**args)
+                        trace.append({"step": 1, "tool_name": name, "tool_args": args, "observation": obs, "thought": "Run explicit measurement tool", "answer": None})
+                        return AgentResult(provider="deterministic", final_answer="Here is the calculated sewing reference. Review the measurements and limitations before cutting.", trace=trace)
+                    except (ValueError, TypeError):
+                        pass
+            return AgentResult(provider="deterministic", stopped_reason="needs_clarification", final_answer="Please provide all measurements and units. Use the pattern or yardage form to calculate without guessing.")
         if re.search(r"\b(swatchbook|fabric guide)\b", goal, re.I):
             from caliper.studio import lookup_fabric
             obs = lookup_fabric(goal)
-            return AgentResult(provider="deterministic", final_answer="Here is the local fabric reference.", trace=[{"step":1,"tool_name":"lookup_fabric","tool_args":{},"observation":obs}])
+            trace.append({"step":1,"tool_name":"lookup_fabric","tool_args":{},"observation":obs})
+            return AgentResult(provider="deterministic", final_answer="Here is the local fabric reference.", trace=trace)
 
         # Multi-Turn Context Synthesis: Merge prior user turns with current goal ONLY when
         # immediately preceding assistant turn was a clarifying question (or part of active defect/calibration thread)

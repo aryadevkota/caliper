@@ -3,12 +3,13 @@ services:
     name: caliper-atelier
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: bash scripts/render-build.sh
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /api/machines
+    healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.11
+      - key: NODE_VERSION
+        value: 22.16.0
       - key: GEMINI_API_KEY
         sync: false
-

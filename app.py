@@ -1,314 +1,306 @@
-"""
-Caliper: Universal Sewing Machine Setup & Calibration Agent
-Localhost Web Application (FastAPI & Uvicorn)
-
-Milestone I Working Prototype
-Aesthetic Craft-Inspired Atelier UI with Tactile Rotary Dials & Rolling Yarn Loader
-"""
-
-import os
-import sys
+"""Caliper HTTP boundary: typed sewing results, bounded execution and streamed activity."""
+from __future__ import annotations
+import asyncio
 import json
+import logging
 import math
+import os
 import re
-from typing import Optional, Dict, Any, List
-from pydantic import BaseModel
-from fastapi import FastAPI, Request
-from caliper.studio import draft_pattern, lookup_fabric, estimate_yardage
+import threading
+import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from queue import Empty, Queue
+from typing import Any, Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
-from fastapi.templating import Jinja2Templates
-import uvicorn
-
-try:
-    from dotenv import load_dotenv
-    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
-except ImportError:
-    pass
-
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, ValidationError
+from dotenv import load_dotenv
 from caliper.hardware_db import list_all_machines, get_machine, load_machines
-from caliper.agent import run_agent, extract_dial_settings
-from caliper.guardrails import evaluate_input, MAX_INPUT_LENGTH
+from caliper.agent import run_agent
+from caliper.guardrails import evaluate_input, MAX_INPUT_LENGTH, sanitize_output
+from caliper.contracts import DialProposal, ToolText, Safety, Artifact, artifact_adapter
+from caliper.events import activity_sink, cancel_event, checkpoint, AgentCancelled
+from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric
+from caliper.tools import TOOLS, verify_safety_constraints
 
-# Pre-load the 50-machine hardware database
+BASE = Path(__file__).resolve().parent
+load_dotenv(BASE / '.env')
 load_machines()
+app = FastAPI(title='Caliper Sewing Companion', version='2.0.0')
+app.mount('/static', StaticFiles(directory=BASE/'static'), name='static')
+log = logging.getLogger('caliper.api')
 
-app = FastAPI(title="Caliper: Sewing Machine Calibration Companion")
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_request: Request, _exc: RequestValidationError):
+    # Pydantic's default error detail can echo request inputs, including keys.
+    return JSONResponse(status_code=422, content={'error':'Invalid request fields or measurements.'})
 
-# Mount static directory
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-STATIC_DIR = os.path.join(BASE_DIR, "static")
-ASSETS_DIR = os.path.join(BASE_DIR, "assets")
-TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+class RequestModel(BaseModel):
+    model_config = ConfigDict(extra='forbid')
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+class Turn(RequestModel):
+    role: Literal['user','assistant']
+    content: str = Field(max_length=8000)
 
-templates = Jinja2Templates(directory=TEMPLATES_DIR)
+class CalibrateRequest(RequestModel):
+    message: str = Field(max_length=12000)
+    machine_id: str | None = Field(default='brother_sm3701', max_length=160)
+    provider: str | None = Field(default='auto', max_length=40)
+    api_key: str | None = Field(default='', max_length=400)
+    history: list[Turn] | None = Field(default_factory=list, max_length=6)
+    current_dials: dict[str, Any] | None = None
 
-class CalibrateRequest(BaseModel):
-    message: str
-    machine_id: Optional[str] = "brother_sm3701"
-    provider: Optional[str] = "auto"
-    api_key: Optional[str] = ""
-    history: Optional[List[Dict[str, str]]] = []
-    current_dials: Optional[Dict[str, Any]] = None
+class PatternRequest(RequestModel):
+    waist: FiniteFloat
+    length: FiniteFloat
+    fullness: Literal['quarter','half','full']
+    ease: FiniteFloat
+    seam_allowance: FiniteFloat
+    hem_allowance: FiniteFloat
+    unit: Literal['cm','in']
 
-@app.get("/assets/caliper_logo.png")
-async def get_logo():
-    logo_path = os.path.join(ASSETS_DIR, "caliper_logo.png")
-    if os.path.exists(logo_path):
-        return FileResponse(logo_path, media_type="image/png")
-    return JSONResponse(status_code=404, content={"error": "Logo not found"})
+class YardageRequest(RequestModel):
+    pattern_width: FiniteFloat
+    pattern_height: FiniteFloat
+    fabric_width: FiniteFloat
+    pieces: int = Field(ge=1,le=20,strict=True)
+    unit: Literal['cm','in']
 
-@app.get("/assets/caliper_logo.svg")
-async def get_logo_svg():
-    logo_path = os.path.join(ASSETS_DIR, "caliper_logo.svg")
-    if os.path.exists(logo_path):
-        return FileResponse(logo_path, media_type="image/svg+xml")
-    return JSONResponse(status_code=404, content={"error": "Logo not found"})
+class FabricRequest(RequestModel):
+    fabric: str = Field(min_length=1,max_length=100)
 
-INDEX_FILE = os.path.join(TEMPLATES_DIR, "index.html")
+class AgentResponse(BaseModel):
+    final_answer: str
+    trace: list[dict[str, Any]]
+    dials: DialProposal | None
+    safety: Safety
+    stopped_reason: str
+    machine_specs: dict[str, Any]
+    provider: str
+    artifacts: list[Artifact]
 
-@app.get("/", response_class=HTMLResponse)
-async def serve_index():
-    with open(INDEX_FILE, "r", encoding="utf-8") as f:
-        return HTMLResponse(content=f.read())
+@app.get('/assets/caliper_logo.svg')
+def logo_svg():
+    return FileResponse(BASE/'assets/caliper_logo.svg', media_type='image/svg+xml')
 
-@app.get("/api/machines")
-async def get_all_machines():
-    """Return all 50 verified sewing machine hardware profiles."""
-    machines = list_all_machines()
-    return {"count": len(machines), "machines": machines}
+@app.get('/assets/caliper_logo.png')
+def logo_png():
+    return FileResponse(BASE/'assets/caliper_logo.png', media_type='image/png')
 
-@app.get("/api/machine/{machine_id}")
-async def get_machine_specs(machine_id: str):
-    """Return hardware specifications for a specific sewing machine."""
-    specs = get_machine(machine_id)
-    if not specs:
-        return JSONResponse(status_code=404, content={"error": f"Machine '{machine_id}' not found"})
+@app.get('/', response_class=HTMLResponse)
+def serve_index():
+    built = BASE/'static/app/index.html'
+    if built.is_file():
+        return FileResponse(built, headers={'Cache-Control':'no-cache'})
+    return HTMLResponse('<h1>Caliper frontend has not been built</h1><p>Run npm ci --prefix frontend and npm run build --prefix frontend, then reload.</p>', status_code=503)
+
+@app.get('/api/health')
+def health():
+    return {'status':'ok','frontend_built':(BASE/'static/app/index.html').is_file(),
+            'commit':os.getenv('RENDER_GIT_COMMIT','local'),'machines':len(list_all_machines())}
+
+@app.get('/api/machines')
+def machines():
+    records=list_all_machines()
+    return {'count':len(records),'machines':records}
+
+@app.get('/api/machine/{machine_id}')
+def machine(machine_id: str):
+    specs=get_machine(machine_id)
+    if not specs or specs['machine_id']!=machine_id:
+        raise HTTPException(404,'Machine not found')
     return specs
 
-@app.post("/api/calibrate")
-def run_calibration(req: CalibrateRequest):
-    """Run Caliper Agent with multi-provider routing and return reasoning trace + dial values."""
-    query = req.message.strip()
-    if not query:
-        return JSONResponse(status_code=400, content={"error": "Message cannot be empty"})
+@app.get('/api/providers')
+def providers():
+    return {'gemini_configured':bool(os.getenv('GEMINI_API_KEY')),
+            'local_ollama':not bool(os.getenv('RENDER'))}
 
-    if req.history and (len(req.history) > 6 or any(t.get("role") not in ("user", "assistant") or len(t.get("content", "")) > 8000 for t in req.history)):
-        return JSONResponse(status_code=400, content={"error":"Invalid conversation history"})
-    if req.current_dials:
-        req.current_dials = {k:v for k,v in req.current_dials.items() if k in ("tension","length","width","stitch_length","stitch_width") and type(v) in (int,float) and math.isfinite(v) and 0 <= v <= 20}
-    # Attach machine context if not in query
-    specs = get_machine(req.machine_id or "brother_sm3701") or {}
-    if not specs or specs.get("machine_id") != (req.machine_id or "brother_sm3701"):
-        return JSONResponse(status_code=400, content={"error":"Select a supported machine."})
-    machine_name = f"{specs.get('brand', '')} {specs.get('model_name', '')}".strip()
 
-    # Pre-flight input evaluation on raw query and history user turns BEFORE appending machine context
-    guardrail_decision = evaluate_input(query)
-    if guardrail_decision.allowed and req.history:
-        for turn in req.history:
-            if isinstance(turn, dict) and turn.get("role") == "user":
-                h_content = (turn.get("content") or "").strip()
-                if h_content:
-                    h_dec = evaluate_input(h_content)
-                    if not h_dec.allowed:
-                        guardrail_decision = h_dec
-                        break
-    if not guardrail_decision.allowed:
-        dials = {
-            "tension": specs.get("tension_default", 4.0),
-            "stitch_length": 2.5,
-            "stitch_width": 0.0,
-            "needle": "Default / Baseline",
-            "foot": "Standard Presser Foot",
-            "stitch_type": "Straight",
-        }
-        safety = {
-            "severity": "WARNING",
-            "message": "Request blocked by Caliper security & safety guardrails.",
-        }
-        return {
-            "final_answer": guardrail_decision.refusal_message,
-            "trace": [{
-                "step": 1,
-                "thought": f"Guardrail intercepted {guardrail_decision.category}: {guardrail_decision.reason}",
-                "tool_name": "guardrail_check",
-                "tool_args": {"category": guardrail_decision.category},
-                "observation": "BLOCKED",
-                "answer": guardrail_decision.refusal_message,
-            }],
-            "dials": None,
-            "safety": safety,
-            "stopped_reason": "blocked_by_guardrail",
-            "machine_specs": specs,
-            "provider": "none",
-            "artifacts": [],
-        }
+def _safe_activity(trace):
+    # Public API reports tool identity/status, not raw chain-of-thought or arguments.
+    result=[]
+    for item in trace:
+        name=item.get('tool_name')
+        if name not in TOOLS and name!='guardrail_check': continue
+        obs=str(item.get('observation') or '')
+        status='rejected' if name=='guardrail_check' or obs.startswith(('SECURITY BLOCKED','Invalid or missing','Expected ')) else 'failed' if obs.startswith(('ERROR','MachineNotFound')) else 'completed'
+        result.append({'step':len(result)+1,'tool_name':name,'status':status})
+    return result
 
-    # Safely attach machine context if not already in query without exceeding MAX_INPUT_LENGTH
-    brand_keywords = ["brother", "singer", "janome", "juki", "bernette", "baby lock"]
-    machine_suffix = f" on my {machine_name}" if machine_name else ""
-    if machine_suffix and not any(k in query.lower() for k in brand_keywords):
-        if len(query) + len(machine_suffix) <= MAX_INPUT_LENGTH:
-            query_with_context = f"{query}{machine_suffix}"
-        else:
-            query_with_context = query
-    else:
-        query_with_context = query
 
-    # Provider and model resolution
-    engine_provider = "auto"
-    engine_model = None
-
-    p = (req.provider or "auto").lower()
-    if "gemini" in p:
-        engine_provider = "gemini"
-    elif "deterministic" in p:
-        engine_provider = "deterministic"
-    elif "llama" in p:
-        engine_provider = "ollama"
-        engine_model = "llama3.1:latest"
-    elif "qwen" in p:
-        engine_provider = "ollama"
-        engine_model = "qwen2.5:0.5b"
-    else:
-        engine_provider = "auto"
-
-    api_key_clean = req.api_key.strip() if req.api_key and req.api_key.strip() else None
-
-    # Execute Caliper Agent with strict MAX_STEPS = 6 guard and clean api_key
-    result = run_agent(
-        goal=query_with_context,
-        provider=engine_provider,
-        model=engine_model,
-        max_steps=6,
-        machine_override=req.machine_id,
-        api_key=api_key_clean,
-        history=req.history,
-        current_dials=req.current_dials,
-    )
-
-    # Intercept guardrail rejections with safe baseline dials and warning status
-    if result.stopped_reason == "blocked_by_guardrail":
-        dials = {
-            "tension": specs.get("tension_default", 4.0),
-            "stitch_length": 2.5,
-            "stitch_width": 0.0,
-            "needle": "Default / Baseline",
-            "foot": "Standard Presser Foot",
-            "stitch_type": "Straight",
-        }
-        safety = {
-            "severity": "WARNING",
-            "message": "Request blocked by Caliper security & safety guardrails.",
-        }
-        return {
-            "final_answer": result.final_answer,
-            "trace": result.trace,
-            "dials": None,
-            "safety": safety,
-            "stopped_reason": result.stopped_reason,
-            "machine_specs": specs,
-            "provider": "none",
-            "artifacts": [],
-        }
-
-    # If clarifying question needed, preserve current dial positions
-    if result.stopped_reason == "needs_clarification":
-        curr = req.current_dials or {}
-        dials = {
-            "tension": curr.get("tension") if curr.get("tension") is not None else specs.get("tension_default", 4.0),
-            "stitch_length": curr.get("length") if curr.get("length") is not None else curr.get("stitch_length", 2.5),
-            "stitch_width": curr.get("width") if curr.get("width") is not None else curr.get("stitch_width", 0.0),
-            "needle": curr.get("needle") or "Current Needle",
-            "foot": curr.get("foot") or "Current Presser Foot",
-            "stitch_type": curr.get("stitch_type") or "Current Stitch",
-        }
-        safety = {
-            "severity": "UNVERIFIED",
-            "message": "Awaiting fabric and setup clarification before adjusting dials.",
-        }
-        return {
-            "final_answer": result.final_answer,
-            "trace": result.trace,
-            "dials": None,
-            "safety": safety,
-            "stopped_reason": result.stopped_reason,
-            "machine_specs": specs,
-            "provider": result.provider,
-            "artifacts": [],
-        }
-
-    # Only tool observations, never generated prose, drive proposed settings.
-    proposals = [step for step in result.trace if step.get("tool_name") in ("calculate_fabric_calibration", "diagnose_stitch_defect") and str(step.get("observation", "")).startswith(("CALIBRATION RECOMMENDATIONS", "DEFECT DIAGNOSTIC"))]
-    # Restrict parsing to canonical tool output fields, not echoed user text or narrative.
-    canonical = "\n".join(line for line in str(proposals[-1]["observation"]).splitlines() if re.match(r"^- (Upper Tension Dial|Stitch Length|Stitch Width|Stitch Type|Needle Recommendation|Presser Foot):", line)) if proposals else ""
-    dials = extract_dial_settings(canonical) if canonical else None
-    if result.stopped_reason not in ("completed",) and not result.stopped_reason.startswith("fallback_executed"):
-        dials = None
-    selected = result.machine_context or specs
-    if proposals:
-        named = proposals[-1].get("tool_args",{}).get("machine_query")
-        matched = get_machine(named) if named else None
-        if not matched or matched.get("machine_id") != selected.get("machine_id"):
-            dials = None
-    if dials:
-        for field, low, high in (("tension","tension_min","tension_max"),("stitch_length","stitch_length_min_mm","stitch_length_max_mm"),("stitch_width","stitch_width_min_mm","stitch_width_max_mm")):
-            val = dials.get(field)
-            if val is None or not selected.get(low,0) <= val <= selected.get(high,0):
-                dials = None
-                break
-    safety = {"severity":"UNVERIFIED", "message":"Recommendations are starting points; test on matching scrap fabric."}
-    for step in result.trace:
-        obs = str(step.get("observation") or "")
-        if "[CRITICAL]" in obs:
-            safety = {"severity":"CRITICAL","message":"Stop and resolve the reported hazard before sewing."}
-            dials = None
-            break
-        if "[WARNING]" in obs:
-            safety = {"severity":"WARNING","message":"Review the reported compatibility warning before sewing."}
-            dials = None
-    artifacts = []
-    for step in result.trace:
-        if step.get("tool_name") in ("draft_pattern","lookup_fabric","estimate_yardage"):
-            try:
-                artifact = json.loads(step["observation"])
-                if isinstance(artifact, dict) and artifact.get("kind") in ("pattern","fabric","yardage"):
-                    artifacts.append(artifact)
-            except (ValueError, TypeError, KeyError):
-                pass
-    from caliper.guardrails import sanitize_output
-    def scrub(value):
-        if isinstance(value, str):
-            value = sanitize_output(value)
-            for secret in (api_key_clean, os.environ.get("GEMINI_API_KEY")):
-                if secret: value = value.replace(secret, "[REDACTED]")
-        elif isinstance(value, list): value = [scrub(v) for v in value]
-        elif isinstance(value, dict): value = {k:scrub(v) for k,v in value.items()}
+def _scrub(value, secrets):
+    if isinstance(value,str):
+        value=sanitize_output(value)
+        for secret in secrets:
+            if secret: value=value.replace(secret,'[REDACTED]')
         return value
-    return scrub({"final_answer":result.final_answer,"trace":result.trace,"dials":dials,"safety":safety,"stopped_reason":result.stopped_reason,"machine_specs":selected,"provider":result.provider,"artifacts":artifacts})
+    if isinstance(value, list): return [_scrub(v,secrets) for v in value]
+    if isinstance(value,dict): return {k:_scrub(v,secrets) for k,v in value.items()}
+    return value
 
-class PatternRequest(BaseModel):
-    waist: float
-    length: float
-    fullness: str
-    ease: float
-    seam_allowance: float
-    hem_allowance: float
-    unit: str
 
-@app.post("/api/pattern")
-def pattern(req: PatternRequest):
+def _explicit_hazard(query):
+    # Independent advisory check for explicitly specified material weight and needle.
+    weight=re.search(r'\b(\d+(?:\.\d+)?)\s*(gsm|oz)\b',query,re.I)
+    needle=re.search(r'\b(\d{2,3})\s*/\s*\d{1,2}\s*(?:\w+\s+)?needle\b',query,re.I)
+    if weight and needle:
+        gsm=float(weight[1])*(33.906 if weight[2].lower()=='oz' else 1)
+        eu=int(needle[1])
+        if 40<=eu<=160 and 1<=gsm<=2000:
+            return verify_safety_constraints(needle_size_eu=eu,fabric_gsm=gsm,fabric_type='User-reported fabric')
+    return None
+
+
+def run_calibration(req: CalibrateRequest):
+    query=req.message.strip()
+    if not query: return JSONResponse(status_code=400,content={'error':'Message cannot be empty'})
+    specs=get_machine(req.machine_id or 'brother_sm3701')
+    if not specs or specs['machine_id']!=(req.machine_id or 'brother_sm3701'):
+        return JSONResponse(status_code=400,content={'error':'Select a supported machine.'})
+    history=[t.model_dump() for t in req.history or []]
+    current={}
+    for key,val in (req.current_dials or {}).items():
+        canonical={'length':'stitch_length','width':'stitch_width'}.get(key,key)
+        bounds={'tension':('tension_min','tension_max'),'stitch_length':('stitch_length_min_mm','stitch_length_max_mm'),'stitch_width':('stitch_width_min_mm','stitch_width_max_mm')}.get(canonical)
+        if bounds and type(val) in (int,float) and math.isfinite(val) and specs[bounds[0]]<=val<=specs[bounds[1]]:
+            current[{'stitch_length':'length','stitch_width':'width'}.get(canonical,canonical)]=val
+    for text in [query]+[t['content'] for t in history if t['role']=='user']:
+        gate=evaluate_input(text.strip())
+        if not gate.allowed:
+            return AgentResponse(final_answer=gate.refusal_message,trace=[{'step':1,'tool_name':'guardrail_check','status':'rejected'}],dials=None,safety=Safety(severity='WARNING',message='Request blocked by Caliper safety or scope checks.'),stopped_reason='blocked_by_guardrail',machine_specs=specs,provider='none',artifacts=[]).model_dump(mode='json')
+    p=(req.provider or 'auto').lower()
+    provider,model={'auto':('auto',None),'gemini':('gemini',None),'deterministic':('deterministic',None),'ollama':('ollama',None),'llama3.1':('ollama','llama3.1:latest'),'qwen2.5':('ollama','qwen2.5:0.5b')}.get(p,(None,None))
+    if provider is None:
+        return JSONResponse(status_code=400,content={'error':'Unsupported provider.'})
+    # A hosted service cannot run the user's laptop Ollama daemon.
+    if os.getenv('RENDER') and provider=='ollama':
+        return JSONResponse(status_code=400,content={'error':'Ollama is available only when Caliper runs locally.'})
+    if os.getenv('RENDER') and provider=='auto' and not (req.api_key or os.getenv('GEMINI_API_KEY')):
+        provider='deterministic'
+    key=(req.api_key or '').strip() or None
+    name=f"{specs['brand']} {specs['model_name']}"
+    suffix=f' on my {name}'
+    goal=query if re.search(r'\b(brother|singer|janome|juki|bernette|baby lock)\b',query,re.I) or len(query)+len(suffix)>MAX_INPUT_LENGTH else query+suffix
+    checkpoint()
+    result=run_agent(goal=goal,provider=provider,model=model,max_steps=6,machine_override=specs['machine_id'],api_key=key,history=history,current_dials=current)
+    checkpoint()
+    safety=Safety(severity='UNVERIFIED',message='Advisory starting points only. Test on matching scrap fabric and follow your machine manual.')
+    selected=result.machine_context or specs
+    proposal=None
+    allowed=result.stopped_reason=='completed' or result.stopped_reason.startswith('fallback_executed')
+    trace=result.trace
+    candidates=[t['observation'] for t in trace if t.get('tool_name') in ('calculate_fabric_calibration','diagnose_stitch_defect') and isinstance(t.get('observation'),ToolText)]
+    if allowed and candidates:
+        last=candidates[-1]
+        if last.machine_id==selected.get('machine_id')==specs['machine_id']:
+            proposal=last.proposal
+            if proposal and any(not specs[low]<=getattr(proposal,field)<=specs[high] for field,low,high in [('tension','tension_min','tension_max'),('stitch_length','stitch_length_min_mm','stitch_length_max_mm'),('stitch_width','stitch_width_min_mm','stitch_width_max_mm')]): proposal=None
+    observations=[t.get('observation') for t in trace]+[_explicit_hazard(query)]
+    for obs in observations:
+        if getattr(obs,'safety',None)=='CRITICAL' or '[CRITICAL]' in str(obs):
+            safety=Safety(severity='CRITICAL',message='Stop sewing and resolve the reported hazard before proceeding.');break
+        if getattr(obs,'safety',None)=='WARNING' or '[WARNING]' in str(obs):
+            safety=Safety(severity='WARNING',message='Review the reported compatibility warning before sewing.')
+    if safety.severity!='UNVERIFIED' or not allowed: proposal=None
+    artifacts=[]
+    kinds={'draft_pattern':'pattern','lookup_fabric':'fabric','estimate_yardage':'yardage'}
+    if allowed:
+        for step in trace:
+            expected=kinds.get(step.get('tool_name'))
+            if expected:
+                try:
+                    a=artifact_adapter.validate_json(step['observation'])
+                    if a.kind==expected: artifacts.append(a)
+                except (ValueError,TypeError,KeyError,ValidationError): pass
+    answer=result.final_answer or 'No complete response was returned. Try a smaller sewing question.'
+    if selected.get('machine_id')!=specs['machine_id']:
+        answer+='\n\nThe requested machine differs from the selected machine. Select it before reviewing any dial proposal.'
+    if safety.severity=='CRITICAL':
+        answer='Stop sewing and resolve the reported needle or material hazard before proceeding. Refer to your machine manual.\n\n'+answer
+    data=AgentResponse(final_answer=answer,trace=_safe_activity(trace),dials=proposal,safety=safety,stopped_reason=result.stopped_reason,machine_specs=selected,provider=result.provider,artifacts=artifacts).model_dump(mode='json')
+    return _scrub(data,(key,os.getenv('GEMINI_API_KEY')))
+
+# In-process protections, deliberately conservative for one free-tier worker.
+# Rate limit counts are global rather than trusting user-supplied proxy IP headers.
+_slots=threading.BoundedSemaphore(2)
+_rate_lock=threading.Lock()
+_recent=deque()
+_workers=ThreadPoolExecutor(max_workers=2,thread_name_prefix='caliper-agent')
+
+def _reserve():
+    if not _slots.acquire(blocking=False): raise HTTPException(429,'Caliper is busy. Try again shortly.',headers={'Retry-After':'10'})
+    with _rate_lock:
+        now=time.monotonic()
+        while _recent and _recent[0]<now-60: _recent.popleft()
+        if len(_recent)>=30:
+            _slots.release();raise HTTPException(429,'Request limit reached. Try again in a minute.',headers={'Retry-After':'60'})
+        _recent.append(now)
+
+@app.post('/api/calibrate',response_model=AgentResponse)
+def calibrate_http(req: CalibrateRequest):
+    _reserve()
+    try: return run_calibration(req)
+    finally: _slots.release()
+
+@app.post('/api/agent/stream')
+async def stream_agent(req: CalibrateRequest, request: Request):
+    _reserve()
+    q=Queue();cancel=threading.Event()
+    def work():
+        e=cancel_event.set(cancel);s=activity_sink.set(q.put)
+        try:
+            data=run_calibration(req)
+            if isinstance(data,JSONResponse):
+                q.put({'type':'error','message':json.loads(data.body).get('error','Request rejected')})
+            else: q.put({'type':'result','data':data})
+        except AgentCancelled: pass
+        except Exception:
+            log.error('Agent request failed')
+            q.put({'type':'error','message':'Agent request failed. Try again or choose offline guidance.'})
+        finally:
+            activity_sink.reset(s);cancel_event.reset(e);q.put({'type':'done'});_slots.release()
+    try: _workers.submit(work)
+    except Exception:
+        _slots.release();raise
+    async def events():
+        deadline=time.monotonic()+150
+        try:
+            yield json.dumps({'type':'status','message':'Request accepted'})+'\n'
+            while True:
+                if await request.is_disconnected(): break
+                if time.monotonic()>deadline:
+                    yield json.dumps({'type':'error','message':'Request timed out; try a smaller question.'})+'\n';break
+                try: event=q.get_nowait()
+                except Empty:
+                    await asyncio.sleep(.1);continue
+                if event['type']=='done': break
+                yield json.dumps(event,ensure_ascii=False)+'\n'
+        finally: cancel.set()
+    return StreamingResponse(events(),media_type='application/x-ndjson',headers={'Cache-Control':'no-cache, no-transform','X-Accel-Buffering':'no'})
+
+
+def _artifact(fn, req):
     try:
-        return json.loads(draft_pattern(**req.model_dump()))
-    except (ValueError, TypeError):
-        return JSONResponse(status_code=422, content={"error":"Check measurements, units and allowances."})
+        a=artifact_adapter.validate_json(fn(**req.model_dump()))
+        return a.model_dump(mode='json',exclude_none=True)
+    except (ValueError,TypeError,ValidationError):
+        return JSONResponse(status_code=422,content={'error':'Check measurements, units and supported ranges.'})
 
+@app.post('/api/pattern')
+def pattern(req:PatternRequest): return _artifact(draft_pattern,req)
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 7860))
-    host = os.environ.get("HOST", "0.0.0.0" if (os.environ.get("LAN") or os.environ.get("RENDER") or "PORT" in os.environ) else "127.0.0.1")
-    print(f"[Caliper] Starting Caliper Atelier Web Application on http://{host}:{port}")
-    uvicorn.run(app, host=host, port=port, log_level="info")
+@app.post('/api/yardage')
+def yardage(req:YardageRequest): return _artifact(estimate_yardage,req)
+
+@app.post('/api/fabric')
+def fabric(req:FabricRequest): return _artifact(lookup_fabric,req)
+
+if __name__=='__main__':
+    import uvicorn
+    uvicorn.run(app,host=os.getenv('HOST','0.0.0.0' if os.getenv('RENDER') or os.getenv('PORT') or os.getenv('LAN') else '127.0.0.1'),port=int(os.getenv('PORT','7860')))
