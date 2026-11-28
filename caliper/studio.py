@@ -10,6 +10,12 @@ FABRICS = {
     'linen': ('woven', 'Prewash; test fraying and pressing.', 'Universal'),
     'muslin': ('woven', 'Useful for test garments; match drape to final fabric.', 'Universal'),
     'canvas': ('woven', 'Check machine capacity at folded seams.', 'Jeans or Universal'),
+    'satin': ('woven', 'Use fine pins within allowances; test needle marks and seam slippage.', 'Microtex'),
+    'organza': ('woven', 'Use fine thread and finish transparent seam allowances neatly.', 'Microtex'),
+    'fleece': ('knit', 'Check thickness at seams and avoid stretching edges.', 'Ballpoint or Universal, depending on construction'),
+    'corduroy': ('pile', 'Cut all pieces with the same nap; press from the wrong side with a soft support.', 'Universal or Jeans'),
+    'twill': ('woven', 'Test topstitching and needle size on actual layer count.', 'Universal or Jeans'),
+    'interlock': ('knit', 'Measure actual stretch and use stretch-compatible seams.', 'Ballpoint or Stretch'),
     'velvet': ('pile', 'Cut with consistent nap; test pressing on scraps.', 'Depends on backing'),
 }
 

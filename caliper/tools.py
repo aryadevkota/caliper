@@ -12,6 +12,7 @@ import re
 from typing import Any, Callable, Dict, List, Optional
 
 from caliper.hardware_db import get_machine, list_all_machines
+from caliper.contracts import ToolText, DialProposal
 from caliper.mechanics import (
     EU_TO_US_NEEDLE_SIZES,
     calculate_fabric_calibration as calc_calibration_engine,
@@ -178,7 +179,12 @@ def calculate_fabric_calibration(
     else:
         lines.append("- Safety Verification: [SAFE] Parameters verified within safe physical limits.")
 
-    return "\n".join(lines)
+    return ToolText("\n".join(lines), proposal=DialProposal(
+        tension=round(cal['tension_dial_value'], 1), stitch_length=round(cal['stitch_length_mm'], 1),
+        stitch_width=round(cal['stitch_width_mm'], 1), needle=cal['needle_recommendation'],
+        foot=cal['presser_foot'], stitch_type=cal['stitch_type']),
+        machine_id=machine_specs['machine_id'] if machine_specs else None,
+        safety=audit.get('severity'))
 
 
 def diagnose_stitch_defect(
@@ -270,7 +276,11 @@ def diagnose_stitch_defect(
     lines.append(f"- Needle Recommendation: {n_rec}")
     lines.append(f"- Presser Foot: {f_rec}")
 
-    return "\n".join(lines)
+    return ToolText("\n".join(lines), proposal=DialProposal(
+        tension=t_val, stitch_length=l_val, stitch_width=w_val, needle=n_rec,
+        foot=f_rec, stitch_type="Straight"),
+        machine_id=machine_specs['machine_id'] if machine_specs else None,
+        safety="WARNING" if cat == "needle-breakage" else None)
 
 
 def verify_safety_constraints(
@@ -316,7 +326,7 @@ def verify_safety_constraints(
         if "recommended_needle" in fix:
             lines.append(f"- Recommended Safe Needle: {fix['recommended_needle']}")
 
-    return "\n".join(lines)
+    return ToolText("\n".join(lines), safety=audit["severity"])
 
 
 # -----------------------------------------------------------------------------

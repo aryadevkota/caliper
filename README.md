@@ -1,3 +1,5 @@
+> **Caliper 2 technical migration:** React/TypeScript + FastAPI. See [migration, run and deployment instructions](docs/MIGRATION.md) for the current frontend, agent events, testing and limitations. The original material below is retained as project history.
+
 # Caliper: The Sewing & Calibration Atelier
 
 <div align="center">

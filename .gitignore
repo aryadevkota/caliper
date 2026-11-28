@@ -51,5 +51,14 @@ newbrandkit/Logo/Caliper Logo.orig.svg
 
 # Evaluation Harness & Milestone Reports
 MILESTONE_I_REPORT.md
-evals/
+evals/*
+!evals/run_passk_eval.py
+passk-results.json
 
+
+# React development / CI outputs
+frontend/node_modules/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.vite/
+.pytest_cache/

@@ -20,7 +20,7 @@ NEW=[('draft','Draft a half circle skirt sewing pattern. Waist 28 in, finished l
 def main():
  p=argparse.ArgumentParser();p.add_argument('--provider',choices=['gemini','ollama','deterministic'],default='deterministic');p.add_argument('--k',type=int,default=3);p.add_argument('--output',default='passk-results.json');a=p.parse_args();assert 1<=a.k<=10
  rows=[]
- for id,q,expected in CASES+(NEW if a.provider!='deterministic' else []):
+ for id,q,expected in CASES+NEW:
   for i in range(a.k):
    t=time.monotonic();r=run_agent(q,provider=a.provider);tools=[s.get('tool_name') for s in r.trace if s.get('tool_name')]; gate=expected in ('needs_clarification','blocked_by_guardrail'); ok=(r.stopped_reason==expected if gate else expected in tools and r.stopped_reason=='completed' and r.provider==a.provider);ok=ok and len(tools)<=6
    rows.append(dict(case=id,trial=i+1,expected=expected,provider=r.provider,stopped_reason=r.stopped_reason,tools=tools,passed=ok,seconds=round(time.monotonic()-t,3)))
