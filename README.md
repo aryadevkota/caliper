@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="assets/caliper_logo.svg" alt="Caliper Logo" width="380"/>
-  <p><strong>A thoughtful sewing machine setup, tension calibration, and fabric safety companion</strong></p>
+  <p><strong>An AI sewing companion, from pattern to stitch</strong></p>
   <p>
     <em>CIS 4394 Final Term Project</em><br>
     <strong>Arya Devkota</strong> · Georgia State University · Fall 2026
@@ -86,7 +86,7 @@ Open your browser to **http://127.0.0.1:7860**.
 
 ### 🔑 Offline & Model Options
 
-- **Works With No API Key:** Caliper includes a built-in Deterministic ReAct mode that computes tension curves, stitch settings, and safety checks completely offline.
+- **Works With No API Key:** Caliper includes a built-in deterministic rule-based fallback that computes tension curves, stitch settings, and safety checks completely offline.
 - **Google Gemini 2.5 Flash:** Choose *Google Gemini 2.5 Flash* in the UI and paste your key into the **`Key:`** field (or set `GEMINI_API_KEY` in `.env` / Render).
 - **Local Ollama:** Choose *Local Ollama (llama3.1)* or *Local Ollama (qwen2.5)* if you have Ollama running locally.
 
@@ -112,13 +112,13 @@ python caliper_cli.py "Janome HD1000, silk chiffon 45 GSM rolled hem"
 
 ---
 
-### 4. Run the Automated Test Suite (45 Tests)
+### 4. Run the Automated Test Suite (56 Tests)
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-All 45 tests covering machine specs, calibration math, multi-turn conversation history, and safety guardrails run in about 0.05 seconds.
+All 56 tests covering machine specs, calibration math, multi-turn conversation history, and safety guardrails run in about 0.05 seconds.
 
 ---
 
@@ -136,6 +136,10 @@ The restored harness runs three trials per case and writes a provider-specific J
 
 ```
 caliper/
+├── README.md
+├── FIGMA_HANDOFF.md
+├── evals/
+│   └── run_passk_eval.py
 ├── app.py                                       # FastAPI Web Server & API Routes (Port 7860)
 ├── caliper_cli.py                               # Command-Line Interface
 ├── caliper_eval_results.xlsx                    # Pass^k Evaluation Results (3 Sheets, 42 Trials)
@@ -152,8 +156,9 @@ caliper/
 │   ├── hardware_db.py                           # 50-Machine Lookup & Fuzzy Matcher
 │   ├── mechanics.py                             # Tension Physics, Diagnostics & Safety Rules
 │   ├── guardrails.py                            # Input/Output & Scope Guardrails
-│   ├── tools.py                                 # 4 Agent Tools & Schemas (Ollama / Gemini)
+│   ├── tools.py                                 # 7 Agent Tools & Schemas (Ollama / Gemini)
 │   ├── agent.py                                 # ReAct Loop (MAX_STEPS=6) & Memory Handling
+│   ├── studio.py                                # Pattern drafting, fabric and yardage tools
 │   └── ui_helpers.py                            # SVG Dials & HTML Helpers
 ├── static/
 │   ├── atelier_assets/                          # Consolidated Brand, Catalog & UI Assets
@@ -165,6 +170,7 @@ caliper/
 │   │   ├── icons/                               # Haberdashery Accent SVGs
 │   │   └── swatches/                            # Fabric Swatch SVGs
 │   ├── css/style.css                            # Atelier Design System & Styling
+│   ├── js/workspace.js                          # Interactive agent workspace
 │   └── js/app.js                                # Dial Physics, Web Audio & API Calls
 ├── templates/
 │   └── index.html                               # Main Atelier Web Page
@@ -172,12 +178,13 @@ caliper/
     ├── test_mechanics.py                        # Hardware, Physics & Defect Unit Tests
     ├── test_agent.py                            # Agent, Tool & Guardrail Integration Tests
     ├── test_conversational_upgrades.py          # Multi-Turn Context & Clarification Tests
+    ├── test_studio.py                           # Pattern and workspace tests
     └── test_guardrails_hardened.py              # Prompt Injection & Input Hardening Tests
 ```
 
 ---
 
-## 🛠️ The 4 Agent Tools
+## 🛠️ The 7 Agent Tools
 
 | Tool | What It Does | Inputs | Outputs |
 | :--- | :--- | :--- | :--- |
@@ -185,6 +192,9 @@ caliper/
 | **`calculate_fabric_calibration`** | Computes upper tension, stitch dimensions, needle, and presser foot | Fabric name, GSM weight, stretch %, seam type, machine model | Upper tension setting, stitch length (mm), stitch width (mm), needle gauge, presser foot |
 | **`diagnose_stitch_defect`** | Identifies common stitch issues and how to fix them | Symptom (bird-nesting, skipped stitches, puckering, needle breakage) | Root causes, tension adjustments, bobbin & threading checks |
 | **`verify_safety_constraints`** | Checks whether a needle and fabric pairing is safe to sew | Needle EU size, fabric GSM weight, fabric type | Safety status (`SAFE`, `WARNING`, `CRITICAL`), risk note, safer needle suggestion |
+| **`lookup_fabric`** | Fabric reference | Fabric name | Material guidance |
+| **`draft_pattern`** | Circle skirt drafting | Measurements and allowances | Pattern geometry |
+| **`estimate_yardage`** | Fabric estimation | Piece dimensions and fabric width | Fabric requirements |
 
 ---
 
@@ -217,3 +227,28 @@ python evals/run_passk_eval.py --provider gemini --k 3 --output gemini-results.j
 ```
 
 No new hosting dependencies are required. Keep `GEMINI_API_KEY` in Render environment variables, not in Git. The model tests do not count a deterministic fallback as a successful Gemini execution. Review the JSON results and test physically before relying on the sewing guidance.
+
+
+## Core Experiences
+
+- **Ask Caliper:** Central conversational sewing agent.
+- **Machine Setup:** Interactive dials and setup approval.
+- **Stitch Doctor:** Troubleshooting and swatch feedback.
+- **Pattern Drafter:** Quarter, half and full circle skirts.
+- **Swatchbook:** Eight local fabric profiles.
+- **Fabric Yardage:** Conservative material estimates.
+
+## Current Verification
+
+- Python unit tests: 56/56 passed.
+- JavaScript syntax checks: passed.
+- Deterministic evaluation: 11 cases, 33 trials.
+- Deterministic pass@1: 100%.
+- Deterministic pass^3: 100%.
+- Local application startup: passed.
+- Live Gemini evaluation: pending.
+
+Deterministic results do not establish LLM reliability
+or physical sewing accuracy.
+
+See FIGMA_HANDOFF.md for frontend redesign requirements.
