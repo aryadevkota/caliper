@@ -128,7 +128,7 @@ All 45 tests covering machine specs, calibration math, multi-turn conversation h
 python3 evals/run_passk_eval.py
 ```
 
-Runs 3 trials per test case across 14 cases (42 trials total) to compare single-run accuracy (`pass@1`) against full-consistency (`pass^k`), saving the results to [`caliper_eval_results.xlsx`](caliper_eval_results.xlsx).
+The restored harness runs three trials per case and writes a provider-specific JSON report. The original 14-case/42-trial spreadsheet is retained as historical evidence.
 
 ---
 
@@ -204,3 +204,16 @@ Caliper reads directly from `caliper_sewing_machines_hardware_specs.xlsx`, which
 - **Current Hosted App:** https://caliper-atelier.onrender.com/
 - **GitHub Repository:** [https://github.com/aryadevkota/caliper](https://github.com/aryadevkota/caliper)
 
+
+## Functional refactor / Figma handoff
+
+See [FIGMA_HANDOFF.md](FIGMA_HANDOFF.md) for the frontend integration contract and manual smoke tests. This refactor adds local fabric lookup, circle skirt drafting, conservative yardage estimation, proposal approval and swatch feedback without changing the existing CSS. The restored evaluation harness measures tool selection and stopping behavior; the original spreadsheet is historical evidence, not a regenerated report.
+
+```bash
+python -m unittest discover -s tests -v
+python evals/run_passk_eval.py --provider deterministic --k 3 --output deterministic-results.json
+# Set GEMINI_API_KEY securely in the environment before the next command.
+python evals/run_passk_eval.py --provider gemini --k 3 --output gemini-results.json
+```
+
+No new hosting dependencies are required. Keep `GEMINI_API_KEY` in Render environment variables, not in Git. The model tests do not count a deterministic fallback as a successful Gemini execution. Review the JSON results and test physically before relying on the sewing guidance.

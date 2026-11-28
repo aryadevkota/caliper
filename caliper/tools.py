@@ -105,7 +105,7 @@ def calculate_fabric_calibration(
     if not fname or not str(fname).strip():
         return "ERROR: fabric_name is required for fabric calibration."
 
-    fname = str(fname).strip()
+    fname = " ".join(str(fname).split())
 
     # Resilient fallback parameter extraction if full prompt was packed into fabric_name
     raw_gsm = gsm_weight if gsm_weight != 200.0 else (kwargs.get("gsm") or kwargs.get("weight") or 200.0)
@@ -120,7 +120,7 @@ def calculate_fabric_calibration(
     except (ValueError, TypeError):
         stretch_val = 0.0
 
-    stype = seam_type or kwargs.get("seam") or "standard"
+    stype = " ".join(str(seam_type or kwargs.get("seam") or "standard").split())
     mquery = machine_query or kwargs.get("model_query") or kwargs.get("machine") or ""
 
     # Auto-detect GSM if ounces mentioned (1 oz/yd² = ~33.906 g/m²)
@@ -197,7 +197,7 @@ def diagnose_stitch_defect(
     if not symptom or not str(symptom).strip():
         return "ERROR: defect_symptom is required for stitch diagnosis."
 
-    symptom = str(symptom).strip()
+    symptom = " ".join(str(symptom).split())
     mquery = machine_query or kwargs.get("machine") or kwargs.get("model") or ""
 
     machine_specs = None
@@ -516,6 +516,14 @@ TOOL_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         },
     },
 }
+
+from caliper.studio import lookup_fabric, draft_pattern, estimate_yardage
+
+for fn, props in [(lookup_fabric, {'fabric':'string'}), (draft_pattern, {'waist':'number','length':'number','fullness':'string','ease':'number','seam_allowance':'number','hem_allowance':'number','unit':'string'}), (estimate_yardage, {'pattern_width':'number','pattern_height':'number','fabric_width':'number','pieces':'integer','unit':'string'})]:
+    name = fn.__name__
+    schema = {'type':'object','properties':{k:{'type':v} for k,v in props.items()},'required':list(props)}
+    TOOLS[name] = fn
+    TOOL_DEFINITIONS[name] = {'fn':fn,'name':name,'description':fn.__doc__,'parameters':schema,'openai_schema':{'type':'function','function':{'name':name,'description':fn.__doc__,'parameters':schema}}}
 
 OPENAI_TOOLS: List[Dict[str, Any]] = [
     defn["openai_schema"] for defn in TOOL_DEFINITIONS.values()

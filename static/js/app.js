@@ -391,6 +391,7 @@ async function init() {
   try {
     const res = await fetch("/api/machines");
     const data = await res.json();
+    if (!res.ok) throw new Error("Request failed");
     allMachines = data.machines || [];
 
     // Populate dropdown
@@ -462,6 +463,8 @@ async function init() {
     btnResetDefaults.addEventListener("click", () => {
       rotaryAudio.playSwitch();
       setTimeout(() => rotaryAudio.playDetent(1.15), 110);
+      if (btnSubmit.disabled) return;
+      CaliperWorkspace.clear();
       chatHistory = [];
 
       if (currentMachine) {
@@ -476,7 +479,7 @@ async function init() {
         badgeStitchType.textContent = "Straight";
         badgeNeedle.textContent = `${currentMachine.min_needle_size_eu || 75}/${currentMachine.min_needle_size_us || 11} Universal`;
         badgeFoot.textContent = currentMachine.presser_foot_system || "Snap-on Foot";
-        updateSafety({ severity: "SAFE", message: "Physical Safety Verified: Reset to catalog baseline." });
+        updateSafety({ severity: "UNVERIFIED", message: "Catalog baseline only; not a verified setup." });
 
         // Clear active chip states
         document.querySelectorAll(".swatch-chip").forEach(c => c.classList.remove("active"));
@@ -494,8 +497,11 @@ async function init() {
 
 // Update UI when a machine is chosen
 async function selectMachine(machineId) {
+  CaliperWorkspace.clear();
+  updateSafety({severity:"UNVERIFIED", message:"New machine selected; verify actual settings."});
   try {
     const res = await fetch(`/api/machine/${machineId}`);
+    if (!res.ok) throw new Error("Machine unavailable");
     currentMachine = await res.json();
 
     chassisName.textContent = `${currentMachine.brand} ${currentMachine.model_name}`;
@@ -552,7 +558,7 @@ async function selectMachine(machineId) {
 async function handleSubmit(e) {
   if (e) e.preventDefault();
   const text = userInput.value.trim();
-  if (!text) return;
+  if (!text || btnSubmit.disabled) return;
 
   rotaryAudio.playSwitch();
 
@@ -563,6 +569,8 @@ async function handleSubmit(e) {
   // Show the rolling yarn ball loader
   showYarnLoader(true);
   btnSubmit.disabled = true;
+  machineSelect.disabled = true;
+  CaliperWorkspace.clear();
 
   try {
     const payload = {
@@ -599,12 +607,9 @@ async function handleSubmit(e) {
       }
     }
 
-    // Update Dials & Knobs with smooth physical spin (unless clarifying question)
-    if (data.stopped_reason !== "needs_clarification") {
-      if (data.dials) {
-        updateDials(data.dials);
-      }
-    }
+    CaliperWorkspace.render(data, updateDials, machineSelect.value);
+    document.getElementById("agentStatus").textContent = data.provider === "gemini" || data.provider === "ollama" ? "AI companion connected" : data.provider === "deterministic" ? "Offline sewing guidance (no AI model)" : "Input review";
+    document.getElementById("agentStatus").title = `${data.provider || "none"} · ${data.stopped_reason || "unknown"}`;
 
     // Update Safety Status
     if (data.safety) {
@@ -622,6 +627,7 @@ async function handleSubmit(e) {
   } finally {
     showYarnLoader(false);
     btnSubmit.disabled = false;
+    machineSelect.disabled = false;
     userInput.focus();
   }
 }
@@ -647,7 +653,7 @@ function updateDials(dials) {
 
 // Update Safety Card
 function updateSafety(safety) {
-  const severity = safety.severity || "SAFE";
+  const severity = safety.severity || "UNVERIFIED";
   safetyCard.className = `safety-indicator-card ${severity.toLowerCase()}`;
   
   if (severity === "CRITICAL" || severity === "HAZARD") {
@@ -660,28 +666,30 @@ function updateSafety(safety) {
       <img src="/static/atelier_assets/icons/82.svg" class="safety-badge-icon" alt="Caution">
       <div><strong>CAUTION:</strong> ${escapeHtml(safety.message || "Delicate fabric fiber piercing risk.")}</div>
     `;
-  } else {
+  } else if (severity === "SAFE") {
     safetyCard.innerHTML = `
       <img src="/static/atelier_assets/icons/30.svg" class="safety-badge-icon" alt="Safe">
       <div><strong>Physical Safety Verified:</strong> ${escapeHtml(safety.message || "All parameters within safe operating thresholds.")}</div>
     `;
+  } else {
+    safetyCard.textContent = safety.message || "Not verified";
   }
 }
 
 // Render Step-by-Step Execution Trace in Deep Plum Cardstock Drawer
 function renderTrace(trace) {
-  if (!trace || trace.length === 0) return;
+  if (!trace || trace.length === 0) { traceDrawer.textContent = "No tools called."; return; }
 
   traceDrawer.innerHTML = trace.map(step => {
     const isAnswer = !step.tool_name && step.answer;
     return `
       <div class="trace-step-item">
         <div class="step-header">
-          <span>[Step ${step.step}]</span>
-          <span>${isAnswer ? "FINAL ANSWER" : (step.tool_name || "REASONING")}</span>
+          <span>[Step ${escapeHtml(String(step.step))}]</span>
+          <span>${isAnswer ? "FINAL ANSWER" : escapeHtml(step.tool_name || "ACTIVITY")}</span>
         </div>
         ${step.thought ? `<div class="step-thought"><img src="/static/atelier_assets/icons/94.svg" class="trace-icon" alt="" aria-hidden="true"><strong>Reasoning:</strong> ${escapeHtml(step.thought)}</div>` : ""}
-        ${step.tool_name ? `<div class="step-tool"><img src="/static/atelier_assets/icons/1.svg" class="trace-icon" alt="" aria-hidden="true"><code>${step.tool_name}(${JSON.stringify(step.tool_args || {})})</code></div>` : ""}
+        ${step.tool_name ? `<div class="step-tool"><img src="/static/atelier_assets/icons/1.svg" class="trace-icon" alt="" aria-hidden="true"><code>${escapeHtml(step.tool_name)}(${escapeHtml(JSON.stringify(step.tool_args || {}))})</code></div>` : ""}
         ${step.observation ? `<div class="step-obs"><img src="/static/atelier_assets/icons/15.svg" class="trace-icon" alt="" aria-hidden="true"><strong>Observation:</strong>\n${escapeHtml(step.observation)}</div>` : ""}
         ${step.answer ? `<div class="step-answer"><img src="/static/atelier_assets/icons/23.svg" class="trace-icon" alt="" aria-hidden="true"><strong>Answer:</strong> ${escapeHtml(step.answer.slice(0, 160))}...</div>` : ""}
       </div>
@@ -726,6 +734,7 @@ function showYarnLoader(show) {
 
 // 6-Specimen Preset Scenario Handler
 async function handleScenarioClick(scenarioId) {
+  if (btnSubmit.disabled) return;
   rotaryAudio.playSwitch();
   chatHistory = [];
 

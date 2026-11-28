@@ -8,9 +8,13 @@ Aesthetic Craft-Inspired Atelier UI with Tactile Rotary Dials & Rolling Yarn Loa
 
 import os
 import sys
+import json
+import math
+import re
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel
 from fastapi import FastAPI, Request
+from caliper.studio import draft_pattern, lookup_fabric, estimate_yardage
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
@@ -85,14 +89,20 @@ async def get_machine_specs(machine_id: str):
     return specs
 
 @app.post("/api/calibrate")
-async def run_calibration(req: CalibrateRequest):
+def run_calibration(req: CalibrateRequest):
     """Run Caliper Agent with multi-provider routing and return reasoning trace + dial values."""
     query = req.message.strip()
     if not query:
         return JSONResponse(status_code=400, content={"error": "Message cannot be empty"})
 
+    if req.history and (len(req.history) > 6 or any(t.get("role") not in ("user", "assistant") or len(t.get("content", "")) > 8000 for t in req.history)):
+        return JSONResponse(status_code=400, content={"error":"Invalid conversation history"})
+    if req.current_dials:
+        req.current_dials = {k:v for k,v in req.current_dials.items() if k in ("tension","length","width","stitch_length","stitch_width") and type(v) in (int,float) and math.isfinite(v) and 0 <= v <= 20}
     # Attach machine context if not in query
     specs = get_machine(req.machine_id or "brother_sm3701") or {}
+    if not specs or specs.get("machine_id") != (req.machine_id or "brother_sm3701"):
+        return JSONResponse(status_code=400, content={"error":"Select a supported machine."})
     machine_name = f"{specs.get('brand', '')} {specs.get('model_name', '')}".strip()
 
     # Pre-flight input evaluation on raw query and history user turns BEFORE appending machine context
@@ -129,10 +139,12 @@ async def run_calibration(req: CalibrateRequest):
                 "observation": "BLOCKED",
                 "answer": guardrail_decision.refusal_message,
             }],
-            "dials": dials,
+            "dials": None,
             "safety": safety,
             "stopped_reason": "blocked_by_guardrail",
             "machine_specs": specs,
+            "provider": "none",
+            "artifacts": [],
         }
 
     # Safely attach machine context if not already in query without exceeding MAX_INPUT_LENGTH
@@ -195,10 +207,12 @@ async def run_calibration(req: CalibrateRequest):
         return {
             "final_answer": result.final_answer,
             "trace": result.trace,
-            "dials": dials,
+            "dials": None,
             "safety": safety,
             "stopped_reason": result.stopped_reason,
             "machine_specs": specs,
+            "provider": "none",
+            "artifacts": [],
         }
 
     # If clarifying question needed, preserve current dial positions
@@ -213,53 +227,85 @@ async def run_calibration(req: CalibrateRequest):
             "stitch_type": curr.get("stitch_type") or "Current Stitch",
         }
         safety = {
-            "severity": "SAFE",
+            "severity": "UNVERIFIED",
             "message": "Awaiting fabric and setup clarification before adjusting dials.",
         }
         return {
             "final_answer": result.final_answer,
             "trace": result.trace,
-            "dials": dials,
+            "dials": None,
             "safety": safety,
             "stopped_reason": result.stopped_reason,
             "machine_specs": specs,
+            "provider": result.provider,
+            "artifacts": [],
         }
 
-    # Extract updated dials: prioritize result.dials, then trace/final_answer
-    dials = result.dials if result.dials and any(result.dials.values()) else extract_dial_settings(result)
-
-    # Fallback to specs baseline for missing dial fields
-    if dials.get("tension") is None:
-        dials["tension"] = specs.get("tension_default", 4.0)
-    if dials.get("stitch_length") is None:
-        dials["stitch_length"] = 2.5
-    if dials.get("stitch_width") is None:
-        dials["stitch_width"] = 0.0
-
-    # Determine Safety Status
-    safety = {"severity": "SAFE", "message": "All parameters within safe physical limits."}
+    # Only tool observations, never generated prose, drive proposed settings.
+    proposals = [step for step in result.trace if step.get("tool_name") in ("calculate_fabric_calibration", "diagnose_stitch_defect") and str(step.get("observation", "")).startswith(("CALIBRATION RECOMMENDATIONS", "DEFECT DIAGNOSTIC"))]
+    # Restrict parsing to canonical tool output fields, not echoed user text or narrative.
+    canonical = "\n".join(line for line in str(proposals[-1]["observation"]).splitlines() if re.match(r"^- (Upper Tension Dial|Stitch Length|Stitch Width|Stitch Type|Needle Recommendation|Presser Foot):", line)) if proposals else ""
+    dials = extract_dial_settings(canonical) if canonical else None
+    if result.stopped_reason not in ("completed",) and not result.stopped_reason.startswith("fallback_executed"):
+        dials = None
+    selected = result.machine_context or specs
+    if proposals:
+        named = proposals[-1].get("tool_args",{}).get("machine_query")
+        matched = get_machine(named) if named else None
+        if not matched or matched.get("machine_id") != selected.get("machine_id"):
+            dials = None
+    if dials:
+        for field, low, high in (("tension","tension_min","tension_max"),("stitch_length","stitch_length_min_mm","stitch_length_max_mm"),("stitch_width","stitch_width_min_mm","stitch_width_max_mm")):
+            val = dials.get(field)
+            if val is None or not selected.get(low,0) <= val <= selected.get(high,0):
+                dials = None
+                break
+    safety = {"severity":"UNVERIFIED", "message":"Recommendations are starting points; test on matching scrap fabric."}
     for step in result.trace:
         obs = str(step.get("observation") or "")
-        if "[CRITICAL]" in obs or "CRITICAL DEFLECTION HAZARD" in obs:
-            safety = {
-                "severity": "CRITICAL",
-                "message": "Hazard Intercepted: Fabric density exceeds needle gauge capacity. Needle upgraded to heavy Jeans needle to prevent snapping."
-            }
+        if "[CRITICAL]" in obs:
+            safety = {"severity":"CRITICAL","message":"Stop and resolve the reported hazard before sewing."}
+            dials = None
             break
-        elif "[WARNING]" in obs or "FABRIC DAMAGE HAZARD" in obs:
-            safety = {
-                "severity": "WARNING",
-                "message": "Caution: Needle size may cause fiber damage or punch holes in delicate weave."
-            }
+        if "[WARNING]" in obs:
+            safety = {"severity":"WARNING","message":"Review the reported compatibility warning before sewing."}
+            dials = None
+    artifacts = []
+    for step in result.trace:
+        if step.get("tool_name") in ("draft_pattern","lookup_fabric","estimate_yardage"):
+            try:
+                artifact = json.loads(step["observation"])
+                if isinstance(artifact, dict) and artifact.get("kind") in ("pattern","fabric","yardage"):
+                    artifacts.append(artifact)
+            except (ValueError, TypeError, KeyError):
+                pass
+    from caliper.guardrails import sanitize_output
+    def scrub(value):
+        if isinstance(value, str):
+            value = sanitize_output(value)
+            for secret in (api_key_clean, os.environ.get("GEMINI_API_KEY")):
+                if secret: value = value.replace(secret, "[REDACTED]")
+        elif isinstance(value, list): value = [scrub(v) for v in value]
+        elif isinstance(value, dict): value = {k:scrub(v) for k,v in value.items()}
+        return value
+    return scrub({"final_answer":result.final_answer,"trace":result.trace,"dials":dials,"safety":safety,"stopped_reason":result.stopped_reason,"machine_specs":selected,"provider":result.provider,"artifacts":artifacts})
 
-    return {
-        "final_answer": result.final_answer,
-        "trace": result.trace,
-        "dials": dials,
-        "safety": safety,
-        "stopped_reason": result.stopped_reason,
-        "machine_specs": specs
-    }
+class PatternRequest(BaseModel):
+    waist: float
+    length: float
+    fullness: str
+    ease: float
+    seam_allowance: float
+    hem_allowance: float
+    unit: str
+
+@app.post("/api/pattern")
+def pattern(req: PatternRequest):
+    try:
+        return json.loads(draft_pattern(**req.model_dump()))
+    except (ValueError, TypeError):
+        return JSONResponse(status_code=422, content={"error":"Check measurements, units and allowances."})
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 7860))

@@ -202,7 +202,7 @@ _RE_SEWING_DOMAIN = re.compile(
     # Stitches, seams, and sewing actions
     r"|sew\w*|stitch\w*|seam[s]?|hem\w*|quilt\w*|tailor\w*|atelier|embroid\w*|overcast|basting|serger|overlock"
     r"|applique|darning|topstitch\w*|flat[- ]felled|side\s+seam|french\s+seam|rolled\s+hem|bound\s+seam"
-    r"|gathering|pleat\w*|ruffle|piping|bias\s+tape|zigzag|straight\s+stitch|blind\s+hem"
+    r"|waist|hem allowance|circle skirt|pattern[s]?|drafting|circle\s+skirt|yardage|swatch\w*|gathering|pleat\w*|ruffle|piping|bias\s+tape|zigzag|straight\s+stitch|blind\s+hem"
     # Thread & needle terminology
     r"|thread\w*|130/705[h]?|ha-1|15x1|\b\d{1,3}/\d{1,2}\b|ballpoint|microtex|jeans\s+needle|stretch\s+needle"
     # Fabrics, textiles, and materials
@@ -410,6 +410,19 @@ def validate_tool_call(
     if not isinstance(tool_args, dict):
         return False, f"SECURITY BLOCKED: Arguments for tool '{tool_name}' must be a structured key-value dict."
 
+    from caliper.tools import TOOL_DEFINITIONS
+    import math
+    definition = TOOL_DEFINITIONS.get(tool_name)
+    if definition:
+        schema = definition["parameters"]
+        props = schema["properties"]
+        if set(tool_args) - set(props) or set(schema.get("required", [])) - set(tool_args):
+            return False, "Invalid or missing tool arguments."
+        for k, v in tool_args.items():
+            kind = props[k]["type"]
+            if kind == "string" and not isinstance(v, str): return False, "Expected text argument."
+            if kind in ("number", "integer") and (type(v) not in (int,float) or not math.isfinite(v) or (kind == "integer" and v != int(v))): return False, "Expected finite numeric argument."
+            if kind == "integer" and type(v) is float: tool_args[k] = int(v)
     # Inspect argument sizes and payload contents
     for k, v in tool_args.items():
         if isinstance(v, str):
