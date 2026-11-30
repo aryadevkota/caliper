@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "BE-01",
+    "source": "BE-01_Modular_Cross-Stitch_Border.png",
+    "source_sha256": "895dc47c6e2458931f9375ad2cf8a840b0cd49cbbd1219fe80c6b57d3b885f75",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-01.webp",
+    "bytes": 299822
+  },
+  {
+    "id": "BE-02",
+    "source": "BE-02_Ornamental_Blue_Trim.png",
+    "source_sha256": "269d65bb99ab70d5126a51e9c3c857dfab97b260e266dc02abe033372dcbad36",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-02.webp",
+    "bytes": 215512
+  },
+  {
+    "id": "BE-03",
+    "source": "BE-03_Delicate_Lace_Strip.png",
+    "source_sha256": "f2b6399f4f661ba25651b71a5338449ba4690699682b030c4b97811289483b15",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-03.webp",
+    "bytes": 187650
+  },
+  {
+    "id": "BE-04",
+    "source": "BE-04_Scalloped_Lace.png",
+    "source_sha256": "f7458ccb65d59e78680496f5d900dbe4785ebaa015340ba44d3f27c9481f98a5",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-04.webp",
+    "bytes": 467346
+  },
+  {
+    "id": "BE-05",
+    "source": "BE-05_Looped_Seam_Stitching.png",
+    "source_sha256": "585b6047b1ce5eac457b30fd1e3638193a361ef33c52f3c4df9d591cc9b86d50",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-05.webp",
+    "bytes": 135084
+  },
+  {
+    "id": "BE-06",
+    "source": "BE-06_Pinking-Shear_Edge.png",
+    "source_sha256": "dd7142067192542d34c0c95d3a4a2e2602c3a05a20f8cfc970b07e821bd43999",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-06.webp",
+    "bytes": 230174
+  },
+  {
+    "id": "BE-07",
+    "source": "BE-07_Frayed_Fabric_Edge.png",
+    "source_sha256": "9d73cfd11031b14f29a1b89fb74b78be9bd3f8a98c1b62b5d270d95f7a2189b3",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-07.webp",
+    "bytes": 262498
+  },
+  {
+    "id": "BE-08",
+    "source": "BE-08_Blanket-Stitch_Border.png",
+    "source_sha256": "cebda600f7244c528a313a58a410e4d855822a58cc6e45acfdad822a7daac36d",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-08.webp",
+    "bytes": 172326
+  },
+  {
+    "id": "BE-09",
+    "source": "BE-09_Fine_Ornamental_Printed_Border.png",
+    "source_sha256": "cc2eda6cc1a7dc59f05878216eff56b20b38ad574b8fcf8780ff603b4fd33931",
+    "original_dimensions": [
+      2172,
+      724
+    ],
+    "web_dimensions": [
+      1400,
+      467
+    ],
+    "file": "BE-09.webp",
+    "bytes": 202974
+  },
+  {
+    "id": "BE-10",
+    "source": "BE-10_Embroidered_Corner_Ornament.png",
+    "source_sha256": "489720a02607b4de19a0c3b72fe0022be23dc74567dd761e6ecf28a3d77ff54e",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "BE-10.webp",
+    "bytes": 575028
+  },
+  {
+    "id": "EA-01",
+    "source": "EA-01_Miniature_Embroidered_Fashion_Figures.png",
+    "source_sha256": "34c84be52883ca6427e8a2f1f99251eef0f8855d5e146a3b810bd49fc82be67a",
+    "original_dimensions": [
+      1122,
+      1402
+    ],
+    "web_dimensions": [
+      1120,
+      1400
+    ],
+    "file": "EA-01.webp",
+    "bytes": 656682
+  },
+  {
+    "id": "EA-02",
+    "source": "EA-02_Botanical_Motifs.png",
+    "source_sha256": "a0c1fe0126b25a968bf094ba5ec5af648485a5745ef2450376c54b37b5db077e",
+    "original_dimensions": [
+      775,
+      372
+    ],
+    "web_dimensions": [
+      775,
+      372
+    ],
+    "file": "EA-02.webp",
+    "bytes": 174996
+  },
+  {
+    "id": "EA-03",
+    "source": "EA-03_Abstract_Organic_Embroidered_Shapes.png",
+    "source_sha256": "c5c346220b0be033761ae23cdc0cf132da3a2d05a5f8e5779961578efaf5e176",
+    "original_dimensions": [
+      751,
+      370
+    ],
+    "web_dimensions": [
+      751,
+      370
+    ],
+    "file": "EA-03.webp",
+    "bytes": 180098
+  },
+  {
+    "id": "EA-04",
+    "source": "EA-04_Geometric_Cross-Stitch_Emblems.png",
+    "source_sha256": "76532b27520b46d3f0ca4eeab5f890e8a2e3ff956fe9b7bb8ce9a69210776480",
+    "original_dimensions": [
+      770,
+      346
+    ],
+    "web_dimensions": [
+      770,
+      346
+    ],
+    "file": "EA-04.webp",
+    "bytes": 171254
+  },
+  {
+    "id": "EA-05",
+    "source": "EA-05_Ornamental_Embroidered_Flourishes.png",
+    "source_sha256": "99db4e6eac5d25d70605e061553b4d5c1823cb8c45bc01ba1df1bb90ee088df0",
+    "original_dimensions": [
+      770,
+      306
+    ],
+    "web_dimensions": [
+      770,
+      306
+    ],
+    "file": "EA-05.webp",
+    "bytes": 156768
+  },
+  {
+    "id": "EA-06",
+    "source": "EA-06_Multicolored_Textile_Applique.png",
+    "source_sha256": "290daa3af0a40045d25dbac94184cd76f9789203682eb8275ea779627d962351",
+    "original_dimensions": [
+      761,
+      644
+    ],
+    "web_dimensions": [
+      761,
+      644
+    ],
+    "file": "EA-06.webp",
+    "bytes": 268418
+  },
+  {
+    "id": "FD-01",
+    "source": "FD-01_Editorial_stride.png",
+    "source_sha256": "95757d8111999a3c110419ae40bf49dec3ca69b42b30891f3f65070e1b7bf07a",
+    "original_dimensions": [
+      1024,
+      1536
+    ],
+    "web_dimensions": [
+      933,
+      1400
+    ],
+    "file": "FD-01.webp",
+    "bytes": 247456
+  },
+  {
+    "id": "FD-02",
+    "source": "FD-02_Masculine_workwear.png",
+    "source_sha256": "fa9699f355bf3bf9b5fdc83a87eb5db8171e6ad2d30f5283f8204f9797be90f8",
+    "original_dimensions": [
+      285,
+      665
+    ],
+    "web_dimensions": [
+      285,
+      665
+    ],
+    "file": "FD-02.webp",
+    "bytes": 48188
+  },
+  {
+    "id": "FD-03",
+    "source": "FD-03_Blue_blouse_burgundy_skirt.png",
+    "source_sha256": "a59bef045404ad62b5d93926dadf4b5dd5cb7ca0bdd444475abe74994a0cc9d2",
+    "original_dimensions": [
+      340,
+      665
+    ],
+    "web_dimensions": [
+      340,
+      665
+    ],
+    "file": "FD-03.webp",
+    "bytes": 51398
+  },
+  {
+    "id": "FD-04",
+    "source": "FD-04_Editorial_duo.png",
+    "source_sha256": "84394117ce04477b9a29a5b3924622603f2e82fb7caeee201590871d69cf9e4a",
+    "original_dimensions": [
+      473,
+      642
+    ],
+    "web_dimensions": [
+      473,
+      642
+    ],
+    "file": "FD-04.webp",
+    "bytes": 94778
+  },
+  {
+    "id": "FD-05",
+    "source": "FD-05_Full_length_dress_form.png",
+    "source_sha256": "7803d499f340a1cf97e3d82932fd045fbd09328f8b7b9ac50d413be6f0109203",
+    "original_dimensions": [
+      225,
+      642
+    ],
+    "web_dimensions": [
+      225,
+      642
+    ],
+    "file": "FD-05.webp",
+    "bytes": 19622
+  },
+  {
+    "id": "FD-06",
+    "source": "FD-06_Torso_dress_form.png",
+    "source_sha256": "c505b6dab0d19b7d8fd5ee205a0b33e41ab9068e72109d29a53f834ed2a3d90a",
+    "original_dimensions": [
+      610,
+      1505
+    ],
+    "web_dimensions": [
+      567,
+      1400
+    ],
+    "file": "FD-06.webp",
+    "bytes": 223880
+  },
+  {
+    "id": "FD-07",
+    "source": "FD-07_Blouse.png",
+    "source_sha256": "abe42112cc337b64f3da42f53b7d72ea1d424de64c40f19ceb082e5afd144fb9",
+    "original_dimensions": [
+      261,
+      255
+    ],
+    "web_dimensions": [
+      261,
+      255
+    ],
+    "file": "FD-07.webp",
+    "bytes": 24020
+  },
+  {
+    "id": "FD-08",
+    "source": "FD-08_Skirt.png",
+    "source_sha256": "329ff88a27f05b0eae811543ee647b150ab0908a9388d37ef9ec4c27d6cc32a3",
+    "original_dimensions": [
+      221,
+      281
+    ],
+    "web_dimensions": [
+      221,
+      281
+    ],
+    "file": "FD-08.webp",
+    "bytes": 19660
+  },
+  {
+    "id": "FD-09",
+    "source": "FD-09_Tailored_trousers.png",
+    "source_sha256": "623e2036ea38df9d0dbaf32e6eb5491db556fc24bc8de8d3b9df1d02fea271f7",
+    "original_dimensions": [
+      154,
+      318
+    ],
+    "web_dimensions": [
+      154,
+      318
+    ],
+    "file": "FD-09.webp",
+    "bytes": 12924
+  },
+  {
+    "id": "FD-10",
+    "source": "FD-10_Jacket.png",
+    "source_sha256": "63cc7b6856ea28ace80e81ad9d70b76b3e612b7658b0187d31a322ccc8ed225d",
+    "original_dimensions": [
+      239,
+      264
+    ],
+    "web_dimensions": [
+      239,
+      264
+    ],
+    "file": "FD-10.webp",
+    "bytes": 21796
+  },
+  {
+    "id": "FD-11",
+    "source": "FD-11_Dress.png",
+    "source_sha256": "cac4a23086cd9816173235a1ea08ee771cb8b848c1ba2763ee0e482c96ecdc9e",
+    "original_dimensions": [
+      192,
+      319
+    ],
+    "web_dimensions": [
+      192,
+      319
+    ],
+    "file": "FD-11.webp",
+    "bytes": 21080
+  },
+  {
+    "id": "FD-12",
+    "source": "FD-12_Paper_pattern_pieces.png",
+    "source_sha256": "c13e3163b6e44b6299d1e3e3661e96bca24a325210b4d6ac959a16c81d6a6d38",
+    "original_dimensions": [
+      277,
+      274
+    ],
+    "web_dimensions": [
+      277,
+      274
+    ],
+    "file": "FD-12.webp",
+    "bytes": 15238
+  },
+  {
+    "id": "FD-13",
+    "source": "FD-13_Draped_fabric.png",
+    "source_sha256": "041125a3c06a61041503d1affd443b57031b76f7782469d69684c9b9fe87fd23",
+    "original_dimensions": [
+      284,
+      282
+    ],
+    "web_dimensions": [
+      284,
+      282
+    ],
+    "file": "FD-13.webp",
+    "bytes": 27440
+  },
+  {
+    "id": "FD-14",
+    "source": "FD-14_Vintage_sewing_machine.png",
+    "source_sha256": "edfe996a3f34f652912f71af5ac143f3f45fa5907f60fcefb04fb8d061fcd406",
+    "original_dimensions": [
+      322,
+      236
+    ],
+    "web_dimensions": [
+      322,
+      236
+    ],
+    "file": "FD-14.webp",
+    "bytes": 22816
+  },
+  {
+    "id": "FD-15",
+    "source": "FD-15_Contemporary_sewing_machine.png",
+    "source_sha256": "68e807bde74f27600d5e0f9faa48f72685767156b638208f192bae2a1307935e",
+    "original_dimensions": [
+      282,
+      235
+    ],
+    "web_dimensions": [
+      282,
+      235
+    ],
+    "file": "FD-15.webp",
+    "bytes": 15212
+  },
+  {
+    "id": "HA-01",
+    "source": "HA-01_Loose_Cobalt_Thread_Flourish.png",
+    "source_sha256": "eea59d8415a6f5a6585d67c3ac918b9570e44c83d47518b581af920125ec1760",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-01.webp",
+    "bytes": 71866
+  },
+  {
+    "id": "HA-02",
+    "source": "HA-02_Looping_Golden_Thread.png",
+    "source_sha256": "c5c50102d24eb2bb86ebf671e646ae08a86e0ee94fcb82a4758ea41d6080a3f0",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-02.webp",
+    "bytes": 75550
+  },
+  {
+    "id": "HA-03",
+    "source": "HA-03_Coral_Thread_Flourish.png",
+    "source_sha256": "93152fc1860a418fa37fee7cc255bc7e697751548f7c2aaa4f5d417bf89c2053",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-03.webp",
+    "bytes": 141486
+  },
+  {
+    "id": "HA-04",
+    "source": "HA-04_Measuring_Tape_Bow.png",
+    "source_sha256": "e7d042eb2dfd7dc00cddbde59c6a5d14f3466378f68fb5bf38a241268862ecf5",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "HA-04.webp",
+    "bytes": 90254
+  },
+  {
+    "id": "HA-05",
+    "source": "HA-05_Zipper_and_Zipper_Pull.png",
+    "source_sha256": "d1eb6902122bbd495459cba455aaf8e432f97a4d70c14dc360c6989ccdadc83a",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "HA-05.webp",
+    "bytes": 171888
+  },
+  {
+    "id": "HA-06",
+    "source": "HA-06_Fabric_Ribbon.png",
+    "source_sha256": "034f01dff18d09a77cbc40fe3d43e3a9a7f4d9f9e9471f4a600a0a08fbb8f655",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "HA-06.webp",
+    "bytes": 121372
+  },
+  {
+    "id": "HA-07",
+    "source": "HA-07_Decorative_Garment_Buttons.png",
+    "source_sha256": "3850cb4e200b1a214f3c0c433b066c903226abd5e59f78cb2249f8a4204d6135",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-07.webp",
+    "bytes": 120136
+  },
+  {
+    "id": "HA-07a",
+    "source": "HA-07a_Button_Coral_Enamel_4Hole.png",
+    "source_sha256": "7dc5937e1720f888bdbe2e10da351a1162f936b6b38883c73d8fd610a21c3f19",
+    "original_dimensions": [
+      334,
+      334
+    ],
+    "web_dimensions": [
+      334,
+      334
+    ],
+    "file": "HA-07a.webp",
+    "bytes": 19818
+  },
+  {
+    "id": "HA-07b",
+    "source": "HA-07b_Button_Brushed_Brass_Shank.png",
+    "source_sha256": "6119eb88db5b3b22e6575f8b0d298ad2969da0024175d53e30871077fe5fa58e",
+    "original_dimensions": [
+      323,
+      256
+    ],
+    "web_dimensions": [
+      323,
+      256
+    ],
+    "file": "HA-07b.webp",
+    "bytes": 18152
+  },
+  {
+    "id": "HA-07c",
+    "source": "HA-07c_Button_Tortoiseshell_Resin.png",
+    "source_sha256": "1023dd6f7fd6ab81f508a55502efa7a887a76b2c4df5dcc29b925b45080bad65",
+    "original_dimensions": [
+      331,
+      328
+    ],
+    "web_dimensions": [
+      331,
+      328
+    ],
+    "file": "HA-07c.webp",
+    "bytes": 20930
+  },
+  {
+    "id": "HA-07d",
+    "source": "HA-07d_Button_Butter_Yellow_Fabric.png",
+    "source_sha256": "217c71cf6fb5bd6fd3e0b30fad2cf77faf0b35b1cd85714c1d16506062daf9a1",
+    "original_dimensions": [
+      330,
+      327
+    ],
+    "web_dimensions": [
+      330,
+      327
+    ],
+    "file": "HA-07d.webp",
+    "bytes": 24876
+  },
+  {
+    "id": "HA-07e",
+    "source": "HA-07e_Button_Emerald_Geometric_2Hole.png",
+    "source_sha256": "f38b9d2118d34504d3f9ed3f89d004d1a3c09507c18db8899e5442adada12202",
+    "original_dimensions": [
+      327,
+      327
+    ],
+    "web_dimensions": [
+      327,
+      327
+    ],
+    "file": "HA-07e.webp",
+    "bytes": 19342
+  },
+  {
+    "id": "HA-07f",
+    "source": "HA-07f_Button_Cornflower_Pearlized.png",
+    "source_sha256": "0cde0197e5290d65ac16c47f38e9ad4fb4b74d88f5b7bd912795169c90e89631",
+    "original_dimensions": [
+      325,
+      323
+    ],
+    "web_dimensions": [
+      325,
+      323
+    ],
+    "file": "HA-07f.webp",
+    "bytes": 20568
+  },
+  {
+    "id": "HA-08",
+    "source": "HA-08_Colorful_Fastening_Clips.png",
+    "source_sha256": "6d48fdd1cbeb4ce75e29599ee9257892d30cd0b6664ac87e93d8294699cd095b",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-08.webp",
+    "bytes": 75374
+  },
+  {
+    "id": "HA-08a",
+    "source": "HA-08a_Clip_Sage_Green_Clamp.png",
+    "source_sha256": "9d98751d091bdcd962a99ae218f1210f1c2f295d9af33ecc56e8d15721a49c16",
+    "original_dimensions": [
+      396,
+      275
+    ],
+    "web_dimensions": [
+      396,
+      275
+    ],
+    "file": "HA-08a.webp",
+    "bytes": 9322
+  },
+  {
+    "id": "HA-08b",
+    "source": "HA-08b_Clip_Coral_Binder.png",
+    "source_sha256": "0b8116ab72d98da7686332df9975161bd448c121f96af7f6735460ea802dfa06",
+    "original_dimensions": [
+      302,
+      339
+    ],
+    "web_dimensions": [
+      302,
+      339
+    ],
+    "file": "HA-08b.webp",
+    "bytes": 14596
+  },
+  {
+    "id": "HA-08c",
+    "source": "HA-08c_Clip_Butter_Yellow_PolkaDot.png",
+    "source_sha256": "069068479519f93874de9e6b53da752b10aeee4a21a6dcd531e9debb3ac29ead",
+    "original_dimensions": [
+      296,
+      342
+    ],
+    "web_dimensions": [
+      296,
+      342
+    ],
+    "file": "HA-08c.webp",
+    "bytes": 15702
+  },
+  {
+    "id": "HA-08d",
+    "source": "HA-08d_Clip_Cobalt_Wide_Clamp.png",
+    "source_sha256": "10cac131a3d8757ac98427a8e8804f9183c9d512e509c7d02cf895197fee3040",
+    "original_dimensions": [
+      405,
+      281
+    ],
+    "web_dimensions": [
+      405,
+      281
+    ],
+    "file": "HA-08d.webp",
+    "bytes": 9242
+  },
+  {
+    "id": "HA-08e",
+    "source": "HA-08e_Clip_Soft_Pink_Scalloped.png",
+    "source_sha256": "06b019b1872534a97fda98746646df293d04bcbf59c492774da20fc28fa07d57",
+    "original_dimensions": [
+      340,
+      321
+    ],
+    "web_dimensions": [
+      340,
+      321
+    ],
+    "file": "HA-08e.webp",
+    "bytes": 13640
+  },
+  {
+    "id": "HA-08f",
+    "source": "HA-08f_Clip_Brushed_Brass_Bulldog.png",
+    "source_sha256": "e29f4ba2805c615fd71beddc5d76deb5be16b04a286848339c1a5cf751e9a543",
+    "original_dimensions": [
+      375,
+      316
+    ],
+    "web_dimensions": [
+      375,
+      316
+    ],
+    "file": "HA-08f.webp",
+    "bytes": 12560
+  },
+  {
+    "id": "HA-09",
+    "source": "HA-09_Patterned_Fabric_Strips.png",
+    "source_sha256": "e495b2c228b3106c120651dc64d5dfe06e0bb72e8b81b8289dcc84381862e514",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "HA-09.webp",
+    "bytes": 231482
+  },
+  {
+    "id": "HA-09a",
+    "source": "HA-09a_Strip_Emerald_Tartan_Plaid.png",
+    "source_sha256": "1b7c6c8b175958f81d1bc8202b1f07fec1f4f022ce10c42ae87c88c7ed0dda4a",
+    "original_dimensions": [
+      868,
+      203
+    ],
+    "web_dimensions": [
+      868,
+      203
+    ],
+    "file": "HA-09a.webp",
+    "bytes": 60332
+  },
+  {
+    "id": "HA-09b",
+    "source": "HA-09b_Strip_Coral_Gingham_Check.png",
+    "source_sha256": "ac6ce9805b39d92b8162516b6c46e9e323f25c3fcb9466c863a31c573065d915",
+    "original_dimensions": [
+      884,
+      199
+    ],
+    "web_dimensions": [
+      884,
+      199
+    ],
+    "file": "HA-09b.webp",
+    "bytes": 32852
+  },
+  {
+    "id": "HA-09c",
+    "source": "HA-09c_Strip_Cornflower_Ticking_Stripe.png",
+    "source_sha256": "9132beec5feaa905e165ab737bbe00ec3bd82adc166f7087058bd11b050f57e4",
+    "original_dimensions": [
+      875,
+      203
+    ],
+    "web_dimensions": [
+      875,
+      203
+    ],
+    "file": "HA-09c.webp",
+    "bytes": 29170
+  },
+  {
+    "id": "HA-09d",
+    "source": "HA-09d_Strip_Butter_Yellow_Windowpane.png",
+    "source_sha256": "4d450f41fec2290f5818b06745e107090c6b5c023c09ea2bfc7690cb067048b2",
+    "original_dimensions": [
+      870,
+      200
+    ],
+    "web_dimensions": [
+      870,
+      200
+    ],
+    "file": "HA-09d.webp",
+    "bytes": 25722
+  },
+  {
+    "id": "HA-09e",
+    "source": "HA-09e_Strip_Burgundy_Polka_Dot.png",
+    "source_sha256": "be9dbe88215b18065ba4a946ab24b7906417ad396c89bac9ed27ea16425afe0e",
+    "original_dimensions": [
+      877,
+      195
+    ],
+    "web_dimensions": [
+      877,
+      195
+    ],
+    "file": "HA-09e.webp",
+    "bytes": 22510
+  },
+  {
+    "id": "HA-09f",
+    "source": "HA-09f_Strip_Geometric_Chevron_Weave.png",
+    "source_sha256": "75c2acb0994aa7b2e3aabb05c9722d40781a2f9f9b6c16a161399138f033ee28",
+    "original_dimensions": [
+      865,
+      185
+    ],
+    "web_dimensions": [
+      865,
+      185
+    ],
+    "file": "HA-09f.webp",
+    "bytes": 54942
+  },
+  {
+    "id": "HA-10",
+    "source": "HA-10_Garment_Snap_Fasteners.png",
+    "source_sha256": "2967c2109e0fcabdd553878053f1241f952a70f3c01f0930bb1ba7f4a7d8dd0f",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-10.webp",
+    "bytes": 41692
+  },
+  {
+    "id": "HA-11",
+    "source": "HA-11_Mechanical_Thread_Tension_Dial.png",
+    "source_sha256": "d829cbd6ead410a425ae1ee91f01001b515b8d903b7649012950c3d83bb513a0",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-11.webp",
+    "bytes": 908528
+  },
+  {
+    "id": "HA-11-faceplate",
+    "source": "HA-11_Faceplate.png",
+    "source_sha256": "05d86f9f9e39384355f22ac680b0da74de81f696f17f48e998e6644a6197e8b3",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-11-faceplate.webp",
+    "bytes": 731526
+  },
+  {
+    "id": "HA-11-knob",
+    "source": "HA-11_Rotating_Knob.png",
+    "source_sha256": "59225745d16a4202f2919ad4d06e7594a08454a9fb28e8bc32adadf92d7f42f4",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-11-knob.webp",
+    "bytes": 360324
+  },
+  {
+    "id": "HA-12",
+    "source": "HA-12_Mechanical_Stitch_Length_Dial.png",
+    "source_sha256": "ffb915b6370fcadfcf130ff8dccb0e6f4e1dd851e410b8f5c83b69a850af2964",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-12.webp",
+    "bytes": 780492
+  },
+  {
+    "id": "HA-12-faceplate",
+    "source": "HA-12_Faceplate.png",
+    "source_sha256": "3a7c8fa094c1d1c3c15f4ce095968980f690e9ed593ce1ac13d7ed5f1196bcae",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-12-faceplate.webp",
+    "bytes": 647790
+  },
+  {
+    "id": "HA-12-knob",
+    "source": "HA-12_Rotating_Knob.png",
+    "source_sha256": "0e8346a9d2dbda146e099caa7419268b8adb6065aeb95bd9fcc3647b69e9ef65",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-12-knob.webp",
+    "bytes": 303338
+  },
+  {
+    "id": "HA-13",
+    "source": "HA-13_Mechanical_Stitch_Width_Dial.png",
+    "source_sha256": "e7af97353565a3bc076d0bda57439a85fe1813710311245c7793b28bad89da6c",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-13.webp",
+    "bytes": 782858
+  },
+  {
+    "id": "HA-13-faceplate",
+    "source": "HA-13_Faceplate.png",
+    "source_sha256": "98800541446fb42a0656d74230499d46f3c4eb1b67cba8d044cbc31b9193a3fe",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-13-faceplate.webp",
+    "bytes": 709634
+  },
+  {
+    "id": "HA-13-knob",
+    "source": "HA-13_Rotating_Knob.png",
+    "source_sha256": "3747bb781a45296c244eaf9984b9237eb66cf158b91a9df5e3ea7492869bdd38",
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "web_dimensions": [
+      1024,
+      1024
+    ],
+    "file": "HA-13-knob.webp",
+    "bytes": 258076
+  },
+  {
+    "id": "PE-01",
+    "source": "PE-01_Fashion_Sewing_Pattern_Envelope.png",
+    "source_sha256": "8c34d97acf6890da4e6b1136d2ec895cfeefb7fc13e2bbdc2683c4a8a53fd118",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "PE-01.webp",
+    "bytes": 168602
+  },
+  {
+    "id": "PE-02",
+    "source": "PE-02_Needle_Packaging.png",
+    "source_sha256": "9711ac9131967d25d4939fa7234b99639a375bc083f09620020f33f1307df3b5",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "PE-02.webp",
+    "bytes": 140302
+  },
+  {
+    "id": "PE-03",
+    "source": "PE-03_Haberdashery_Packaging.png",
+    "source_sha256": "2df04854c35f0427db148bdc0cb264974276327c857fc29559559ea4672f91d0",
+    "original_dimensions": [
+      1200,
+      896
+    ],
+    "web_dimensions": [
+      1200,
+      896
+    ],
+    "file": "PE-03.webp",
+    "bytes": 103012
+  },
+  {
+    "id": "PE-04",
+    "source": "PE-04_Decorative_Fabric_Label.png",
+    "source_sha256": "e6c62596d1e6080a3b40125d59698def2631d57c770989fdcd06e93960750404",
+    "original_dimensions": [
+      1376,
+      768
+    ],
+    "web_dimensions": [
+      1376,
+      768
+    ],
+    "file": "PE-04.webp",
+    "bytes": 179950
+  },
+  {
+    "id": "PE-05",
+    "source": "PE-05_Dressmakers_Hanging_Tag.png",
+    "source_sha256": "5ba260d8b77359322ec63dae614c8648c42daeaa9dffdd90e7aa0b7d6554202e",
+    "original_dimensions": [
+      848,
+      1264
+    ],
+    "web_dimensions": [
+      848,
+      1264
+    ],
+    "file": "PE-05.webp",
+    "bytes": 165450
+  },
+  {
+    "id": "PE-06",
+    "source": "PE-06_Ornamental_Printed_Frame.png",
+    "source_sha256": "f10c5a05c66bdffd31c1a979cd621694a87ce73d8a206874c1112f44e0868c98",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "PE-06.webp",
+    "bytes": 178520
+  },
+  {
+    "id": "PE-07",
+    "source": "PE-07_Sewing_Instruction_Slip.png",
+    "source_sha256": "164f3596536ab351838d1cac3239e66546155d36b0f3039d5fca2d6fc101d90a",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "PE-07.webp",
+    "bytes": 115912
+  },
+  {
+    "id": "PE-08",
+    "source": "PE-08_Editorial_Fashion_Magazine_Composition.png",
+    "source_sha256": "52d661264f7ca427b07fd9f7e19465bb073dc6c9adcf37a3ef74a6235dc59387",
+    "original_dimensions": [
+      896,
+      1200
+    ],
+    "web_dimensions": [
+      896,
+      1200
+    ],
+    "file": "PE-08.webp",
+    "bytes": 193208
+  },
+  {
+    "id": "SN-01",
+    "source": "SN-01_Dressmaking_Scissors.png",
+    "source_sha256": "105af31664ff3985e0b31bdc135f24770a36641c22e01ab9af4f934d776c9d52",
+    "original_dimensions": [
+      773,
+      1050
+    ],
+    "web_dimensions": [
+      773,
+      1050
+    ],
+    "file": "SN-01.webp",
+    "bytes": 72438
+  },
+  {
+    "id": "SN-02",
+    "source": "SN-02_Ornamental_Embroidery_Scissors.png",
+    "source_sha256": "db405af5d25cead1bc8eda428b3c6b217284a5f741273bc5ce9494fe11256d04",
+    "original_dimensions": [
+      649,
+      786
+    ],
+    "web_dimensions": [
+      649,
+      786
+    ],
+    "file": "SN-02.webp",
+    "bytes": 55214
+  },
+  {
+    "id": "SN-03",
+    "source": "SN-03_Thread_Spool.png",
+    "source_sha256": "843adb94e8091c360dc8ac188c955e3684fbcb8a667d1e8c11c5a749aecb8513",
+    "original_dimensions": [
+      833,
+      1028
+    ],
+    "web_dimensions": [
+      833,
+      1028
+    ],
+    "file": "SN-03.webp",
+    "bytes": 153198
+  },
+  {
+    "id": "SN-04",
+    "source": "SN-04_Pincushion.png",
+    "source_sha256": "7cdd04d3119d7bdc0186864265fcf4af17bf3bd20de2eea18326c06953396f37",
+    "original_dimensions": [
+      885,
+      807
+    ],
+    "web_dimensions": [
+      885,
+      807
+    ],
+    "file": "SN-04.webp",
+    "bytes": 112570
+  },
+  {
+    "id": "SN-05",
+    "source": "SN-05_Measuring_Tape.png",
+    "source_sha256": "8b4fb60008497551f3a6e91f2e5efec74168c616fd95decb4e73193dd0e90755",
+    "original_dimensions": [
+      1127,
+      774
+    ],
+    "web_dimensions": [
+      1127,
+      774
+    ],
+    "file": "SN-05.webp",
+    "bytes": 108580
+  },
+  {
+    "id": "SN-06",
+    "source": "SN-06_Needle_and_Thread.png",
+    "source_sha256": "614355d3131f28e1319d529399c53b8e08cfa436e1a1e41b31c20a2906bb4e9e",
+    "original_dimensions": [
+      1050,
+      782
+    ],
+    "web_dimensions": [
+      1050,
+      782
+    ],
+    "file": "SN-06.webp",
+    "bytes": 89942
+  },
+  {
+    "id": "SN-07",
+    "source": "SN-07_Thimble.png",
+    "source_sha256": "beec6e9274024f8902aaa5ebe5fcda0763c6ebfe46b118e729ee6db323bac2d0",
+    "original_dimensions": [
+      605,
+      765
+    ],
+    "web_dimensions": [
+      605,
+      765
+    ],
+    "file": "SN-07.webp",
+    "bytes": 106954
+  },
+  {
+    "id": "SN-08",
+    "source": "SN-08_Seam_Ripper.png",
+    "source_sha256": "bbdb58e5a4ca78d25524c60fccce29800dffb79afa6f9511177cb4d2a31d8696",
+    "original_dimensions": [
+      588,
+      1098
+    ],
+    "web_dimensions": [
+      588,
+      1098
+    ],
+    "file": "SN-08.webp",
+    "bytes": 43960
+  },
+  {
+    "id": "SN-09",
+    "source": "SN-09_Button_Card.png",
+    "source_sha256": "6f89011813279651636b54da4665caa22cb5d405843570225b7f4c116fc48cd9",
+    "original_dimensions": [
+      454,
+      1006
+    ],
+    "web_dimensions": [
+      454,
+      1006
+    ],
+    "file": "SN-09.webp",
+    "bytes": 51388
+  },
+  {
+    "id": "SN-10",
+    "source": "SN-10_Sewing_Machine_Bobbin.png",
+    "source_sha256": "3add80a66a665d1d94174d17c747f94e0fbec6d56cd5b1c58e9ebf7901cdbd3e",
+    "original_dimensions": [
+      877,
+      826
+    ],
+    "web_dimensions": [
+      877,
+      826
+    ],
+    "file": "SN-10.webp",
+    "bytes": 130856
+  },
+  {
+    "id": "SN-11",
+    "source": "SN-11_Gold_Safety_Pin.png",
+    "source_sha256": "d7bd9e96413c94c16217cbe3cc1d2a9f463c47fcff46a5173b3f2cc9ceea674b",
+    "original_dimensions": [
+      709,
+      770
+    ],
+    "web_dimensions": [
+      709,
+      770
+    ],
+    "file": "SN-11.webp",
+    "bytes": 58676
+  },
+  {
+    "id": "SN-12",
+    "source": "SN-12_Binder_Clip.png",
+    "source_sha256": "5301d0c3790259a61b5cb1f2d8988783332f5cdfb772c9a8ff01746658c2890a",
+    "original_dimensions": [
+      832,
+      839
+    ],
+    "web_dimensions": [
+      832,
+      839
+    ],
+    "file": "SN-12.webp",
+    "bytes": 87228
+  },
+  {
+    "id": "SN-13",
+    "source": "SN-13_Needle_Book.png",
+    "source_sha256": "5839acfeef773b16934999d39eee81ca1ef3e1274ccfb77bcd188f7856b40e35",
+    "original_dimensions": [
+      1073,
+      848
+    ],
+    "web_dimensions": [
+      1073,
+      848
+    ],
+    "file": "SN-13.webp",
+    "bytes": 112530
+  },
+  {
+    "id": "TS-01",
+    "source": "TS-01_Fine_Ribbed_Weave.png",
+    "source_sha256": "e3139b169dd2fc31eaf510d26df8454e787fd88cd25c30ccbb34f69a052d97fd",
+    "original_dimensions": [
+      1086,
+      1448
+    ],
+    "web_dimensions": [
+      1050,
+      1400
+    ],
+    "file": "TS-01.webp",
+    "bytes": 671276
+  },
+  {
+    "id": "TS-02",
+    "source": "TS-02_Cross_Stitch_Grid.png",
+    "source_sha256": "1acfd2548008186ad6661990bbd0bd28d6e9d6b500cb6d91bb6eacc0a87d33ae",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-02.webp",
+    "bytes": 712076
+  },
+  {
+    "id": "TS-03",
+    "source": "TS-03_Multicolored_Plaid.png",
+    "source_sha256": "f86a1e3096283d9894b629f912b1c8a7a0baca4f245b6a72eb9b6ee714390057",
+    "original_dimensions": [
+      1086,
+      1448
+    ],
+    "web_dimensions": [
+      1050,
+      1400
+    ],
+    "file": "TS-03.webp",
+    "bytes": 810792
+  },
+  {
+    "id": "TS-04",
+    "source": "TS-04_Fine_Ticking_Stripes.png",
+    "source_sha256": "293f3d1d6a7ff6420c0a707c27af8f4544e684d8fed1834208273076ab5ebd2a",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-04.webp",
+    "bytes": 524860
+  },
+  {
+    "id": "TS-05",
+    "source": "TS-05_Small_Scale_Gingham.png",
+    "source_sha256": "d7901cab62e805f338bf076420982b7dc0c33a59420f744e140ff4ca816b5aaf",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-05.webp",
+    "bytes": 811724
+  },
+  {
+    "id": "TS-06",
+    "source": "TS-06_Stitched_Stripes_With_Dots.png",
+    "source_sha256": "f18362e94d2c205ed3bc34c4a46d25ddf13900e8ce54ead82bdbddc85e7eefc2",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-06.webp",
+    "bytes": 710262
+  },
+  {
+    "id": "TS-07",
+    "source": "TS-07_Multicolor_Vertical_Stripes.png",
+    "source_sha256": "d02edad49c5fc8fa538eb4292b481fe47c3274bac435887027a20cc0e96b9b05",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-07.webp",
+    "bytes": 686344
+  },
+  {
+    "id": "TS-08",
+    "source": "TS-08_Undulating_Colorful_Bands.png",
+    "source_sha256": "5fea6869ddc64cc47d542a72502cd477159c869b785452167fca217313b9e36c",
+    "original_dimensions": [
+      1122,
+      1402
+    ],
+    "web_dimensions": [
+      1120,
+      1400
+    ],
+    "file": "TS-08.webp",
+    "bytes": 876876
+  },
+  {
+    "id": "TS-09",
+    "source": "TS-09_Striped_Geometric_Composition.png",
+    "source_sha256": "90d9c85c11fc153810302c0df68fedffaa181ba7afd179120d0bc9504e0a370e",
+    "original_dimensions": [
+      1122,
+      1402
+    ],
+    "web_dimensions": [
+      1120,
+      1400
+    ],
+    "file": "TS-09.webp",
+    "bytes": 682598
+  },
+  {
+    "id": "TS-10",
+    "source": "TS-10_Interlocking_Geometric_Repeat.png",
+    "source_sha256": "5602b5e04544892cfe5bde092e71cb19c3d15ea9c3f365f6f51d5b4dd8c096e5",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-10.webp",
+    "bytes": 707376
+  },
+  {
+    "id": "TS-11",
+    "source": "TS-11_Repeating_Stitched_Arches.png",
+    "source_sha256": "ef560a2fdd497d8c35604226ca2dc1a8c339fbac770056e51dcf62464c6f2433",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-11.webp",
+    "bytes": 640228
+  },
+  {
+    "id": "TS-12",
+    "source": "TS-12_Organic_Embroidered_Textile_Fields.png",
+    "source_sha256": "129564c3f1ce9b15b22ee45e8095e62b3c81a70d744c041eb40bcd3d6f7b2929",
+    "original_dimensions": [
+      1122,
+      1402
+    ],
+    "web_dimensions": [
+      1120,
+      1400
+    ],
+    "file": "TS-12.webp",
+    "bytes": 866570
+  },
+  {
+    "id": "TS-13",
+    "source": "TS-13_Polka_Dots.png",
+    "source_sha256": "3eafd9b2f218ad8e3857d85cfcd864d8afc59fdbcc8d8fd1ac319053bf8e81c6",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-13.webp",
+    "bytes": 706398
+  },
+  {
+    "id": "TS-14",
+    "source": "TS-14_Woven_Crosshatch.png",
+    "source_sha256": "9c245fa43e6305838dd12f6fbfc1a1eee4c57eee5bb28b7c6237f0ed4fe94015",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-14.webp",
+    "bytes": 686488
+  },
+  {
+    "id": "TS-15",
+    "source": "TS-15_Eclectic_Patchwork.png",
+    "source_sha256": "fb68bb98c46bbf407ed94e6316853ecea67b045ec8cf135914e8923c1123b674",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "web_dimensions": [
+      1254,
+      1254
+    ],
+    "file": "TS-15.webp",
+    "bytes": 875078
+  }
+]
