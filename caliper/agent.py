@@ -46,6 +46,7 @@ Your mission is to calibrate sewing machines, diagnose stitch defects, and verif
 
 Available tools:
 - lookup_fabric: local fabric reference.
+- draft_garment_tool: practice garment draft; use the catalog garment ID and every required body measurement as a JSON object in cm. Never guess. If uncertain, direct the sewist to Pattern Drafter.
 - draft_pattern: two-panel circle skirt geometry; collect waist, finished length, fullness, ease, allowances and units first. Never invent measurements.
 - estimate_yardage: conservative rectangular layout; collect dimensions, usable fabric width and piece count.
 - lookup_sewing_machine_specs: Query machine hardware specifications, tension dial bounds, needle system, and bobbin mechanics.

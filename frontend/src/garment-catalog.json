@@ -1,0 +1,4037 @@
+{
+ "sizes": {
+  "XS": {
+   "bust": 82,
+   "waist": 64,
+   "hip": 89,
+   "shoulder": 37,
+   "torso_len": 41,
+   "inseam": 76,
+   "arm_len": 56,
+   "upper_arm": 25,
+   "armhole_depth": 17.7,
+   "neck": 31.2,
+   "hip_depth": 20,
+   "rise": 25.2,
+   "thigh": 50.7,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 21.4
+  },
+  "S": {
+   "bust": 87,
+   "waist": 69,
+   "hip": 94,
+   "shoulder": 38,
+   "torso_len": 42,
+   "inseam": 77,
+   "arm_len": 57,
+   "upper_arm": 26,
+   "armhole_depth": 18.5,
+   "neck": 33.1,
+   "hip_depth": 20,
+   "rise": 26.5,
+   "thigh": 53.6,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 22.6
+  },
+  "M": {
+   "bust": 93,
+   "waist": 75,
+   "hip": 100,
+   "shoulder": 39,
+   "torso_len": 43,
+   "inseam": 78,
+   "arm_len": 58,
+   "upper_arm": 28,
+   "armhole_depth": 19.5,
+   "neck": 35.3,
+   "hip_depth": 20,
+   "rise": 28.0,
+   "thigh": 57.0,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 24.0
+  },
+  "L": {
+   "bust": 100,
+   "waist": 82,
+   "hip": 107,
+   "shoulder": 41,
+   "torso_len": 44,
+   "inseam": 78,
+   "arm_len": 59,
+   "upper_arm": 30,
+   "armhole_depth": 20.7,
+   "neck": 38.0,
+   "hip_depth": 20,
+   "rise": 29.8,
+   "thigh": 61.0,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 25.7
+  },
+  "XL": {
+   "bust": 108,
+   "waist": 90,
+   "hip": 115,
+   "shoulder": 42,
+   "torso_len": 45,
+   "inseam": 79,
+   "arm_len": 60,
+   "upper_arm": 32,
+   "armhole_depth": 22.0,
+   "neck": 41.0,
+   "hip_depth": 20,
+   "rise": 31.8,
+   "thigh": 65.5,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 27.6
+  },
+  "2XL": {
+   "bust": 117,
+   "waist": 99,
+   "hip": 124,
+   "shoulder": 44,
+   "torso_len": 46,
+   "inseam": 79,
+   "arm_len": 61,
+   "upper_arm": 35,
+   "armhole_depth": 23.5,
+   "neck": 44.5,
+   "hip_depth": 20,
+   "rise": 34.0,
+   "thigh": 70.7,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 29.8
+  },
+  "3XL": {
+   "bust": 126,
+   "waist": 109,
+   "hip": 134,
+   "shoulder": 45,
+   "torso_len": 47,
+   "inseam": 80,
+   "arm_len": 62,
+   "upper_arm": 38,
+   "armhole_depth": 25.0,
+   "neck": 47.9,
+   "hip_depth": 20,
+   "rise": 36.5,
+   "thigh": 76.4,
+   "ankle": 24,
+   "garment_length": 60,
+   "skirt_length": 60,
+   "shorts_length": 20,
+   "brief_rise": 32.2
+  }
+ },
+ "garments": [
+  {
+   "id": "classic_crew_tshirt",
+   "label": "Classic crewneck T-shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "vneck_tshirt",
+   "label": "V-neck T-shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "scoop_tshirt",
+   "label": "Scoop-neck T-shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "boat_tshirt",
+   "label": "Boat-neck T-shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "long_sleeve_tee",
+   "label": "Long-sleeve T-shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "cap_sleeve_tee",
+   "label": "Relaxed cap-sleeve tee",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "tank_top",
+   "label": "Scoop-neck tank",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9
+    }
+   }
+  },
+  {
+   "id": "square_neck_top",
+   "label": "Square-neck top",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9
+    }
+   }
+  },
+  {
+   "id": "sweetheart_top",
+   "label": "Sweetheart-neck top",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9
+    }
+   }
+  },
+  {
+   "id": "fitted_vneck_shirt",
+   "label": "Fitted V-neck shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "fitted_peter_pan_blouse",
+   "label": "Peter Pan collar blouse",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "mandarin_shirt",
+   "label": "Mandarin collar shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "classic_shirt",
+   "label": "Classic collared shirt",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "short_sleeve_blouse",
+   "label": "Short-sleeve blouse",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "puff_blouse",
+   "label": "Puff-sleeve blouse",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "three_quarter_blouse",
+   "label": "Three-quarter sleeve blouse",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "boxy_top",
+   "label": "Boxy woven top",
+   "category": "Tops & shirts",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 60,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 60,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 60,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 60,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 60,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 60,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 60,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "straight_skirt",
+   "label": "Straight skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length",
+    "hip",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60,
+     "hip": 89,
+     "hip_depth": 20
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60,
+     "hip": 94,
+     "hip_depth": 20
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60,
+     "hip": 100,
+     "hip_depth": 20
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60,
+     "hip": 107,
+     "hip_depth": 20
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60,
+     "hip": 115,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60,
+     "hip": 124,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60,
+     "hip": 134,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "a_line_skirt",
+   "label": "A-line skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length",
+    "hip",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60,
+     "hip": 89,
+     "hip_depth": 20
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60,
+     "hip": 94,
+     "hip_depth": 20
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60,
+     "hip": 100,
+     "hip_depth": 20
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60,
+     "hip": 107,
+     "hip_depth": 20
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60,
+     "hip": 115,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60,
+     "hip": 124,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60,
+     "hip": 134,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "pencil_skirt",
+   "label": "Pencil skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length",
+    "hip",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60,
+     "hip": 89,
+     "hip_depth": 20
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60,
+     "hip": 94,
+     "hip_depth": 20
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60,
+     "hip": 100,
+     "hip_depth": 20
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60,
+     "hip": 107,
+     "hip_depth": 20
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60,
+     "hip": 115,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60,
+     "hip": 124,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60,
+     "hip": 134,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "quarter_circle_skirt",
+   "label": "Quarter-circle skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60
+    }
+   }
+  },
+  {
+   "id": "half_circle_skirt",
+   "label": "Half-circle skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60
+    }
+   }
+  },
+  {
+   "id": "full_circle_skirt",
+   "label": "Full-circle skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60
+    }
+   }
+  },
+  {
+   "id": "gathered_skirt",
+   "label": "Gathered skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60
+    }
+   }
+  },
+  {
+   "id": "tiered_skirt",
+   "label": "Two-tier gathered skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60
+    }
+   }
+  },
+  {
+   "id": "wrap_skirt",
+   "label": "Wrap skirt",
+   "category": "Skirts",
+   "required_fields": [
+    "waist",
+    "skirt_length",
+    "hip",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "skirt_length": 60,
+     "hip": 89,
+     "hip_depth": 20
+    },
+    "S": {
+     "waist": 69,
+     "skirt_length": 60,
+     "hip": 94,
+     "hip_depth": 20
+    },
+    "M": {
+     "waist": 75,
+     "skirt_length": 60,
+     "hip": 100,
+     "hip_depth": 20
+    },
+    "L": {
+     "waist": 82,
+     "skirt_length": 60,
+     "hip": 107,
+     "hip_depth": 20
+    },
+    "XL": {
+     "waist": 90,
+     "skirt_length": 60,
+     "hip": 115,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "skirt_length": 60,
+     "hip": 124,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "skirt_length": 60,
+     "hip": 134,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "wide_leg_trousers",
+   "label": "Wide-leg trousers",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80
+    }
+   }
+  },
+  {
+   "id": "straight_khaki",
+   "label": "Straight-leg khakis",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam",
+    "ankle"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76,
+     "ankle": 24
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77,
+     "ankle": 24
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80,
+     "ankle": 24
+    }
+   }
+  },
+  {
+   "id": "tapered_trousers",
+   "label": "Tapered trousers",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam",
+    "ankle"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76,
+     "ankle": 24
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77,
+     "ankle": 24
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80,
+     "ankle": 24
+    }
+   }
+  },
+  {
+   "id": "relaxed_pants",
+   "label": "Relaxed elastic-waist pants",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam",
+    "ankle"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76,
+     "ankle": 24
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77,
+     "ankle": 24
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80,
+     "ankle": 24
+    }
+   }
+  },
+  {
+   "id": "palazzo",
+   "label": "Palazzo pants",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80
+    }
+   }
+  },
+  {
+   "id": "cropped_trousers",
+   "label": "Cropped trousers",
+   "category": "Pants & khakis",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "inseam",
+    "ankle"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "inseam": 76,
+     "ankle": 24
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "inseam": 77,
+     "ankle": 24
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "inseam": 78,
+     "ankle": 24
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "inseam": 79,
+     "ankle": 24
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "inseam": 80,
+     "ankle": 24
+    }
+   }
+  },
+  {
+   "id": "tailored_shorts",
+   "label": "Tailored shorts",
+   "category": "Shorts",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "shorts_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "shorts_length": 20
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "shorts_length": 20
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "shorts_length": 20
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "shorts_length": 20
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "shorts_length": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "shorts_length": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "shorts_length": 20
+    }
+   }
+  },
+  {
+   "id": "elastic_shorts",
+   "label": "Elastic-waist shorts",
+   "category": "Shorts",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "shorts_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "shorts_length": 20
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "shorts_length": 20
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "shorts_length": 20
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "shorts_length": 20
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "shorts_length": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "shorts_length": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "shorts_length": 20
+    }
+   }
+  },
+  {
+   "id": "bermuda_shorts",
+   "label": "Bermuda shorts",
+   "category": "Shorts",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "shorts_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "shorts_length": 20
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "shorts_length": 20
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "shorts_length": 20
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "shorts_length": 20
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "shorts_length": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "shorts_length": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "shorts_length": 20
+    }
+   }
+  },
+  {
+   "id": "wide_shorts",
+   "label": "Wide-leg shorts",
+   "category": "Shorts",
+   "required_fields": [
+    "waist",
+    "hip",
+    "rise",
+    "thigh",
+    "shorts_length"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "rise": 25.2,
+     "thigh": 50.7,
+     "shorts_length": 20
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "rise": 26.5,
+     "thigh": 53.6,
+     "shorts_length": 20
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "rise": 28.0,
+     "thigh": 57.0,
+     "shorts_length": 20
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "rise": 29.8,
+     "thigh": 61.0,
+     "shorts_length": 20
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "rise": 31.8,
+     "thigh": 65.5,
+     "shorts_length": 20
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "rise": 34.0,
+     "thigh": 70.7,
+     "shorts_length": 20
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "rise": 36.5,
+     "thigh": 76.4,
+     "shorts_length": 20
+    }
+   }
+  },
+  {
+   "id": "shift_dress",
+   "label": "Shift dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "tshirt_dress",
+   "label": "T-shirt dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "fitted_dress",
+   "label": "Fitted sheath dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "a_line_dress",
+   "label": "A-line dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20
+    }
+   }
+  },
+  {
+   "id": "long_sleeve_dress",
+   "label": "Long-sleeve knit dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "vneck_dress",
+   "label": "V-neck day dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "shirt_dress",
+   "label": "Collared shirt dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "peter_pan_dress",
+   "label": "Peter Pan day dress",
+   "category": "Dresses",
+   "required_fields": [
+    "bust",
+    "waist",
+    "hip",
+    "shoulder",
+    "torso_len",
+    "garment_length",
+    "armhole_depth",
+    "neck",
+    "hip_depth",
+    "upper_arm",
+    "arm_len"
+   ],
+   "presets": {
+    "XS": {
+     "bust": 82,
+     "waist": 64,
+     "hip": 89,
+     "shoulder": 37,
+     "torso_len": 41,
+     "garment_length": 100,
+     "armhole_depth": 17.7,
+     "neck": 31.2,
+     "hip_depth": 20,
+     "upper_arm": 25,
+     "arm_len": 56
+    },
+    "S": {
+     "bust": 87,
+     "waist": 69,
+     "hip": 94,
+     "shoulder": 38,
+     "torso_len": 42,
+     "garment_length": 100,
+     "armhole_depth": 18.5,
+     "neck": 33.1,
+     "hip_depth": 20,
+     "upper_arm": 26,
+     "arm_len": 57
+    },
+    "M": {
+     "bust": 93,
+     "waist": 75,
+     "hip": 100,
+     "shoulder": 39,
+     "torso_len": 43,
+     "garment_length": 100,
+     "armhole_depth": 19.5,
+     "neck": 35.3,
+     "hip_depth": 20,
+     "upper_arm": 28,
+     "arm_len": 58
+    },
+    "L": {
+     "bust": 100,
+     "waist": 82,
+     "hip": 107,
+     "shoulder": 41,
+     "torso_len": 44,
+     "garment_length": 100,
+     "armhole_depth": 20.7,
+     "neck": 38.0,
+     "hip_depth": 20,
+     "upper_arm": 30,
+     "arm_len": 59
+    },
+    "XL": {
+     "bust": 108,
+     "waist": 90,
+     "hip": 115,
+     "shoulder": 42,
+     "torso_len": 45,
+     "garment_length": 100,
+     "armhole_depth": 22.0,
+     "neck": 41.0,
+     "hip_depth": 20,
+     "upper_arm": 32,
+     "arm_len": 60
+    },
+    "2XL": {
+     "bust": 117,
+     "waist": 99,
+     "hip": 124,
+     "shoulder": 44,
+     "torso_len": 46,
+     "garment_length": 100,
+     "armhole_depth": 23.5,
+     "neck": 44.5,
+     "hip_depth": 20,
+     "upper_arm": 35,
+     "arm_len": 61
+    },
+    "3XL": {
+     "bust": 126,
+     "waist": 109,
+     "hip": 134,
+     "shoulder": 45,
+     "torso_len": 47,
+     "garment_length": 100,
+     "armhole_depth": 25.0,
+     "neck": 47.9,
+     "hip_depth": 20,
+     "upper_arm": 38,
+     "arm_len": 62
+    }
+   }
+  },
+  {
+   "id": "bikini_brief",
+   "label": "Bikini briefs",
+   "category": "Underwear",
+   "required_fields": [
+    "waist",
+    "hip",
+    "brief_rise"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "brief_rise": 21.4
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "brief_rise": 22.6
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "brief_rise": 24.0
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "brief_rise": 25.7
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "brief_rise": 27.6
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "brief_rise": 29.8
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "brief_rise": 32.2
+    }
+   }
+  },
+  {
+   "id": "high_cut_brief",
+   "label": "High-cut everyday briefs",
+   "category": "Underwear",
+   "required_fields": [
+    "waist",
+    "hip",
+    "brief_rise"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "brief_rise": 21.4
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "brief_rise": 22.6
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "brief_rise": 24.0
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "brief_rise": 25.7
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "brief_rise": 27.6
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "brief_rise": 29.8
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "brief_rise": 32.2
+    }
+   }
+  },
+  {
+   "id": "full_brief",
+   "label": "Full-coverage briefs",
+   "category": "Underwear",
+   "required_fields": [
+    "waist",
+    "hip",
+    "brief_rise"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "brief_rise": 21.4
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "brief_rise": 22.6
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "brief_rise": 24.0
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "brief_rise": 25.7
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "brief_rise": 27.6
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "brief_rise": 29.8
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "brief_rise": 32.2
+    }
+   }
+  },
+  {
+   "id": "boyshort",
+   "label": "Boyshort underwear",
+   "category": "Underwear",
+   "required_fields": [
+    "waist",
+    "hip",
+    "brief_rise",
+    "thigh"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "brief_rise": 21.4,
+     "thigh": 50.7
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "brief_rise": 22.6,
+     "thigh": 53.6
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "brief_rise": 24.0,
+     "thigh": 57.0
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "brief_rise": 25.7,
+     "thigh": 61.0
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "brief_rise": 27.6,
+     "thigh": 65.5
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "brief_rise": 29.8,
+     "thigh": 70.7
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "brief_rise": 32.2,
+     "thigh": 76.4
+    }
+   }
+  },
+  {
+   "id": "boxer_brief",
+   "label": "Boxer briefs (unisex block)",
+   "category": "Underwear",
+   "required_fields": [
+    "waist",
+    "hip",
+    "brief_rise",
+    "thigh"
+   ],
+   "presets": {
+    "XS": {
+     "waist": 64,
+     "hip": 89,
+     "brief_rise": 21.4,
+     "thigh": 50.7
+    },
+    "S": {
+     "waist": 69,
+     "hip": 94,
+     "brief_rise": 22.6,
+     "thigh": 53.6
+    },
+    "M": {
+     "waist": 75,
+     "hip": 100,
+     "brief_rise": 24.0,
+     "thigh": 57.0
+    },
+    "L": {
+     "waist": 82,
+     "hip": 107,
+     "brief_rise": 25.7,
+     "thigh": 61.0
+    },
+    "XL": {
+     "waist": 90,
+     "hip": 115,
+     "brief_rise": 27.6,
+     "thigh": 65.5
+    },
+    "2XL": {
+     "waist": 99,
+     "hip": 124,
+     "brief_rise": 29.8,
+     "thigh": 70.7
+    },
+    "3XL": {
+     "waist": 109,
+     "hip": 134,
+     "brief_rise": 32.2,
+     "thigh": 76.4
+    }
+   }
+  }
+ ],
+ "measurement_labels": {
+  "bust": "Bust / chest",
+  "waist": "Waist",
+  "hip": "Full hip",
+  "shoulder": "Shoulder width",
+  "torso_len": "Back neck to waist",
+  "arm_len": "Shoulder to wrist",
+  "upper_arm": "Upper arm circumference",
+  "armhole_depth": "Shoulder to underarm",
+  "neck": "Neck circumference",
+  "hip_depth": "Waist to full hip",
+  "rise": "Seated crotch depth",
+  "thigh": "Upper thigh circumference",
+  "inseam": "Inseam",
+  "ankle": "Ankle circumference",
+  "garment_length": "Finished length from shoulder",
+  "skirt_length": "Finished length from waist",
+  "shorts_length": "Finished inseam",
+  "brief_rise": "Waist to crotch depth"
+ }
+}

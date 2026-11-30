@@ -103,11 +103,12 @@ class TestCaliperTools(unittest.TestCase):
         self.assertIn("SAFE TO OPERATE", safe_str)
 
     def test_tool_definitions_and_schemas(self):
-        self.assertEqual(len(TOOLS), 7)
-        self.assertEqual(len(TOOL_DEFINITIONS), 7)
-        self.assertEqual(len(OPENAI_TOOLS), 7)
-        self.assertEqual(len(OLLAMA_TOOLS), 7)
+        self.assertEqual(len(TOOLS), 8)
+        self.assertEqual(len(TOOL_DEFINITIONS), 8)
+        self.assertEqual(len(OPENAI_TOOLS), 8)
+        self.assertEqual(len(OLLAMA_TOOLS), 8)
 
+        self.assertIn("draft_garment_tool", TOOLS)
         for name, defn in TOOL_DEFINITIONS.items():
             self.assertIn("fn", defn)
             self.assertIn("name", defn)

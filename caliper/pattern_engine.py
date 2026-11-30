@@ -1,223 +1,294 @@
-"""Deterministic parametric garment pattern drafting for Caliper.
-
-The engine intentionally uses a small family of reusable blocks.  Garment
-presets change ease, length and style modifiers; they do not carry bespoke SVG
-coordinate scripts.  Dimensions are centimetres and SVG output is scalable.
+"""Deterministic centimeter-based practice blocks, not a professional fit system.
+Five shared block builders. Seam lines are Bézier curves; cutting offsets are
+numerical approximations. Always sew a toile before cutting final fabric.
 """
 from __future__ import annotations
-
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from html import escape
+import json
 import math
-from typing import Dict, List, Tuple
 
-SCALE = 8.0
-SEAM_ALLOWANCE_CM = 1.5
+SA=1.5
+SIZE_CHART_CM={}
+for size,b,w,h,s,t,i,a in [('XS',82,64,89,37,41,76,56),('S',87,69,94,38,42,77,57),('M',93,75,100,39,43,78,58),('L',100,82,107,41,44,78,59),('XL',108,90,115,42,45,79,60),('2XL',117,99,124,44,46,79,61),('3XL',126,109,134,45,47,80,62)]:
+    SIZE_CHART_CM[size]=dict(bust=b,waist=w,hip=h,shoulder=s,torso_len=t,inseam=i,arm_len=a,upper_arm=round(b*.30),armhole_depth=round(b/6+4,1),neck=round(b*.38,1),hip_depth=20,rise=round(h*.25+3,1),thigh=round(h*.57,1),ankle=24,garment_length=60,skirt_length=60,shorts_length=20,brief_rise=round(h*.24,1))
+FIELD_LABELS={'bust':'Bust / chest','waist':'Waist','hip':'Full hip','shoulder':'Shoulder width','torso_len':'Back neck to waist','arm_len':'Shoulder to wrist','upper_arm':'Upper arm circumference','armhole_depth':'Shoulder to underarm','neck':'Neck circumference','hip_depth':'Waist to full hip','rise':'Seated crotch depth','thigh':'Upper thigh circumference','inseam':'Inseam','ankle':'Ankle circumference','garment_length':'Finished length from shoulder','skirt_length':'Finished length from waist','shorts_length':'Finished inseam','brief_rise':'Waist to crotch depth'}
+GARMENT_CATALOG={}
+def add(id,label,cat,block,fields,**cfg):
+    GARMENT_CATALOG[id]={'id':id,'label':label,'category':cat,'block':block,'required_fields':list(dict.fromkeys(fields.split())),**cfg}
+# Tops and shirts; neckline and sleeve modifiers reuse the same fitted or loose block.
+for id,label,neck,sleeve,fit in [
+ ('classic_crew_tshirt','Classic crewneck T-shirt','crew','short','knit'),('vneck_tshirt','V-neck T-shirt','v','short','knit'),('scoop_tshirt','Scoop-neck T-shirt','scoop','short','knit'),('boat_tshirt','Boat-neck T-shirt','boat','short','knit'),('long_sleeve_tee','Long-sleeve T-shirt','crew','long','knit'),('cap_sleeve_tee','Relaxed cap-sleeve tee','crew','cap','loose'),('tank_top','Scoop-neck tank','scoop','none','knit'),('square_neck_top','Square-neck top','square','none','fitted'),('sweetheart_top','Sweetheart-neck top','sweetheart','none','fitted'),('fitted_vneck_shirt','Fitted V-neck shirt','v','long','fitted'),('fitted_peter_pan_blouse','Peter Pan collar blouse','peter_pan','long','fitted'),('mandarin_shirt','Mandarin collar shirt','mandarin','long','loose'),('classic_shirt','Classic collared shirt','shirt_collar','long','loose'),('short_sleeve_blouse','Short-sleeve blouse','crew','short','loose'),('puff_blouse','Puff-sleeve blouse','crew','puff','loose'),('three_quarter_blouse','Three-quarter sleeve blouse','boat','three_quarter','loose'),('boxy_top','Boxy woven top','boat','cap','loose')]:
+    f='bust waist hip shoulder torso_len garment_length armhole_depth neck'+(' upper_arm arm_len' if sleeve!='none' else '')
+    add(id,label,'Tops & shirts','bodice',f,neckline=neck,sleeve=sleeve,fit=fit)
+for id,label,style in [('straight_skirt','Straight skirt','straight'),('a_line_skirt','A-line skirt','a_line'),('pencil_skirt','Pencil skirt','pencil'),('quarter_circle_skirt','Quarter-circle skirt','quarter'),('half_circle_skirt','Half-circle skirt','half'),('full_circle_skirt','Full-circle skirt','full'),('gathered_skirt','Gathered skirt','gathered'),('tiered_skirt','Two-tier gathered skirt','tiered'),('wrap_skirt','Wrap skirt','wrap')]:
+    f='waist skirt_length'+(' hip hip_depth' if style in ('straight','a_line','pencil','wrap') else '')
+    add(id,label,'Skirts','skirt',f,style=style)
+for id,label,style in [('wide_leg_trousers','Wide-leg trousers','wide'),('straight_khaki','Straight-leg khakis','straight'),('tapered_trousers','Tapered trousers','tapered'),('relaxed_pants','Relaxed elastic-waist pants','relaxed'),('palazzo','Palazzo pants','palazzo'),('cropped_trousers','Cropped trousers','cropped'),('tailored_shorts','Tailored shorts','tailored_shorts'),('elastic_shorts','Elastic-waist shorts','elastic_shorts'),('bermuda_shorts','Bermuda shorts','bermuda'),('wide_shorts','Wide-leg shorts','wide_shorts')]:
+    short='shorts' in style or style=='bermuda';add(id,label,'Shorts' if short else 'Pants & khakis','trouser','waist hip rise thigh '+('shorts_length' if short else 'inseam'+(' ankle' if style in ('straight','tapered','cropped','relaxed') else '')),style=style)
+for id,label,neck,sleeve,fit in [('shift_dress','Shift dress','boat','none','loose'),('tshirt_dress','T-shirt dress','crew','short','knit'),('fitted_dress','Fitted sheath dress','crew','none','fitted'),('a_line_dress','A-line dress','scoop','none','aline'),('long_sleeve_dress','Long-sleeve knit dress','crew','long','knit'),('vneck_dress','V-neck day dress','v','short','aline'),('shirt_dress','Collared shirt dress','shirt_collar','long','loose'),('peter_pan_dress','Peter Pan day dress','peter_pan','cap','aline')]:
+    add(id,label,'Dresses','bodice','bust waist hip shoulder torso_len garment_length armhole_depth neck hip_depth'+(' upper_arm arm_len' if sleeve!='none' else ''),neckline=neck,sleeve=sleeve,fit=fit,dress=True)
+for id,label,style in [('bikini_brief','Bikini briefs','bikini'),('high_cut_brief','High-cut everyday briefs','high'),('full_brief','Full-coverage briefs','full'),('boyshort','Boyshort underwear','boyshort'),('boxer_brief','Boxer briefs (unisex block)','boxer')]:
+    add(id,label,'Underwear','brief','waist hip brief_rise'+(' thigh' if style in ('boyshort','boxer') else ''),style=style)
 
-SIZE_CHART_CM: Dict[str, Dict[str, float]] = {
-    "XS": {"bust": 82, "waist": 64, "hip": 89, "shoulder": 37, "torso_len": 41, "inseam": 76, "arm_len": 57},
-    "S": {"bust": 87, "waist": 69, "hip": 94, "shoulder": 38, "torso_len": 42, "inseam": 77, "arm_len": 58},
-    "M": {"bust": 93, "waist": 75, "hip": 100, "shoulder": 39, "torso_len": 43, "inseam": 78, "arm_len": 59},
-    "L": {"bust": 100, "waist": 82, "hip": 107, "shoulder": 41, "torso_len": 44, "inseam": 78, "arm_len": 60},
-    "XL": {"bust": 108, "waist": 90, "hip": 115, "shoulder": 42, "torso_len": 45, "inseam": 79, "arm_len": 61},
-    "2XL": {"bust": 117, "waist": 99, "hip": 124, "shoulder": 44, "torso_len": 46, "inseam": 79, "arm_len": 62},
-    "3XL": {"bust": 126, "waist": 109, "hip": 134, "shoulder": 45, "torso_len": 47, "inseam": 80, "arm_len": 63},
-}
+Point=tuple[float,float]
+def mix(a,b,t): return (a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
+def dist(a,b): return math.hypot(a[0]-b[0],a[1]-b[1])
+def fmt(p): return f'{p[0]:.4f} {p[1]:.4f}'
+class Path:
+    def __init__(self,p): self.start=p;self.end=p;self.segments=[]
+    def L(self,p): self.segments.append(('L',self.end,p));self.end=p;return self
+    def C(self,a,b,p): self.segments.append(('C',self.end,a,b,p));self.end=p;return self
+    def Q(self,a,p): return self.C(mix(self.end,a,2/3),mix(p,a,2/3),p)
+    def close(self):
+        if dist(self.end,self.start)>1e-8:self.L(self.start)
+        return self
+    def svg(self): return 'M '+fmt(self.start)+' '+ ' '.join(s[0]+' '+' '.join(fmt(p) for p in s[2:]) for s in self.segments)+' Z'
+    def samples(self):
+        out=[self.start]
+        for s in self.segments:
+            if s[0]=='L':out.append(s[-1]);continue
+            _,p,a,b,q=s
+            n=max(12,min(64,math.ceil((dist(p,a)+dist(a,b)+dist(b,q))/1.1)))
+            for k in range(1,n+1):
+                t=k/n;out.append(mix(mix(mix(p,a,t),mix(a,b,t),t),mix(mix(a,b,t),mix(b,q,t),t),t))
+        if dist(out[0],out[-1])<1e-8:out.pop()
+        return out
 
+def curve_length(p,a,b,q):
+    pts=[p]
+    for j in range(1,65):
+        t=j/64;pts.append(mix(mix(mix(p,a,t),mix(a,b,t),t),mix(mix(a,b,t),mix(b,q,t),t),t))
+    return sum(dist(a,b) for a,b in zip(pts,pts[1:]))
+
+def allowance(path,fold=False,sa=SA):
+    """Approximate parallel outline at sampled curve normals, with bounded miters.
+    The fold edge is kept at x=0 (no seam allowance on a fold). Curves are
+    represented by short cubic interpolants, never polylines for anatomy.
+    """
+    pts=path.samples(); pts=[p for i,p in enumerate(pts) if dist(p,pts[i-1])>1e-7]
+    signed=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(pts,pts[1:]+pts[:1]));sign=1 if signed>0 else -1
+    normals=[]
+    for a,b in zip(pts,pts[1:]+pts[:1]):
+        d=dist(a,b); normals.append((sign*(b[1]-a[1])/d,-sign*(b[0]-a[0])/d))
+    out=[]
+    for i,p in enumerate(pts):
+        a,b=normals[i-1],normals[i]; dot=1+a[0]*b[0]+a[1]*b[1]; scale=sa/max(.55,dot)
+        x=p[0]+(a[0]+b[0])*scale;y=p[1]+(a[1]+b[1])*scale
+        if fold:x=0 if abs(p[0])<1e-8 else max(0,x)
+        out.append((x,y))
+    # Interpolate the sampled offset with corner-aware cubic tangents. Fold
+    # edges remain straight; sharp junctions retain their miter rather than
+    # overshooting around corners. This is still a numerical cut-edge guide.
+    def tangent(i, forward):
+        a,b,c=out[i-1],out[i],out[(i+1)%len(out)]
+        u=dist(a,b);v=dist(b,c)
+        if min(u,v)<1e-8:return (0,0)
+        incoming=((b[0]-a[0])/u,(b[1]-a[1])/u);outgoing=((c[0]-b[0])/v,(c[1]-b[1])/v)
+        if incoming[0]*outgoing[0]+incoming[1]*outgoing[1]<.93:
+            return outgoing if forward else incoming
+        t=(incoming[0]+outgoing[0],incoming[1]+outgoing[1]);norm=math.hypot(*t)
+        return (t[0]/norm,t[1]/norm) if norm>1e-8 else (0,0)
+    cmds=[]
+    for i,a in enumerate(out):
+        j=(i+1)%len(out);b=out[j];length=dist(a,b)
+        if length<1e-8:continue
+        ta=tangent(i,True);tb=tangent(j,False)
+        c1=(a[0]+ta[0]*length/3,a[1]+ta[1]*length/3);c2=(b[0]-tb[0]*length/3,b[1]-tb[1]*length/3)
+        # Keep controls inside the segment box so packing bounds stay valid.
+        def bound(p):return tuple(max(min(a[k],b[k]),min(max(a[k],b[k]),p[k])) for k in (0,1))
+        cmds.append('C '+fmt(bound(c1))+' '+fmt(bound(c2))+' '+fmt(b))
+    d='M '+fmt(out[0])+' '+' '.join(cmds)+' Z'
+    return d,out
 
 @dataclass
-class PatternPiece:
-    name: str
-    cut_instruction: str
-    stitch_path: str
-    seam_path: str
-    width_cm: float
-    height_cm: float
-    grainline: Tuple[Tuple[float, float], Tuple[float, float]]
-    fold_edge: str = "none"
-    notches: List[Tuple[float, float]] = field(default_factory=list)
+class Piece:
+    name:str
+    cut:str
+    path:Path
+    grain:tuple[Point,Point]
+    fold:bool=False
+    marks:tuple=()
+    notes:str=''
 
+def rectangle(name,w,h,cut='Cut 1',fold=False,notes=''):
+    return Piece(name,cut,Path((0,0)).L((w,0)).L((w,h)).L((0,h)).close(),((w*.5,h*.15),(w*.5,h*.85)),fold,notes=notes)
 
-def _entry(label, category, required, blocks):
-    return {"label": label, "category": category, "required_fields": required, "blocks": blocks}
-
-
-BODY = ["bust", "waist", "shoulder", "torso_len"]
-FITTED = ["bust", "waist", "hip", "shoulder", "torso_len"]
-LOWER = ["waist", "hip"]
-LEGS = ["waist", "hip", "inseam"]
-GARMENT_CATALOG: Dict[str, dict] = {
-    # Underwear (6)
-    "bikini_brief": _entry("Bikini Brief", "Underwear", LOWER, [{"type":"brief","style":"bikini"}]),
-    "high_cut_brief": _entry("High-Cut Everyday Brief", "Underwear", LOWER, [{"type":"brief","style":"high_cut"}]),
-    "high_waist_brief": _entry("High-Waist Brief", "Underwear", LOWER, [{"type":"brief","style":"high_waist"}]),
-    "boyshort": _entry("Boyshort", "Underwear", LOWER, [{"type":"brief","style":"boyshort"}]),
-    "boxer_brief": _entry("Boxer Brief", "Underwear", LOWER, [{"type":"brief","style":"boxer_brief"}]),
-    "sleep_shorts": _entry("Woven Sleep Shorts", "Underwear", LEGS, [{"type":"trouser","style":"elastic_shorts","length":.2}]),
-    # Tops and shirts (14)
-    "crew_tshirt": _entry("Classic Crewneck T-Shirt", "Tops & Shirts", BODY, [{"type":"bodice","neckline":"crew","ease":6,"length":1.25},{"type":"sleeve","style":"short"}]),
-    "vneck_tshirt": _entry("V-Neck T-Shirt", "Tops & Shirts", BODY, [{"type":"bodice","neckline":"v_neck","ease":6,"length":1.25},{"type":"sleeve","style":"short"}]),
-    "scoop_tee": _entry("Scoop-Neck T-Shirt", "Tops & Shirts", BODY, [{"type":"bodice","neckline":"scoop","ease":6,"length":1.25},{"type":"sleeve","style":"short"}]),
-    "boatneck_top": _entry("Boatneck Top", "Tops & Shirts", BODY, [{"type":"bodice","neckline":"boat","ease":5,"length":1.2},{"type":"sleeve","style":"three_quarter"}]),
-    "square_neck_top": _entry("Square-Neck Top", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"square","ease":3,"length":1.25},{"type":"sleeve","style":"short"}]),
-    "sweetheart_top": _entry("Sweetheart-Neck Top", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"sweetheart","ease":3,"length":1.2},{"type":"sleeve","style":"cap"}]),
-    "tank_top": _entry("Everyday Tank Top", "Tops & Shirts", BODY, [{"type":"bodice","neckline":"scoop","ease":4,"length":1.2}]),
-    "fitted_crew": _entry("Fitted Crewneck Shirt", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"crew","ease":2,"length":1.3},{"type":"sleeve","style":"long"}]),
-    "fitted_vneck": _entry("Fitted V-Neck Shirt", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"v_neck","ease":2,"length":1.3},{"type":"sleeve","style":"long"}]),
-    "peter_pan_blouse": _entry("Peter Pan Collar Blouse", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"peter_pan","ease":4,"length":1.35},{"type":"sleeve","style":"puff"},{"type":"collar","style":"peter_pan"}]),
-    "mandarin_shirt": _entry("Mandarin Collar Shirt", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"crew","ease":5,"length":1.4},{"type":"sleeve","style":"long"},{"type":"collar","style":"mandarin"}]),
-    "button_up_shirt": _entry("Classic Button-Up Shirt", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"shirt","ease":7,"length":1.45},{"type":"sleeve","style":"long"},{"type":"collar","style":"shirt"}]),
-    "camp_collar_shirt": _entry("Camp Collar Shirt", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"v_neck","ease":9,"length":1.35},{"type":"sleeve","style":"short"},{"type":"collar","style":"camp"}]),
-    "puff_sleeve_blouse": _entry("Puff-Sleeve Blouse", "Tops & Shirts", FITTED, [{"type":"bodice","neckline":"scoop","ease":5,"length":1.3},{"type":"sleeve","style":"puff"}]),
-    # Skirts (8)
-    "straight_skirt": _entry("Straight Skirt", "Skirts", LOWER, [{"type":"skirt","style":"straight","length":.62}]),
-    "aline_skirt": _entry("A-Line Skirt", "Skirts", LOWER, [{"type":"skirt","style":"a_line","length":.65}]),
-    "pencil_skirt": _entry("Pencil Skirt", "Skirts", LOWER, [{"type":"skirt","style":"pencil","length":.62}]),
-    "half_circle_skirt": _entry("Half-Circle Skirt", "Skirts", LOWER, [{"type":"skirt","style":"half_circle","length":.68}]),
-    "full_circle_skirt": _entry("Full-Circle Skirt", "Skirts", LOWER, [{"type":"skirt","style":"circle","length":.68}]),
-    "wrap_skirt": _entry("Wrap Skirt", "Skirts", LOWER, [{"type":"skirt","style":"wrap","length":.65}]),
-    "tiered_skirt": _entry("Tiered Gathered Skirt", "Skirts", LOWER, [{"type":"skirt","style":"tiered","length":.75}]),
-    "maxi_skirt": _entry("A-Line Maxi Skirt", "Skirts", LOWER, [{"type":"skirt","style":"a_line","length":.95}]),
-    # Pants and shorts (9)
-    "straight_trouser": _entry("Straight-Leg Trousers", "Pants & Khakis", LEGS, [{"type":"trouser","style":"straight","length":1}]),
-    "wide_leg_trouser": _entry("Wide-Leg Trousers", "Pants & Khakis", LEGS, [{"type":"trouser","style":"wide_leg","length":1}]),
-    "tapered_trouser": _entry("Tapered Trousers", "Pants & Khakis", LEGS, [{"type":"trouser","style":"tapered","length":1}]),
-    "khaki_trouser": _entry("Straight-Leg Khaki Trousers", "Pants & Khakis", LEGS, [{"type":"trouser","style":"khaki","length":1}]),
-    "cropped_pants": _entry("Cropped Pants", "Pants & Khakis", LEGS, [{"type":"trouser","style":"straight","length":.78}]),
-    "culottes": _entry("Culottes", "Pants & Khakis", LEGS, [{"type":"trouser","style":"wide_leg","length":.62}]),
-    "tailored_shorts": _entry("Tailored Shorts", "Shorts", LEGS, [{"type":"trouser","style":"tailored_shorts","length":.25}]),
-    "elastic_shorts": _entry("Elastic-Waist Shorts", "Shorts", LEGS, [{"type":"trouser","style":"elastic_shorts","length":.28}]),
-    "bermuda_shorts": _entry("Bermuda Shorts", "Shorts", LEGS, [{"type":"trouser","style":"straight","length":.42}]),
-    # Dresses (8)
-    "shift_dress": _entry("Shift Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"boat","ease":8,"length":2.25}]),
-    "sheath_dress": _entry("Fitted Sheath Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"square","ease":3,"length":2.25}]),
-    "tshirt_dress": _entry("T-Shirt Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"crew","ease":8,"length":2.15},{"type":"sleeve","style":"short"}]),
-    "wrap_dress": _entry("Wrap Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"v_neck","ease":5,"length":1.05},{"type":"sleeve","style":"three_quarter"},{"type":"skirt","style":"wrap","length":.7}]),
-    "fit_flare_dress": _entry("Fit-and-Flare Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"scoop","ease":3,"length":1},{"type":"sleeve","style":"cap"},{"type":"skirt","style":"a_line","length":.72}]),
-    "shirt_dress": _entry("Shirt Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"shirt","ease":7,"length":1},{"type":"sleeve","style":"long"},{"type":"collar","style":"shirt"},{"type":"skirt","style":"straight","length":.75}]),
-    "maxi_dress": _entry("Scoop-Neck Maxi Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"scoop","ease":5,"length":1},{"type":"skirt","style":"a_line","length":1.05}]),
-    "sweetheart_dress": _entry("Sweetheart Party Dress", "Dresses", FITTED, [{"type":"bodice","neckline":"sweetheart","ease":2,"length":1},{"type":"skirt","style":"circle","length":.68}]),
-}
-
-
-def _validate_measurements(values: Dict[str, float], fields: List[str]) -> Dict[str, float]:
-    result = {}
-    for key in fields:
-        value = values.get(key)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 20 <= value <= 250:
-            raise ValueError(f"Invalid {key} measurement")
-        result[key] = float(value)
-    return result
-
-
-def _build_bodice_block(m, cfg, side="FRONT"):
-    ease = float(cfg.get("ease", 4)); length = m["torso_len"] * float(cfg.get("length", 1.3))
-    width = max((m["bust"] + ease) / 4, (m.get("hip", m["waist"]) + ease) / 4)
-    neck_w = m["bust"] / 13 + 1; neck = cfg.get("neckline", "crew")
-    neck_d = {"boat":2.2,"v_neck":15,"scoop":10,"square":9,"sweetheart":12,"shirt":7,"peter_pan":7}.get(neck, 7)
-    shoulder = m["shoulder"] / 2; arm = m["bust"] / 6 + 4
-    if neck == "v_neck": neck_cmd=f"L {neck_w:.2f} 0"
-    elif neck == "square": neck_cmd=f"L 0 {neck_d:.2f} L {neck_w:.2f} {neck_d:.2f} L {neck_w:.2f} 0"
-    elif neck == "sweetheart": neck_cmd=f"C {neck_w*.25:.2f} {neck_d*.6:.2f} {neck_w*.45:.2f} {neck_d:.2f} {neck_w*.62:.2f} {neck_d*.72:.2f} Q {neck_w*.78:.2f} {neck_d*.25:.2f} {neck_w:.2f} 0"
-    else: neck_cmd=f"C {neck_w*.35:.2f} {neck_d:.2f} {neck_w:.2f} {neck_d*.55:.2f} {neck_w:.2f} 0"
-    stitch=f"M 0 {neck_d:.2f} {neck_cmd} L {shoulder:.2f} 2.5 C {shoulder+.5:.2f} {arm*.52:.2f} {width-.5:.2f} {arm*.72:.2f} {width:.2f} {arm:.2f} Q {width-1:.2f} {length*.58:.2f} {width:.2f} {length:.2f} L 0 {length:.2f} Z"
-    seam=f"M 0 {max(0,neck_d-SEAM_ALLOWANCE_CM):.2f} C {neck_w:.2f} {max(0,neck_d-SEAM_ALLOWANCE_CM):.2f} {neck_w+SEAM_ALLOWANCE_CM:.2f} {-SEAM_ALLOWANCE_CM:.2f} {shoulder+SEAM_ALLOWANCE_CM:.2f} 1.5 C {shoulder+2:.2f} {arm*.5:.2f} {width+SEAM_ALLOWANCE_CM:.2f} {arm*.7:.2f} {width+SEAM_ALLOWANCE_CM:.2f} {arm:.2f} Q {width:.2f} {length*.58:.2f} {width+SEAM_ALLOWANCE_CM:.2f} {length+SEAM_ALLOWANCE_CM:.2f} L 0 {length+SEAM_ALLOWANCE_CM:.2f} Z"
-    return PatternPiece(f"{side} BODICE", "CUT 1 ON FOLD", stitch, seam, width+3, length+3, ((3,neck_d+5),(3,length-4)), "left", [(width,arm)])
-
-
-def _build_sleeve_block(m, cfg):
-    style=cfg.get("style","short"); ratio={"cap":.22,"short":.36,"three_quarter":.72,"long":1,"puff":.45}.get(style,.36)
-    length=m.get("arm_len", m["torso_len"]*1.35)*ratio; width=(m["bust"]/6+5)*(1.25 if style=="puff" else 1)
-    stitch=f"M 0 8 C {width*.22:.2f} 1 {width*.78:.2f} 1 {width:.2f} 8 Q {width*.88:.2f} {length*.55:.2f} {width*.72:.2f} {length:.2f} L {width*.28:.2f} {length:.2f} Q {width*.12:.2f} {length*.55:.2f} 0 8 Z"
-    seam=f"M {-SEAM_ALLOWANCE_CM:.2f} 8 C {width*.2:.2f} {-SEAM_ALLOWANCE_CM:.2f} {width*.8:.2f} {-SEAM_ALLOWANCE_CM:.2f} {width+SEAM_ALLOWANCE_CM:.2f} 8 Q {width+1:.2f} {length*.55:.2f} {width*.72+1:.2f} {length+1.5:.2f} L {width*.28-1:.2f} {length+1.5:.2f} Q -1 {length*.55:.2f} {-SEAM_ALLOWANCE_CM:.2f} 8 Z"
-    return PatternPiece(f"{style.replace('_',' ').upper()} SLEEVE", "CUT 2 MIRRORED", stitch, seam, width+4, length+4, ((width/2,11),(width/2,max(12,length-3))), "none", [(0,8),(width,8)])
-
-
-def _build_skirt_block(m,cfg):
-    style=cfg.get("style","a_line"); length=max(35,m["hip"]*float(cfg.get("length",.65)))
-    waist=m["waist"]/4+1; hip=m["hip"]/4+2; hem=hip+({"pencil":-2,"straight":0,"a_line":10,"wrap":14,"tiered":18}.get(style,8))
-    if style in ("circle","half_circle"):
-        fraction=1 if style=="circle" else .5; radius=(m["waist"]+2)/(2*math.pi*fraction); outer=radius+length; angle=math.pi/2
-        stitch=f"M {radius:.2f} 0 A {radius:.2f} {radius:.2f} 0 0 1 0 {radius:.2f} L 0 {outer:.2f} A {outer:.2f} {outer:.2f} 0 0 0 {outer:.2f} 0 Z"
-        seam=f"M {max(1,radius-1.5):.2f} 0 A {max(1,radius-1.5):.2f} {max(1,radius-1.5):.2f} 0 0 1 0 {max(1,radius-1.5):.2f} L 0 {outer+1.5:.2f} A {outer+1.5:.2f} {outer+1.5:.2f} 0 0 0 {outer+1.5:.2f} 0 Z"
-        return PatternPiece(style.replace('_',' ').upper()+" PANEL","CUT 2",stitch,seam,outer+3,outer+3,((outer*.45,outer*.2),(outer*.45,outer*.8)),"none",[(0,radius),(radius,0)])
-    stitch=f"M 0 0 L {waist:.2f} 0 C {waist+1:.2f} 8 {hip:.2f} 12 {hip:.2f} 20 Q {hip+1:.2f} {length*.55:.2f} {hem:.2f} {length:.2f} L 0 {length:.2f} Z"
-    seam=f"M 0 -1.5 L {waist+1.5:.2f} -1.5 C {waist+2:.2f} 8 {hip+1.5:.2f} 12 {hip+1.5:.2f} 20 Q {hip+2:.2f} {length*.55:.2f} {hem+1.5:.2f} {length+1.5:.2f} L 0 {length+1.5:.2f} Z"
-    cut="CUT 2" if style=="wrap" else "CUT 1 ON FOLD"
-    return PatternPiece(style.replace('_',' ').upper()+" SKIRT",cut,stitch,seam,hem+4,length+4,((4,6),(4,length-4)),"left" if style!="wrap" else "none",[(hip,20)])
-
-
-def _build_trouser_block(m,cfg,side="FRONT"):
-    style=cfg.get("style","straight"); length=m["inseam"]*float(cfg.get("length",1))+25; hip=m["hip"]/4+3
-    hem={"wide_leg":hip*.8,"tapered":11,"tailored_shorts":hip*.72,"elastic_shorts":hip*.8}.get(style,15)
-    crotch=hip+ (3 if side=="BACK" else 1.5); rise=24+m["hip"]/20
-    stitch=f"M 0 0 L {hip:.2f} 0 Q {crotch:.2f} {rise*.42:.2f} {crotch:.2f} {rise:.2f} C {hip*.88:.2f} {rise+7:.2f} {hem+2:.2f} {length*.62:.2f} {hem:.2f} {length:.2f} L 2 {length:.2f} Q 0 {length*.5:.2f} 0 0 Z"
-    seam=f"M -1.5 -1.5 L {hip+1.5:.2f} -1.5 Q {crotch+1.5:.2f} {rise*.42:.2f} {crotch+1.5:.2f} {rise:.2f} C {hip+1:.2f} {rise+8:.2f} {hem+3:.2f} {length*.62:.2f} {hem+1.5:.2f} {length+1.5:.2f} L .5 {length+1.5:.2f} Q -1.5 {length*.5:.2f} -1.5 -1.5 Z"
-    return PatternPiece(f"{side} {style.replace('_',' ').upper()}","CUT 2 MIRRORED",stitch,seam,crotch+4,length+4,((hip*.45,5),(hip*.45,length-4)),"none",[(crotch,rise)])
-
-
-def _build_brief_block(m,cfg,side="FRONT"):
-    style=cfg.get("style","bikini"); width=m["hip"]/4+1; rise={"bikini":20,"high_cut":24,"high_waist":32,"boyshort":25,"boxer_brief":30}.get(style,24)
-    leg=9 if style=="high_cut" else 5
-    stitch=f"M 0 0 L {width:.2f} 0 Q {width+1:.2f} {rise*.45:.2f} {width-leg*.25:.2f} {rise:.2f} Q {width*.5:.2f} {rise-leg:.2f} {width*.28:.2f} {rise:.2f} Q 0 {rise*.6:.2f} 0 0 Z"
-    seam=f"M -1.2 -1.2 L {width+1.2:.2f} -1.2 Q {width+2:.2f} {rise*.45:.2f} {width-leg*.25+1.2:.2f} {rise+1.2:.2f} Q {width*.5:.2f} {rise-leg+1.2:.2f} {width*.28-1.2:.2f} {rise+1.2:.2f} Q -1.2 {rise*.6:.2f} -1.2 -1.2 Z"
-    return PatternPiece(f"{side} {style.replace('_',' ').upper()}","CUT 1 ON FOLD",stitch,seam,width+4,rise+4,((3,4),(3,rise-3)),"left",[(width-leg*.25,rise)])
-
-
-def _build_collar_block(m,cfg):
-    style=cfg.get("style","shirt"); length=m["bust"]/6+8; depth={"mandarin":4,"peter_pan":8,"camp":9}.get(style,7)
-    stitch=f"M 0 0 L {length:.2f} 0 Q {length+2:.2f} {depth*.6:.2f} {length-1:.2f} {depth:.2f} Q {length*.48:.2f} {depth+2:.2f} 0 {depth:.2f} Z"
-    seam=f"M -1.5 -1.5 L {length+1.5:.2f} -1.5 Q {length+3:.2f} {depth*.6:.2f} {length:.2f} {depth+1.5:.2f} Q {length*.48:.2f} {depth+3.5:.2f} -1.5 {depth+1.5:.2f} Z"
-    return PatternPiece(style.replace('_',' ').upper()+" COLLAR","CUT 2",stitch,seam,length+5,depth+5,((2,depth/2),(length-2,depth/2)),"none",[])
-
-
-def _pieces_for(meta,m):
-    pieces=[]
-    for cfg in meta["blocks"]:
-        kind=cfg["type"]
-        if kind=="bodice": pieces.extend([_build_bodice_block(m,cfg,"FRONT"),_build_bodice_block(m,{**cfg,"neckline":"crew"},"BACK")])
-        elif kind=="sleeve": pieces.append(_build_sleeve_block(m,cfg))
-        elif kind=="skirt": pieces.append(_build_skirt_block(m,cfg))
-        elif kind=="trouser": pieces.extend([_build_trouser_block(m,cfg,"FRONT"),_build_trouser_block(m,cfg,"BACK")])
-        elif kind=="brief": pieces.extend([_build_brief_block(m,cfg,"FRONT"),_build_brief_block(m,cfg,"BACK"),PatternPiece("GUSSET","CUT 2", "M 0 0 Q 4 2 8 0 L 8 14 Q 4 12 0 14 Z","M -1 -1 Q 4 1 9 -1 L 9 15 Q 4 13 -1 15 Z",11,17,((4,2),(4,12)))])
-        elif kind=="collar": pieces.append(_build_collar_block(m,cfg))
+def _build_bodice_block(m,cfg):
+    fit=cfg['fit'];ease={'knit':2,'fitted':5,'loose':14,'aline':9}[fit]; b=(m['bust']+ease)/4; w=(m['waist']+ease)/4
+    if fit=='loose':w=max(w,b*.94)
+    hp=(m['hip']+ease)/4; sh=m['shoulder']/2; arm=m['armhole_depth']; torso=m['torso_len']; length=m['garment_length']; neck_w=min(sh*.62,m['neck']*.22); drop=2.2
+    if not (neck_w+2<sh<b+5 and arm+4<torso and length>=torso+1):raise ValueError('Check shoulder, armhole and garment length measurements.')
+    hem=hp if cfg.get('dress') else max(w,min(hp,b+4));hem+=9 if fit=='aline' else 0
+    sleeve=cfg['sleeve']; neck=cfg['neckline']; open_front=neck in ('mandarin','shirt_collar'); pieces=[]; neck_len=0; arm_len=0
+    for front in (True,False):
+        nd=(neck_w+1.2 if front else 2.4)
+        if front:nd={'v':neck_w+9,'scoop':neck_w+6,'boat':3.8,'square':neck_w+3,'sweetheart':neck_w+4}.get(neck,nd)
+        nw=neck_w*(1.25 if neck=='boat' else 1)
+        if nw>=sh-1 or nd>=arm-1:raise ValueError('Neckline does not fit these measurements.')
+        # Centre front for button fronts, with a separate placket in cut list.
+        p=Path((0,nd));n0=(0,nd);n1=(nw*.55,nd);n2=(nw,nd*.45);n3=(nw,0)
+        if front and neck=='v':p.L(n3);neck_len+=dist(n0,n3)
+        elif front and neck=='square':p.L((nw,nd)).L(n3);neck_len+=nw+nd
+        elif front and neck=='sweetheart':p.C((nw*.25,nd-4),(nw*.65,nd+2),n3);neck_len+=curve_length(n0,(nw*.25,nd-4),(nw*.65,nd+2),n3)
+        else:p.C(n1,n2,n3);neck_len+=curve_length(n0,n1,n2,n3)
+        p.L((sh,drop));a=(sh-1.8,arm*.65);bb=(b-4,arm);q=(b,arm);p.C(a,bb,q);arm_len+=curve_length((sh,drop),a,bb,q)
+        # Identical side seam on front and back. Waist shaping is symmetrical.
+        p.C((b,arm+(torso-arm)*.45),(w,torso-3),(w,torso))
+        if cfg.get('dress'):
+            hip_y=torso+m['hip_depth']
+            if hip_y+4>length:raise ValueError('Dress length must reach below your full hip.')
+            p.C((w,torso+m['hip_depth']*.4),(hp,hip_y-4),(hp,hip_y)).Q((hp,length*.85),(hem,length))
+        else:p.C((w,torso+min(7,(length-torso)*.5)),(hem,length-4),(hem,length))
+        p.L((0,length)).close()
+        fold=not(front and open_front);name='Front' if front else 'Back';pieces.append(Piece(name+(' dress' if cfg.get('dress') else ' bodice'),'Cut 1 on fold' if fold else 'Cut 2 mirrored',p,((max(2,nw*.35),nd+3),(max(2,nw*.35),length-4)),fold,marks=(((b,arm),(b-1,arm)),),notes='Join shoulder and side seams.'))
+    # Collar length is derived from the actual neckline, not a fixed neck size.
+    full_neck=2*neck_len
+    if neck in ('peter_pan','mandarin','shirt_collar'):
+        height={'peter_pan':6,'mandarin':3.5,'shirt_collar':7}[neck]
+        half=full_neck/2; p=Path((0,0)).Q((half*.55,-1.0),(half,0)).Q((half+1,height*.65),(half-1,height)).Q((half*.55,height+1),(0,height)).close()
+        pieces.append(Piece('Collar','Cut 2 on fold (upper and under)',p,((2,height*.25),(2,height*.75)),True,notes='Walk collar against neckline; adjust ends before attaching.'))
+        if neck=='shirt_collar':pieces.append(rectangle('Collar stand',full_neck,3.5,'Cut 2',notes='Match neckline and collar length.'))
+    else:pieces.append(rectangle('Neck finish',full_neck*(.88 if fit=='knit' else 1),3.5,'Cut 1',notes='Knit neckband length depends on stretch; woven neck finish may be bias binding.'))
+    if open_front:pieces.append(rectangle('Front placket',4,length,'Cut 2',notes='Fit and mark button placement.'))
+    if sleeve!='none':pieces+=_build_sleeve_block(m,cfg,arm_len)
+    else:pieces.append(rectangle('Armhole binding',arm_len,3.5,'Cut 2',notes='Adjust binding length to fabric stretch.'))
     return pieces
 
+def _build_sleeve_block(m,cfg,target):
+    style=cfg['sleeve']; width=(m['upper_arm']+(8 if style=='puff' else 4))/2
+    length=m['arm_len']*{'cap':.45,'short':.38,'three_quarter':.75,'long':1,'puff':.43}[style]
+    if length<8 or width<4:raise ValueError('Check sleeve measurements.')
+    # Match the sleeve cap length to the complete front/back armhole by bisection.
+    target*=1.12 if style=='puff' else 1.01
+    def cap(h):return 2*curve_length((0,h),(width*.38,h*.75),(width*.47,0),(width,0))
+    if cap(0)>target:raise ValueError('Upper arm is too wide for this armhole; check measurements.')
+    lo=0;hi=min(length*.82,target)
+    if cap(hi)<target:raise ValueError('Sleeve is too short for this armhole; check measurements.')
+    for _ in range(28):
+        mid=(lo+hi)/2
+        if cap(mid)<target:lo=mid
+        else:hi=mid
+    h=(lo+hi)/2; cuff=width*(.7 if style in ('long','three_quarter') else .95)
+    p=Path((0,h)).C((width*.38,h*.75),(width*.47,0),(width,0)).C((width*1.53,0),(width*1.62,h*.75),(2*width,h)).L((width+cuff,length)).L((width-cuff,length)).close()
+    return [Piece('Sleeve','Cut 2 mirrored',p,((width,4),(width,length-2)),marks=(((width,0),(width,1)),),notes='Match cap to armhole; ease or gather the cap as needed.')]
 
-def render_atelier_svg(pieces: List[PatternPiece], title: str) -> str:
-    margin=4; x=margin; y=13; row_h=0; max_w=170; placements=[]
+def _build_skirt_block(m,cfg):
+    style=cfg['style'];w=m['waist'];length=m['skirt_length'];pieces=[]
+    if style in ('quarter','half','full'):
+        frac={'quarter':.25,'half':.5,'full':1}[style]; r=(w+2)/(2*math.pi*frac);R=r+length;theta=math.pi*frac
+        # Two equal sectors. Exact circular arcs approximated by cubic arcs <= 90 degrees.
+        def pt(rad,a):return (rad*math.cos(a),rad*math.sin(a))
+        p=Path(pt(r,0)).L(pt(R,0))
+        def arc(rad,a,b):
+            n=math.ceil(abs(b-a)/(math.pi/2))
+            for i in range(n):
+                t=a+(b-a)*i/n;u=a+(b-a)*(i+1)/n;k=4/3*math.tan((u-t)/4);s=pt(rad,t);e=pt(rad,u)
+                p.C((s[0]-k*rad*math.sin(t),s[1]+k*rad*math.cos(t)),(e[0]+k*rad*math.sin(u),e[1]-k*rad*math.cos(u)),e)
+        arc(R,0,theta);p.L(pt(r,theta));arc(r,theta,0);p.close()
+        pieces=[Piece('Skirt sector','Cut 2',p,(pt(r+5,theta/2),pt(R-5,theta/2)),notes='Join radial seams; leave opening for zipper.')]
+    elif style in ('gathered','tiered'):
+        h=length if style=='gathered' else length*.48;pieces=[rectangle('Gathered panel',w*.8,h,'Cut 2',notes='Gather top to waist measurement.')]
+        if style=='tiered':pieces.append(rectangle('Lower tier',w*1.25,length-h,'Cut 2',notes='Gather to upper tier.'))
+    else:
+        h=(m['hip']+5)/4;wa=(w+2)/4;hd=m['hip_depth']
+        if length<=hd+4:raise ValueError('Skirt length must extend below hip depth.')
+        hem=h+{'straight':0,'a_line':9,'pencil':-2,'wrap':6}[style]
+        for front in (True,False):
+            extra=wa*.65 if style=='wrap' and front else 0
+            # Darts absorb the excess at the waist; side curve remains smooth.
+            dart=max(0,min(2.5,(h-wa)*.45));top=wa+dart
+            p=Path((0,0)).Q((top*.5,1),(top,0)).C((top+1,hd*.3),(h,hd*.75),(h,hd)).Q((h,length*.7),(hem,length)).L((-extra,length)).L((-extra,0)).close()
+            marks=(((top*.52-dart/2,0),(top*.52,hd*.6),(top*.52+dart/2,0)),) if dart>.1 else ()
+            pieces.append(Piece('Front skirt' if front else 'Back skirt','Cut 2 mirrored' if extra else 'Cut 1 on fold',p,((max(2,wa*.25),4),(max(2,wa*.25),length-4)),not extra,marks,notes='Sew waist darts; allow an opening or wrap overlap.'))
+    pieces.append(rectangle('Waistband',w+2+(w*.3 if style=='wrap' else 0),7,'Cut 1',notes='Fold lengthwise; fit closure or elastic to waist.'))
+    return pieces
+
+def _build_trouser_block(m,cfg):
+    s=cfg['style'];hip=m['hip'];waist=m['waist'];rise=m['rise'];length=m.get('shorts_length',m.get('inseam',0));thigh=m['thigh'];ankle=m.get('ankle',24)
+    ease=12 if s in ('wide','relaxed','palazzo','elastic_shorts','wide_shorts') else 6
+    w=max((hip+ease)/4,(thigh+ease*.5)/2-hip*.045); elastic=s in ('elastic_shorts','relaxed');top=w if elastic else (waist+4)/4
+    leg=length;total=rise+leg;hem={'wide':max(thigh*.49,22),'palazzo':max(thigh*.62,29),'tapered':max(ankle*.55,13),'straight':max(ankle*.66,18),'cropped':max(ankle*.65,18),'relaxed':max(ankle*.7,19),'tailored_shorts':thigh*.48,'elastic_shorts':thigh*.55,'bermuda':thigh*.49,'wide_shorts':thigh*.61}[s]
+    if s=='cropped':total=rise+leg*.8
+    if total<=rise+3 or top< w*.45:raise ValueError('Check hip, waist and leg length.')
+    pieces=[]
+    for back in (False,True):
+        # Straight outer leg at x=0; front and back inseams share length endpoints.
+        ext=hip*(.065 if back else .045); crotch=w+ext;outer=0;inside=hem*2*.5
+        p=Path((max(0,(w-top)*.45),0)).L((w-(w-top)*.55,0)).C((w-1,rise*.42),(w,rise*.82),(crotch,rise)).Q((w+ext*.3,rise+leg*.24),(inside,total)).L((0,total)).C((0,total*.65),(0,rise*.35),(max(0,(w-top)*.45),0)).close()
+        pieces.append(Piece('Back leg' if back else 'Front leg','Cut 2 mirrored',p,((w*.35,5),(w*.35,total-4)),marks=(((crotch,rise),(crotch-1,rise)),),notes='Walk inseams and crotch curves, then fit rise and seat in a toile.'))
+    pieces.append(rectangle('Waistband',hip+ease if elastic else waist+4,8,'Cut 1',notes='Use elastic casing or fit a zipper closure.'))
+    if elastic:pieces.append(rectangle('Waist elastic guide',waist,2.5,'Cut 1 elastic',notes='Fit elastic to your waist before cutting.'))
+    if not elastic:pieces.append(rectangle('Fly facing',5,rise*.7,'Cut 2',notes='Fit to front opening.'))
+    return pieces
+
+def _build_brief_block(m,cfg):
+    s=cfg['style'];hip=m['hip'];waist=m['waist'];rise=m['brief_rise'];w=hip*.90/4;top=waist*.90/4;gusset=3.5 if s!='boxer' else 4.5
+    height=rise*{'bikini':.76,'high':.88,'full':1,'boyshort':1,'boxer':1.13}[s]
+    pieces=[]
+    for back in (False,True):
+        side_h=height*({'high':.39,'bikini':.42,'full':.69,'boyshort':.88,'boxer':.96}[s]);curve=height*(.76 if back else .58)
+        if s in ('boyshort','boxer'):w=max(w,m['thigh']*.90/4+gusset)
+        p=Path((0,0)).Q((top*.55,1),(top,0)).Q((w,side_h*.4),(w,side_h)).C((w*.65,curve),(gusset*1.6,height),(gusset,height)).L((0,height)).close()
+        pieces.append(Piece('Back briefs' if back else 'Front briefs','Cut 1 on fold',p,((2,3),(2,height-2)),True,notes='For stretch knits; adjust elastic and leg opening to actual stretch.'))
+    pieces.append(rectangle('Gusset',gusset*2,9,'Cut 2 (outer and lining)',notes='Fit gusset between front and back crotch edges.'))
+    pieces.append(rectangle('Waist elastic guide',waist*.90,2,'Cut 1 elastic',notes='Test elastic tension; do not use this length without fitting.'))
+    return pieces
+
+BUILDERS={'bodice':_build_bodice_block,'skirt':_build_skirt_block,'trouser':_build_trouser_block,'brief':_build_brief_block}
+
+def render_atelier_svg(pieces):
+    # Physical units: one viewBox unit = 1 cm. All pieces laid out in non-overlapping rows.
+    prepared=[]
     for p in pieces:
-        if x+p.width_cm>max_w and x>margin:
-            x=margin; y+=row_h+8; row_h=0
-        placements.append((p,x,y)); x+=p.width_cm+7; row_h=max(row_h,p.height_cm)
-    total_h=y+row_h+8
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {max_w*SCALE:.0f} {total_h*SCALE:.0f}" role="img" aria-label="{escape(title)} sewing pattern">',
-         '<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#243450"/></marker></defs>',
-         '<rect width="100%" height="100%" fill="#fffdf7"/>',f'<text x="{margin*SCALE}" y="{7*SCALE}" font-family="serif" font-size="{3.4*SCALE}" fill="#243450">{escape(title)}</text>']
-    for p,px,py in placements:
-        tx=px*SCALE; ty=py*SCALE
-        out.append(f'<g transform="translate({tx:.1f} {ty:.1f}) scale({SCALE})">')
-        out.append(f'<path d="{p.seam_path}" fill="#e9eff5" fill-opacity=".45" stroke="#8b2535" stroke-width=".18" stroke-dasharray=".8 .55"/>')
-        out.append(f'<path d="{p.stitch_path}" fill="none" stroke="#243450" stroke-width=".24"/>')
-        (gx1,gy1),(gx2,gy2)=p.grainline
-        out.append(f'<path d="M {gx1} {gy1} L {gx2} {gy2}" stroke="#344c85" stroke-width=".2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>')
-        for nx,ny in p.notches: out.append(f'<path d="M {nx-.8} {ny-.8} L {nx} {ny} L {nx+.8} {ny-.8}" fill="none" stroke="#243450" stroke-width=".2"/>')
-        if p.fold_edge!="none": out.append(f'<path d="M -1 3 L -1 {max(5,p.height_cm-3):.2f}" stroke="#8b2535" stroke-width=".2"/><text x="-2" y="{p.height_cm/2:.2f}" transform="rotate(-90 -2 {p.height_cm/2:.2f})" font-size="1.55" text-anchor="middle" fill="#8b2535">CUT ON FOLD</text>')
-        out.append(f'<text x="{p.width_cm/2:.2f}" y="{p.height_cm/2:.2f}" font-size="1.8" text-anchor="middle" fill="#243450">{escape(p.name)}</text><text x="{p.width_cm/2:.2f}" y="{p.height_cm/2+2.6:.2f}" font-size="1.35" text-anchor="middle" fill="#243450">{escape(p.cut_instruction)}</text></g>')
-    # A true one-inch square, since viewBox units are cm before scaling.
-    sq=2.54*SCALE; sx=(max_w-8)*SCALE; sy=4*SCALE
-    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sq:.1f}" height="{sq:.1f}" fill="none" stroke="#243450" stroke-width="1.4"/><text x="{sx+sq/2:.1f}" y="{sy+sq+14:.1f}" text-anchor="middle" font-family="sans-serif" font-size="11">1 inch test square</text></svg>')
-    return ''.join(out)
+        d,pts=allowance(p.path,p.fold);xs=[x for x,y in pts];ys=[y for x,y in pts]
+        prepared.append((p,d,min(xs),min(ys),max(xs)-min(xs),max(ys)-min(ys)))
+    # Width accommodates large circle sectors. Use an extra 5cm around each piece.
+    width=max(100,max(p[4]+10 for p in prepared));x=3;y=5;row=0;out=[];cut_list=[]
+    for i,(p,d,left,top,w,h) in enumerate(prepared):
+        if x+w+3>width and x>3:x=3;y+=row+7;row=0
+        tx=x-left;ty=y-top
+        out.append(f'<g transform="translate({tx:.4f} {ty:.4f})"><path d="{d}" fill="#f0f4f8" stroke="#243450" stroke-width=".08"/><path d="{p.path.svg()}" fill="none" stroke="#344c85" stroke-width=".055" stroke-dasharray=".4 .25"/>')
+        a,b=p.grain;out.append(f'<path d="M {fmt(a)} L {fmt(b)}" fill="none" stroke="#243450" stroke-width=".08" marker-start="url(#arrow)" marker-end="url(#arrow)"/>')
+        if p.fold:
+            fold_points=[pt for pt in p.path.samples() if abs(pt[0])<1e-8]
+            if len(fold_points)>1:
+                lo=min(q[1] for q in fold_points);hi=max(q[1] for q in fold_points)
+                out.append(f'<path d="M .3 {lo+.5:.4f} h -.3 V {hi-.5:.4f} h .3" stroke="#b94f45" stroke-width=".12" fill="none"/><text x=".65" y="{(lo+hi)/2:.4f}" font-size=".55" transform="rotate(-90 .65 {(lo+hi)/2:.4f})">CUT ON FOLD</text>')
+        for mark in p.marks:out.append('<path d="M '+' L '.join(fmt(pt) for pt in mark)+'" fill="none" stroke="#b94f45" stroke-width=".09"/>')
+        out.append(f'<text x="{left:.4f}" y="{top+h+1.5:.4f}" font-size=".8">{i+1}. {escape(p.name)}</text><text x="{left:.4f}" y="{top+h+2.6:.4f}" font-size=".65">{escape(p.cut)}</text></g>')
+        cut_list.append({'name':p.name,'cut':p.cut,'width_cm':round(w,2),'height_cm':round(h,2),'notes':p.notes});x+=w+5;row=max(row,h+3)
+    height=y+row+8
+    out.append(f'<rect x="3" y="{height-4:.4f}" width="2.54" height="2.54" fill="none" stroke="#243450" stroke-width=".055"/><text x="6" y="{height-2.2:.4f}" font-size=".7">1 inch scale check (2.54 cm)</text>')
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.4f}cm" height="{height:.4f}cm" viewBox="0 0 {width:.4f} {height:.4f}"><defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#243450"/></marker></defs><g font-family="serif" fill="#243450"><text x="3" y="2" font-size=".85">Caliper practice draft · solid: cut edge · dashed: stitch line · 1.5 cm seam allowance</text>{"".join(out)}</g></svg>'
+    return svg,cut_list
 
+def preset_values(g,size):
+    vals={k:SIZE_CHART_CM[size][k] for k in g['required_fields']}
+    if g.get('dress'): vals['garment_length']=100
+    return vals
 
-def draft_garment_pattern(garment_id: str, size_preset: str = "M", custom_measurements_cm=None):
-    if garment_id not in GARMENT_CATALOG: raise ValueError("Unknown garment")
-    if size_preset not in SIZE_CHART_CM and size_preset != "Custom": raise ValueError("Unknown size")
-    meta=GARMENT_CATALOG[garment_id]
-    base=dict(SIZE_CHART_CM.get(size_preset, SIZE_CHART_CM["M"]))
-    if custom_measurements_cm: base.update(custom_measurements_cm)
-    used=_validate_measurements(base,meta["required_fields"])
-    # Builders may use related preset fields that are not user-facing inputs.
-    measurements={**SIZE_CHART_CM.get(size_preset, SIZE_CHART_CM["M"]),**base,**used}
-    pieces=_pieces_for(meta,measurements)
-    return {"svg":render_atelier_svg(pieces,meta["label"]),"cut_list":[{"piece":p.name.title(),"instruction":p.cut_instruction.title()} for p in pieces],"measurements_used_cm":{k:measurements[k] for k in meta["required_fields"]},"garment_id":garment_id,"label":meta["label"]}
+def catalog_data():return {'sizes':SIZE_CHART_CM,'garments':[{**{k:v for k,v in g.items() if k in ('id','label','category','required_fields')},'presets':{size:preset_values(g,size) for size in SIZE_CHART_CM}} for g in GARMENT_CATALOG.values()],'measurement_labels':FIELD_LABELS}
+
+def draft_garment_pattern(garment_id:str,size_preset:str='M',custom_measurements_cm:dict|None=None):
+    cfg=GARMENT_CATALOG.get(garment_id)
+    if not cfg or size_preset not in (*SIZE_CHART_CM,'Custom'):raise ValueError('Choose a garment and size.')
+    required=cfg['required_fields'];custom=custom_measurements_cm or {}
+    if set(custom)-set(required):raise ValueError('Only measurements required for this garment are accepted.')
+    m={} if size_preset=='Custom' else preset_values(cfg,size_preset)
+    m.update(custom)
+    if set(m)!=set(required):raise ValueError('Enter every measurement for this garment.')
+    limits={'bust':(45,200),'waist':(35,200),'hip':(45,220),'shoulder':(24,65),'torso_len':(25,75),'arm_len':(30,95),'upper_arm':(16,80),'armhole_depth':(12,48),'neck':(23,65),'hip_depth':(10,40),'rise':(15,60),'thigh':(25,110),'inseam':(35,125),'ankle':(15,55),'garment_length':(30,160),'skirt_length':(15,150),'shorts_length':(5,60),'brief_rise':(12,55)}
+    for k,v in m.items():
+        lo,hi=limits[k]
+        if type(v) not in (int,float) or not math.isfinite(v) or not lo<=v<=hi:raise ValueError(f'Check {FIELD_LABELS[k].lower()}: enter {lo}–{hi} cm.')
+    if 'hip' in m and 'waist' in m and not .45<=m['waist']/m['hip']<=1.45:raise ValueError('Check waist and hip measurements together.')
+    if 'thigh' in m and 'hip' in m and not .30<=m['thigh']/m['hip']<=.85:raise ValueError('Check thigh and hip measurements together.')
+    pieces=BUILDERS[cfg['block']](m,cfg);svg,cut_list=render_atelier_svg(pieces)
+    return {'kind':'garment','name':cfg['label'],'garment_id':garment_id,'size_preset':size_preset,'measurements_used_cm':m,'svg':svg,'cut_list':cut_list,'notes':'This is a starting pattern, not a fitted commercial pattern. Print at 100%, check the 1-inch square and measure matching seams. Make a practice garment and adjust fit, closures, hems and seam allowances before cutting your chosen fabric.'}
+
+def draft_garment_tool(garment_id:str,measurements_json:str)->str:
+    """Draft a practice pattern using a catalog garment ID and all required body measurements as a JSON object in centimeters. Never guess measurements."""
+    m=json.loads(measurements_json)
+    if not isinstance(m,dict):raise ValueError('Measurements must be an object.')
+    return json.dumps(draft_garment_pattern(garment_id,'Custom',m))

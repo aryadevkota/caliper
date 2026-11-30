@@ -44,6 +44,16 @@ class PatternArtifact(Contract):
             raise ValueError('Inconsistent circle geometry')
         return self
 
+class GarmentArtifact(Contract):
+    kind: Literal['garment']
+    name: str
+    garment_id: str
+    size_preset: str
+    measurements_used_cm: dict[str, FiniteFloat]
+    svg: str = Field(max_length=400000)
+    cut_list: list[dict] = Field(max_length=16)
+    notes: str
+
 class FabricArtifact(Contract):
     kind: Literal['fabric']
     name: str
@@ -51,6 +61,16 @@ class FabricArtifact(Contract):
     needle_family: str | None = None
     notes: str
     caution: str | None = None
+    id: str | None = None
+    image_url: str | None = None
+    image_source: str | None = None
+    image_license: str | None = None
+    image_is_placeholder: bool | None = None
+    sewing_tips: list[str] | None = None
+    what_to_avoid: list[str] | None = None
+    best_uses: list[str] | None = None
+    source: Literal['local','web'] | None = None
+    sources: list[dict[str,str]] | None = None
 
 class YardageArtifact(Contract):
     kind: Literal['yardage']
@@ -58,7 +78,7 @@ class YardageArtifact(Contract):
     yards: FiniteFloat | None = Field(default=None, ge=0)
     notes: str
 
-Artifact = Annotated[PatternArtifact | FabricArtifact | YardageArtifact, Field(discriminator='kind')]
+Artifact = Annotated[PatternArtifact | GarmentArtifact | FabricArtifact | YardageArtifact, Field(discriminator='kind')]
 artifact_adapter = TypeAdapter(Artifact)
 
 class ToolText(str):

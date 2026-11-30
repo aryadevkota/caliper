@@ -528,8 +528,9 @@ TOOL_DEFINITIONS: Dict[str, Dict[str, Any]] = {
 }
 
 from caliper.studio import lookup_fabric, draft_pattern, estimate_yardage
+from caliper.pattern_engine import draft_garment_tool
 
-for fn, props in [(lookup_fabric, {'fabric':'string'}), (draft_pattern, {'waist':'number','length':'number','fullness':'string','ease':'number','seam_allowance':'number','hem_allowance':'number','unit':'string'}), (estimate_yardage, {'pattern_width':'number','pattern_height':'number','fabric_width':'number','pieces':'integer','unit':'string'})]:
+for fn, props in [(draft_garment_tool, {'garment_id':'string','measurements_json':'string'}), (lookup_fabric, {'fabric':'string'}), (draft_pattern, {'waist':'number','length':'number','fullness':'string','ease':'number','seam_allowance':'number','hem_allowance':'number','unit':'string'}), (estimate_yardage, {'pattern_width':'number','pattern_height':'number','fabric_width':'number','pieces':'integer','unit':'string'})]:
     name = fn.__name__
     schema = {'type':'object','properties':{k:{'type':v} for k,v in props.items()},'required':list(props)}
     TOOLS[name] = fn

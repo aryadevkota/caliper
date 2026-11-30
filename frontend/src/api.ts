@@ -1,4 +1,4 @@
-import type {AgentEvent, AgentRequest, AgentResult, Artifact, Machine, PatternArtifact, PatternRequest, YardageArtifact, YardageRequest, FabricArtifact, FabricProfile, PatternCatalog, GarmentDraft} from './types';
+import type {AgentEvent, AgentRequest, AgentResult, Artifact, Machine, PatternArtifact, PatternRequest, YardageArtifact, YardageRequest, FabricArtifact,GarmentArtifact,GarmentCatalog,GarmentRequest} from './types';
 
 async function errorMessage(response:Response):Promise<string> {
   if(response.status===429) return 'Caliper is busy or has reached its request limit. Try again shortly.';
@@ -13,6 +13,7 @@ const finite=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 export function validArtifact(a:unknown):a is Artifact {
   if(!isRecord(a)||typeof a.notes!=='string')return false;
   if(a.kind==='pattern')return typeof a.name==='string'&&a.unit==='cm'&&a.panels===2&&['waist','length','ease','radius','outer_radius','cut_inner','cut_outer','seam_allowance','hem_allowance','panel_angle'].every(k=>finite(a[k]))&& Number(a.cut_inner)>Number(a.seam_allowance)&&Number(a.radius)>0&&Number(a.panel_angle)>0&&Number(a.panel_angle)<=Math.PI&&Number(a.cut_outer)>=Number(a.outer_radius)&&Number(a.outer_radius)>Number(a.radius);
+  if(a.kind==='garment')return typeof a.name==='string'&&typeof a.garment_id==='string'&&typeof a.size_preset==='string'&&typeof a.svg==='string'&&a.svg.length<400001&&a.svg.startsWith('<svg ')&&isRecord(a.measurements_used_cm)&&Object.values(a.measurements_used_cm).every(finite)&&Array.isArray(a.cut_list)&&a.cut_list.every(p=>isRecord(p)&&typeof p.name==='string'&&typeof p.cut==='string'&&typeof p.notes==='string'&&finite(p.width_cm)&&finite(p.height_cm));
   if(a.kind==='fabric')return typeof a.name==='string';
   if(a.kind==='yardage')return (a.meters==null||finite(a.meters))&&(a.yards==null||finite(a.yards));
   return false;
@@ -34,11 +35,12 @@ export const providerInfo=()=>json<{gemini_configured:boolean;local_ollama:boole
 export async function draft(req:PatternRequest,signal?:AbortSignal){const data=await post<PatternArtifact>('/api/pattern',req,signal);if(!validArtifact(data)||data.kind!=='pattern')throw Error('Invalid pattern result');return data;}
 export async function yardage(req:YardageRequest,signal?:AbortSignal){const data=await post<YardageArtifact>('/api/yardage',req,signal);if(!validArtifact(data)||data.kind!=='yardage')throw Error('Invalid yardage result');return data;}
 export async function fabric(name:string,signal?:AbortSignal){const data=await post<FabricArtifact>('/api/fabric',{fabric:name},signal);if(!validArtifact(data)||data.kind!=='fabric')throw Error('Invalid fabric result');return data;}
-export async function fabrics(signal?:AbortSignal){return (await json<{fabrics:FabricProfile[]}>('/api/fabrics',{signal})).fabrics;}
-export async function searchFabrics(query:string,apiKey:string,signal?:AbortSignal){return (await json<{fabrics:FabricProfile[]}>(`/api/fabrics/search?q=${encodeURIComponent(query)}`,{signal,headers:apiKey?{'X-Caliper-Api-Key':apiKey}:{}})).fabrics;}
-export const patternCatalog=(signal?:AbortSignal)=>json<PatternCatalog>('/api/pattern/catalog',{signal});
-export const draftGarment=(body:{garment_id:string;size_preset:string;custom_measurements_cm:Record<string,number>},signal?:AbortSignal)=>post<GarmentDraft>('/api/pattern/draft',body,signal);
 
+export const garmentCatalog=(signal?:AbortSignal)=>json<GarmentCatalog>('/api/pattern/catalog',{signal});
+export async function draftGarment(req:GarmentRequest,signal?:AbortSignal){const a=await post<GarmentArtifact>('/api/pattern/draft',req,signal);if(!validArtifact(a)||a.kind!=='garment')throw Error('Could not read the pattern.');return a;}
+export type FabricSearchResult={items:FabricArtifact[];message?:string};
+export async function fabricCatalog(signal?:AbortSignal){return json<FabricSearchResult>('/api/fabrics',{signal});}
+export async function searchFabrics(query:string,signal?:AbortSignal){return json<FabricSearchResult>(`/api/fabrics/search?q=${encodeURIComponent(query)}`,{signal});}
 export async function streamAgent(payload:AgentRequest, signal:AbortSignal, onEvent:(event:AgentEvent)=>void):Promise<AgentResult>{
   const response=await fetch('/api/agent/stream',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},body:JSON.stringify(payload),signal});
   if(!response.ok)throw Error(await errorMessage(response));
