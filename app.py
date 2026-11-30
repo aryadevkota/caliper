@@ -14,7 +14,7 @@ from pathlib import Path
 from queue import Empty, Queue
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Header
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -25,7 +25,8 @@ from caliper.agent import run_agent
 from caliper.guardrails import evaluate_input, MAX_INPUT_LENGTH, sanitize_output
 from caliper.contracts import DialProposal, ToolText, Safety, Artifact, artifact_adapter
 from caliper.events import activity_sink, cancel_event, checkpoint, AgentCancelled
-from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric
+from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric, list_fabric_profiles, search_fabric_web
+from caliper.pattern_engine import GARMENT_CATALOG, SIZE_CHART_CM, draft_garment_pattern
 from caliper.tools import TOOLS, verify_safety_constraints
 
 BASE = Path(__file__).resolve().parent
@@ -74,6 +75,11 @@ class YardageRequest(RequestModel):
 class FabricRequest(RequestModel):
     fabric: str = Field(min_length=1,max_length=100)
 
+class GarmentPatternRequest(RequestModel):
+    garment_id: str = Field(min_length=1,max_length=100)
+    size_preset: str = Field(default='M',max_length=10)
+    custom_measurements_cm: dict[str, FiniteFloat] | None = None
+
 class AgentResponse(BaseModel):
     final_answer: str
     trace: list[dict[str, Any]]
@@ -120,6 +126,30 @@ def machine(machine_id: str):
 def providers():
     return {'gemini_configured':bool(os.getenv('GEMINI_API_KEY')),
             'local_ollama':not bool(os.getenv('RENDER'))}
+
+@app.get('/api/fabrics')
+def fabrics():
+    return {'fabrics':list_fabric_profiles()}
+
+@app.get('/api/fabrics/search')
+def fabric_search(q: str, x_caliper_api_key: str | None = Header(default=None)):
+    query=q.strip()
+    if not 1 <= len(query) <= 80: raise HTTPException(422,'Enter a fabric name.')
+    local=[profile for profile in list_fabric_profiles() if query.lower() in profile['name'].lower()]
+    profile=search_fabric_web(query,x_caliper_api_key)
+    merged=local+[profile] if not any(item['id']==profile['id'] for item in local) else local
+    return {'fabrics':merged or [profile]}
+
+@app.get('/api/pattern/catalog')
+def pattern_catalog():
+    return {'sizes':SIZE_CHART_CM,'garments':[{'id':gid,'label':meta['label'],'category':meta['category'],'required_fields':meta['required_fields']} for gid,meta in GARMENT_CATALOG.items()]}
+
+@app.post('/api/pattern/draft')
+def garment_pattern(req: GarmentPatternRequest):
+    try:
+        return draft_garment_pattern(req.garment_id,req.size_preset,req.custom_measurements_cm)
+    except (ValueError,TypeError):
+        return JSONResponse(status_code=422,content={'error':'Check the garment, size, and body measurements.'})
 
 
 def _safe_activity(trace):
