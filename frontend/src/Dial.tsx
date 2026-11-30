@@ -1,7 +1,8 @@
 import {useId, useRef} from 'react';
 import type {PointerEvent} from 'react';
 let sound:AudioContext|undefined;
-function clickTone(){try{sound??=new AudioContext();if(sound.state==='suspended')void sound.resume();const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime;o.type='sine';o.frequency.setValueAtTime(920,t);o.frequency.exponentialRampToValueAtTime(640,t+.022);g.gain.setValueAtTime(.014,t);g.gain.exponentialRampToValueAtTime(.0001,t+.032);o.connect(g).connect(sound.destination);o.start(t);o.stop(t+.036);}catch{/* Audio is optional. */}}
+let lastClick=0;
+function clickTone(){try{sound??=new AudioContext();if(sound.state==='suspended')void sound.resume().catch(()=>undefined);const t=sound.currentTime;if(t-lastClick<.035&&lastClick!==0)return;lastClick=t;const length=Math.ceil(sound.sampleRate*.018),buffer=sound.createBuffer(1,length,sound.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++){const seconds=i/sound.sampleRate;data[i]=(Math.random()*2-1)*Math.exp(-seconds*260)*.32;}const src=sound.createBufferSource(),filter=sound.createBiquadFilter(),gain=sound.createGain();src.buffer=buffer;filter.type='bandpass';filter.frequency.value=2850;filter.Q.value=.85;gain.gain.value=.12;src.connect(filter).connect(gain).connect(sound.destination);src.start(t);}catch{/* Playback is best-effort; the dial still works. */}}
 export function Dial({label,value,min,max,unit='',onChange,disabled}:{label:string;value:number;min:number;max:number;unit?:string;onChange:(n:number)=>void;disabled:boolean}){
  const id=useId();const active=useRef(false);const art=label==='Tension'?'HA-11':label==='Stitch length'?'HA-12':'HA-13';const ratio=max>min?(value-min)/(max-min):0;
  function set(n:number){const next=Math.max(min,Math.min(max,Math.round(n*10)/10));if(next!==value){clickTone();onChange(next);}}

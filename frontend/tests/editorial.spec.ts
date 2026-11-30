@@ -4,6 +4,7 @@ import type {Page} from '@playwright/test';
 async function start(page:Page){
   await page.route('https://fonts.googleapis.com/**',r=>r.abort());
   await page.route('https://fonts.gstatic.com/**',r=>r.abort());
+  await page.route('**/api/fabrics/photo?*',r=>r.fulfill({json:{image_is_placeholder:true}}));
   await page.goto('/');
   await expect(page.getByLabel('Current sewing machine')).toHaveValue('brother_sm3701');
 }
@@ -37,28 +38,27 @@ test('five illustrated departments, real fabric reference and original dial laye
   await visit(page,'Swatchbook','#354CB0');
   await expect(page.getByRole('heading',{name:'Swatchbook',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Look up twill',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'twill',exact:true,level:2})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Twill',exact:true,level:2})).toBeVisible();
   await expect(page.getByText('Universal or Jeans',{exact:true})).toBeVisible();
-  await expect(page.getByText('Artwork is illustrative', {exact:false})).toBeVisible();
+  await expect(page.getByText('Suggested needle family',{exact:true})).toBeVisible();await expect(page.getByText('Best uses',{exact:true})).toBeVisible();
   await visit(page,'Pattern Drafter','#A9C6DC');
   await expect(page.getByRole('heading',{name:'Pattern Drafter',exact:true})).toBeVisible();
   await visit(page,'Yardage','#DCEB69');
   await expect(page.getByRole('heading',{name:'Yardage',exact:true})).toBeVisible();
   await visit(page,'Saved Projects','#17634D');
   await expect(page.getByText('No saved projects yet.',{exact:false})).toBeVisible();
-  await visit(page,'Sewing Assistant','#E86A51');
+  await visit(page,'Home','#E86A51');
   await expect(page.getByTestId('dial-tension')).toHaveText('4.1');
-  await expect(page.getByRole('heading',{name:'twill',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Twill',exact:true})).toBeVisible();
 });
 
 test('live yardage, measured cutting layout, local project archive and restored artifacts',async({page})=>{
   await start(page);
   await visit(page,'Pattern Drafter','#A9C6DC');
-  for(const [label,value] of [['Body waist','72'],['Finished skirt length','60'],['Waist ease','2'],['Seam allowance','1.5'],['Hem allowance','2']]){
-    await page.getByLabel(label,{exact:true}).fill(value);
-  }
-  await page.getByRole('button',{name:'Preview draft'}).click();
-  await expect(page.getByRole('heading',{name:'Half circle skirt',exact:true})).toBeVisible();
+  await page.getByLabel('Garment',{exact:true}).selectOption('half_circle_skirt');
+  await expect(page.getByLabel('Bust / chest',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Draft pattern pieces'}).click();
+  await expect(page.getByRole('heading',{name:'Half-circle skirt',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Download full-size SVG'})).toBeDisabled();
   await visit(page,'Yardage','#DCEB69');
   for(const [label,value] of [['Pattern piece width','40'],['Pattern piece length','70'],['Usable fabric width','140'],['Identical pieces','4']]){
@@ -77,7 +77,7 @@ test('live yardage, measured cutting layout, local project archive and restored 
   await visit(page,'Saved Projects','#17634D');
   await expect(page.getByRole('heading',{name:'Editorial test project',exact:true})).toBeVisible();
   await page.getByRole('button',{name:/Open in Assistant/}).click();
-  await expect(page.getByRole('heading',{name:'Half circle skirt',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Half-circle skirt',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Download full-size SVG'})).toBeDisabled();
   await expect(page.getByText('1.4 meters',{exact:true})).toBeVisible();
 });
@@ -85,8 +85,34 @@ test('live yardage, measured cutting layout, local project archive and restored 
 test('all five pages fit a narrow viewport with usable navigation',async({page})=>{
   await start(page);
   await page.setViewportSize({width:390,height:844});
-  for(const [name,hex] of [['Swatchbook','#354CB0'],['Pattern Drafter','#A9C6DC'],['Yardage','#DCEB69'],['Saved Projects','#17634D'],['Sewing Assistant','#E86A51']]){
+  for(const [name,hex] of [['Swatchbook','#354CB0'],['Pattern Drafter','#A9C6DC'],['Yardage','#DCEB69'],['Saved Projects','#17634D'],['Home','#E86A51']]){
     await visit(page,name,hex);
     await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
   }
+});
+
+test('fabric search retains the selected guide and uses the four guidance fields',async({page})=>{
+  await start(page);
+  await visit(page,'Swatchbook','#354CB0');
+  await page.getByRole('button',{name:'Look up twill',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Twill',exact:true,level:2})).toBeVisible();
+  await page.route('**/api/fabrics/search?*',r=>r.fulfill({json:{items:[{kind:'fabric',id:'web-scuba-knit',name:'Scuba Knit',notes:'Test on scrap.',needle_family:'Ballpoint',sewing_tips:['Use a stretch stitch.'],what_to_avoid:['Avoid pulling.'],best_uses:['Dresses'],source:'web',image_is_placeholder:true,sources:[{text:'Scuba knit sewing guide.',url:'https://example.org/guide'}]}]}}));
+  await page.getByLabel('Search fabrics').fill('scuba knit');await page.getByRole('button',{name:'Search',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Look up scuba knit'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Twill',exact:true,level:2})).toBeVisible();
+  await page.getByRole('button',{name:'Look up scuba knit'}).click();
+  await expect(page.getByRole('heading',{name:'Scuba Knit',exact:true,level:2})).toBeVisible();
+  for(const text of ['Ballpoint','Use a stretch stitch.','Avoid pulling.','Dresses'])await expect(page.getByText(text,{exact:true})).toBeVisible();
+});
+
+test('garment choices, dynamic fields and preset changes produce an exportable pattern',async({page})=>{
+  await start(page);await visit(page,'Pattern Drafter','#A9C6DC');
+  const garment=page.getByLabel('Garment',{exact:true});expect(await garment.locator('option').count()).toBeGreaterThanOrEqual(40);
+  await garment.selectOption('high_cut_brief');await expect(page.getByLabel('Bust / chest',{exact:true})).toHaveCount(0);
+  await expect(page.getByLabel('Waist',{exact:true})).toHaveValue('75');await page.getByRole('button',{name:'XL',exact:true}).click();await expect(page.getByLabel('Waist',{exact:true})).toHaveValue('90');
+  await page.getByLabel('Waist',{exact:true}).fill('92');await expect(page.getByRole('button',{name:'Custom',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button',{name:'Draft pattern pieces'}).click();await expect(page.getByTestId('garment-svg')).toBeVisible();
+  await expect(page.getByText('Gusset — Cut 2 (outer and lining)',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Download full-size SVG'})).toBeDisabled();await page.getByLabel('I checked measurements and allowances.').check();
+  const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Download full-size SVG'}).click();expect((await pending).suggestedFilename()).toBe('caliper-high_cut_brief.svg');
 });

@@ -2,7 +2,8 @@ import json
 import math
 import unittest
 from unittest.mock import patch
-from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric, list_fabric_profiles, search_fabric_web
+from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric
+from caliper.fabric_search import local_catalog, search_fabric_web, _cached
 from caliper.pattern_engine import GARMENT_CATALOG, draft_garment_pattern
 from caliper.guardrails import validate_tool_call
 from caliper.agent import AgentResult
@@ -23,17 +24,20 @@ class StudioTests(unittest.TestCase):
         self.assertNotIn('yards',json.loads(estimate_yardage(101,50,100,1,'cm')))
     def test_fabric(self):
         self.assertEqual(json.loads(lookup_fabric('cotton poplin'))['weave'],'woven')
-        self.assertEqual(len(list_fabric_profiles()),8)
-        with patch('caliper.studio.DDGS',None):
-            profile=search_fabric_web('scuba knit')
-        self.assertIn('Stretch',profile['needle_family']);self.assertEqual(len(profile['best_uses']),1)
+        self.assertGreaterEqual(len(local_catalog()),8)
+        _cached.cache_clear()
+        with patch('caliper.fabric_search._search',return_value=[]):
+            self.assertEqual(search_fabric_web('scuba knit')['items'],[])
+        _cached.cache_clear()
     def test_garment_pattern_engine(self):
         self.assertGreaterEqual(len(GARMENT_CATALOG),40)
-        result=draft_garment_pattern('crew_tshirt','M')
+        result=draft_garment_pattern('classic_crew_tshirt','M')
         self.assertIn('stroke-dasharray',result['svg']);self.assertIn('marker-start',result['svg'])
-        self.assertIn('1 inch test square',result['svg']);self.assertEqual(len(result['cut_list']),3)
+        self.assertIn('1 inch scale check',result['svg'])
+        self.assertEqual({p['name'] for p in result['cut_list']},{'Front bodice','Back bodice','Neck finish','Sleeve'})
         brief=draft_garment_pattern('high_cut_brief','S')
-        self.assertEqual(set(brief['measurements_used_cm']),{'waist','hip'})
+        self.assertEqual(set(brief['measurements_used_cm']),{'waist','hip','brief_rise'})
+        self.assertTrue(any(p['name']=='Gusset' for p in brief['cut_list']))
     def test_tool_validation(self):
         self.assertFalse(validate_tool_call('draft_pattern',{'waist':float('nan')})[0])
         self.assertFalse(validate_tool_call('lookup_fabric',{'fabric':{'x':1}})[0])
