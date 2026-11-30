@@ -12,6 +12,10 @@ export interface Machine {
 }
 export interface PatternArtifact {kind:'pattern'; name:string; unit:'cm'; waist:number; length:number; ease:number; radius:number; outer_radius:number; cut_inner:number; cut_outer:number; seam_allowance:number; hem_allowance:number; panel_angle:number; panels:2; notes:string}
 export interface FabricArtifact {kind:'fabric'; name:string; weave?:string|null; needle_family?:string|null; notes:string; caution?:string|null}
+export interface FabricProfile {id:string;name:string;image_url:string;needle_family:string;sewing_tips:string[];what_to_avoid:string[];best_uses:string[];source:string}
+export interface GarmentMeta {id:string;label:string;category:string;required_fields:string[]}
+export interface PatternCatalog {sizes:Record<string,Record<string,number>>;garments:GarmentMeta[]}
+export interface GarmentDraft {svg:string;cut_list:{piece:string;instruction:string}[];measurements_used_cm:Record<string,number>;garment_id:string;label:string}
 export interface YardageArtifact {kind:'yardage'; meters?:number|null; yards?:number|null; notes:string}
 export type Artifact = PatternArtifact|FabricArtifact|YardageArtifact;
 export type PatternRequest = {waist:number; length:number; ease:number; seam_allowance:number; hem_allowance:number; unit:'cm'|'in'; fullness:'quarter'|'half'|'full'};

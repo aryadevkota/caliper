@@ -1,4 +1,4 @@
-import type {AgentEvent, AgentRequest, AgentResult, Artifact, Machine, PatternArtifact, PatternRequest, YardageArtifact, YardageRequest, FabricArtifact} from './types';
+import type {AgentEvent, AgentRequest, AgentResult, Artifact, Machine, PatternArtifact, PatternRequest, YardageArtifact, YardageRequest, FabricArtifact, FabricProfile, PatternCatalog, GarmentDraft} from './types';
 
 async function errorMessage(response:Response):Promise<string> {
   if(response.status===429) return 'Caliper is busy or has reached its request limit. Try again shortly.';
@@ -34,6 +34,10 @@ export const providerInfo=()=>json<{gemini_configured:boolean;local_ollama:boole
 export async function draft(req:PatternRequest,signal?:AbortSignal){const data=await post<PatternArtifact>('/api/pattern',req,signal);if(!validArtifact(data)||data.kind!=='pattern')throw Error('Invalid pattern result');return data;}
 export async function yardage(req:YardageRequest,signal?:AbortSignal){const data=await post<YardageArtifact>('/api/yardage',req,signal);if(!validArtifact(data)||data.kind!=='yardage')throw Error('Invalid yardage result');return data;}
 export async function fabric(name:string,signal?:AbortSignal){const data=await post<FabricArtifact>('/api/fabric',{fabric:name},signal);if(!validArtifact(data)||data.kind!=='fabric')throw Error('Invalid fabric result');return data;}
+export async function fabrics(signal?:AbortSignal){return (await json<{fabrics:FabricProfile[]}>('/api/fabrics',{signal})).fabrics;}
+export async function searchFabrics(query:string,apiKey:string,signal?:AbortSignal){return (await json<{fabrics:FabricProfile[]}>(`/api/fabrics/search?q=${encodeURIComponent(query)}`,{signal,headers:apiKey?{'X-Caliper-Api-Key':apiKey}:{}})).fabrics;}
+export const patternCatalog=(signal?:AbortSignal)=>json<PatternCatalog>('/api/pattern/catalog',{signal});
+export const draftGarment=(body:{garment_id:string;size_preset:string;custom_measurements_cm:Record<string,number>},signal?:AbortSignal)=>post<GarmentDraft>('/api/pattern/draft',body,signal);
 
 export async function streamAgent(payload:AgentRequest, signal:AbortSignal, onEvent:(event:AgentEvent)=>void):Promise<AgentResult>{
   const response=await fetch('/api/agent/stream',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},body:JSON.stringify(payload),signal});
