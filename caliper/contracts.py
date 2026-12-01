@@ -65,6 +65,8 @@ class FabricArtifact(Contract):
     image_url: str | None = None
     image_source: str | None = None
     image_license: str | None = None
+    image_license_url: str | None = None
+    image_credit: str | None = None
     image_is_placeholder: bool | None = None
     sewing_tips: list[str] | None = None
     what_to_avoid: list[str] | None = None

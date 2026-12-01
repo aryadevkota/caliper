@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from fastapi.testclient import TestClient
 from app import app
 from caliper.pattern_engine import GARMENT_CATALOG,SIZE_CHART_CM,draft_garment_pattern,draft_garment_tool,catalog_data
-from caliper.fabric_search import local_catalog,search_fabric_web,_SearchParser,_cached,_photo_cached,get_fabric_swatch_image
+from caliper.fabric_search import search_fabric_web,_SearchParser,_cached,_photo_cached
 from caliper.contracts import artifact_adapter
 
 class PatternRefinements(unittest.TestCase):
@@ -44,12 +44,27 @@ class PatternRefinements(unittest.TestCase):
 class FabricRefinements(unittest.TestCase):
     def setUp(self):_cached.cache_clear();_photo_cached.cache_clear()
     def test_catalog_offline_and_exact(self):
-        self.assertGreaterEqual(len(local_catalog()),8)
+        client = TestClient(app)
+        catalog = client.get('/api/fabrics').json()['items']
+        self.assertGreaterEqual(len(catalog), 60)
+        self.assertEqual(len({fabric['id'] for fabric in catalog}), len(catalog))
+        self.assertEqual(len({fabric['image_source'] for fabric in catalog}), len(catalog))
+        for fabric in catalog:
+            with self.subTest(fabric=fabric['name']):
+                artifact_adapter.validate_python(fabric)
+                self.assertFalse(fabric['image_is_placeholder'])
+                self.assertTrue(fabric['image_license'])
+                self.assertTrue(fabric['image_source'])
+                response = client.get(fabric['image_url'])
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.headers['content-type'], 'image/webp')
+                self.assertEqual(response.content[8:12], b'WEBP')
         with patch('caliper.fabric_search._search',side_effect=AssertionError('must not call web')):
             a=search_fabric_web('twill')['items'][0]
-        self.assertEqual(a['source'],'local');self.assertTrue(a['image_is_placeholder'])
+            self.assertEqual(search_fabric_web('silk organza')['items'][0]['id'], 'organza')
+        self.assertEqual(a['source'],'local');self.assertFalse(a['image_is_placeholder'])
         for field in ('needle_family','sewing_tips','what_to_avoid','best_uses'):self.assertTrue(a[field])
-        self.assertEqual(TestClient(app).get('/api/fabrics').status_code,200)
+        self.assertEqual(client.get('/api/fabrics/photo', params={'q': 'twill'}).json()['image_url'], a['image_url'])
     def test_keyless_relevant_snippets_and_photo(self):
         evidence=[{'text':'Scuba knit fabric is suitable for dresses. Use a ballpoint needle, avoid stretching, and test your seam.','url':'https://example.org/scuba'},{'text':'Buy a car','url':'https://example.org/car'}]
         with patch('caliper.fabric_search._search',return_value=evidence),patch('caliper.fabric_search._lookup_photo',return_value={'image_url':'https://upload.wikimedia.org/scuba.jpg','image_source':'https://commons.wikimedia.org/wiki/File:Scuba.jpg','image_license':'CC BY-SA','image_is_placeholder':False}):
