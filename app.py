@@ -27,7 +27,7 @@ from caliper.contracts import DialProposal, ToolText, Safety, Artifact, artifact
 from caliper.events import activity_sink, cancel_event, checkpoint, AgentCancelled
 from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric
 from caliper.pattern_engine import catalog_data, draft_garment_pattern
-from caliper.fabric_search import local_catalog, search_fabric_web, get_fabric_swatch_image
+from caliper.fabric_search import catalog_photo, local_catalog, search_fabric_web
 from caliper.tools import TOOLS, verify_safety_constraints
 
 BASE = Path(__file__).resolve().parent
@@ -317,9 +317,10 @@ def fabrics_catalog(): return {'items':local_catalog()}
 
 @app.get('/api/fabrics/photo')
 def fabric_photo(q: str=Query(min_length=1,max_length=80)):
-    if q.lower() not in {p['id'] for p in local_catalog()}:
+    photo = catalog_photo(q.lower())
+    if photo is None:
         return JSONResponse(status_code=404,content={'error':'Choose a fabric in the library.'})
-    return get_fabric_swatch_image(q.lower())
+    return photo
 
 @app.get('/api/fabrics/search')
 def fabrics_search(q: str=Query(min_length=1,max_length=80)):

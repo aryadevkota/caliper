@@ -1,0 +1,1173 @@
+[
+  {
+    "id": "poplin",
+    "name": "Poplin",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Prewash and test pressing. Use a sharp needle if the tight weave puckers.",
+    "avoid": "Avoid a bulky seam finish on lightweight poplin.",
+    "uses": "Shirts, shirtdresses and lightweight household sewing",
+    "aliases": [
+      "cotton poplin"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Popel_101.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Ryj"
+    }
+  },
+  {
+    "id": "denim",
+    "name": "Denim",
+    "weave": "woven",
+    "needle_family": "Jeans",
+    "tip": "Test on a scrap with the same layer count. Use a hump jumper over thick seams.",
+    "avoid": "Avoid forcing bulky seams through the machine.",
+    "uses": "Jeans, jackets and bags",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Denim_texture_03.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Nikodem Nijaki"
+    }
+  },
+  {
+    "id": "chiffon",
+    "name": "Chiffon",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Cut in a single layer and test fine thread and a narrow rolled hem.",
+    "avoid": "Avoid pulling the fabric or using a blunt needle.",
+    "uses": "Floaty overlays, scarves and dresses",
+    "aliases": [
+      "silk chiffon"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:1970s_Givenchy_cocktail_dress,_orange_printed_silk_chiffon_03.jpg",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Staff photographer, Rhode Island School of Design Museum of Art"
+    }
+  },
+  {
+    "id": "jersey",
+    "name": "Jersey",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch",
+    "tip": "Check stretch and recovery. Test a narrow zigzag or stretch stitch.",
+    "avoid": "Avoid stretching the fabric as you sew.",
+    "uses": "T-shirts, stretchy dresses and loungewear",
+    "aliases": [
+      "single jersey",
+      "jersey knit"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Gestrick_links-rechts_rechte_Seite.jpeg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Ikiwaner"
+    }
+  },
+  {
+    "id": "linen",
+    "name": "Linen",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Prewash and finish raw edges promptly. Press a test seam before cutting.",
+    "avoid": "Avoid leaving fray-prone allowances unfinished.",
+    "uses": "Summer shirts, trousers and dresses",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Handkerchief.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "PKM (attributed)"
+    }
+  },
+  {
+    "id": "muslin",
+    "name": "Muslin",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "When making a toile, choose a muslin with a weight and drape close to the final fabric.",
+    "avoid": "Avoid using crisp muslin to judge the fit of a fluid or stretchy garment.",
+    "uses": "Practice garments, fitting samples and lightweight layers",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Muslin_transparency_2015_Kolkata.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Faizul Latif Chowdhury"
+    }
+  },
+  {
+    "id": "canvas",
+    "name": "Canvas",
+    "weave": "woven",
+    "needle_family": "Jeans or Universal",
+    "tip": "Test needle penetration at folded seams. Grade bulky allowances where the pattern permits.",
+    "avoid": "Avoid sewing through thick stacks before checking machine capacity.",
+    "uses": "Totes, aprons and structured accessories",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Linen_canvas.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "JohanahoJ"
+    }
+  },
+  {
+    "id": "satin",
+    "name": "Satin",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Use fine pins within the seam allowance and test for visible needle marks and seam slippage.",
+    "avoid": "Avoid rough pins and dragging the fabric across the worktable.",
+    "uses": "Dresses, linings and occasionwear",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Satin_bedding.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Jwrusa & Kjoonlee"
+    }
+  },
+  {
+    "id": "organza",
+    "name": "Organza",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Use fine thread and finish visible seam allowances with a narrow enclosed seam.",
+    "avoid": "Avoid high heat until you have pressed a scrap.",
+    "uses": "Sheer overlays, structured sleeves and underlining",
+    "aliases": [
+      "silk organza"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Organza_skirt_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Own work / rmkoske"
+    }
+  },
+  {
+    "id": "fleece",
+    "name": "Fleece",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Universal, depending on construction",
+    "tip": "Use clips for bulky layers and keep the edges relaxed as they feed.",
+    "avoid": "Avoid pressing synthetic fleece at high heat.",
+    "uses": "Warm layers and blankets",
+    "aliases": [
+      "polar fleece"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Antron_Fleece.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "iPowahFX Studio"
+    }
+  },
+  {
+    "id": "corduroy",
+    "name": "Corduroy",
+    "weave": "pile",
+    "needle_family": "Universal or Jeans",
+    "tip": "Cut all pieces in one nap direction. Press from the wrong side over a soft support.",
+    "avoid": "Avoid flattening the ribs under direct pressure.",
+    "uses": "Trousers, jackets and skirts",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Corduroy_fabric.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "ArielGlenn"
+    }
+  },
+  {
+    "id": "twill",
+    "name": "Twill",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Test needle size and topstitching on the actual seam thickness.",
+    "avoid": "Avoid cutting off grain. The visible diagonal ribs do not replace the grainline.",
+    "uses": "Trousers, jackets and sturdy skirts",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Woolen_diamond_twill.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Bullenwächter"
+    }
+  },
+  {
+    "id": "interlock",
+    "name": "Interlock",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch",
+    "tip": "Measure the actual stretch. Use a stretch-compatible seam and a gentle feed.",
+    "avoid": "Avoid using a rigid straight seam where the garment needs to stretch.",
+    "uses": "T-shirts, baby clothes and comfortable knit garments",
+    "aliases": [
+      "interlock knit"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Interlockjersey.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "teslar"
+    }
+  },
+  {
+    "id": "velvet",
+    "name": "Velvet",
+    "weave": "pile",
+    "needle_family": "Microtex for woven velvet, Stretch for stretch velvet",
+    "tip": "Cut with consistent nap. Hand baste slippery seams and press over a pile-friendly surface.",
+    "avoid": "Avoid flattening the pile with direct pressure.",
+    "uses": "Occasionwear and decorative details",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_velvet_(cropped).jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Isokivi"
+    }
+  },
+  {
+    "id": "aida-cloth",
+    "name": "Aida Cloth",
+    "weave": "woven",
+    "needle_family": "Tapestry for hand cross-stitch, Universal for machine seams",
+    "tip": "Follow the visible grid when placing counted stitches and bind or overcast raw edges.",
+    "avoid": "Avoid pulling embroidery stitches tight enough to buckle the grid.",
+    "uses": "Counted cross-stitch panels and samplers",
+    "aliases": [
+      "aida"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Aida-cloth.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Wikipedia.it et Wikipedia.en"
+    }
+  },
+  {
+    "id": "batiste",
+    "name": "Batiste",
+    "weave": "woven",
+    "needle_family": "Fine Universal or Microtex",
+    "tip": "Use fine thread and narrow French seams for translucent garments.",
+    "avoid": "Avoid bulky finishes that show through the fabric.",
+    "uses": "Light blouses, heirloom sewing and soft linings",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Handkerchief,_embroidered_initials,_%27H.S.%27_--_White_applique_on_linen_batiste_with_needlepoint_fillings;_embroidered_initials._Made_in_Germany_or_Switzerland,_19th_century._LACMA_60.41.108.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": ""
+    }
+  },
+  {
+    "id": "broadcloth",
+    "name": "Wool Broadcloth",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Use a press cloth and test steam on a scrap of fulled wool.",
+    "avoid": "Avoid excessive pressure that leaves shine or seam impressions.",
+    "uses": "Tailored jackets, coats and historical garments",
+    "aliases": [
+      "broadcloth"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Broadcloth_detail_on_a_Man%27s_Military_Uniform_LACMA_M.65.8a-d.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "LACMA"
+    }
+  },
+  {
+    "id": "calico",
+    "name": "Calico",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Prewash if the project will be washed and press the weave square before cutting.",
+    "avoid": "Avoid assuming unbleached calico and printed quilting calico have the same finish.",
+    "uses": "Toiles, crafts and lightweight home sewing",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Calico_Sample.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Clem Rutter, Rochester, Kent."
+    }
+  },
+  {
+    "id": "chambray",
+    "name": "Chambray",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Keep topstitching light and test the press temperature on a scrap.",
+    "avoid": "Avoid using a heavy jeans needle on lightweight chambray.",
+    "uses": "Shirts, shirtdresses and summer separates",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chambray_fabric.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Enby"
+    }
+  },
+  {
+    "id": "cheesecloth",
+    "name": "Cheesecloth",
+    "weave": "woven",
+    "needle_family": "Fine Universal",
+    "tip": "Support the open weave with tissue while stitching and enclose the edges.",
+    "avoid": "Avoid pulling at the loose weave as it feeds.",
+    "uses": "Costume layers, decorative wraps and loose strainers",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%BB%D1%8F.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Alexander Klepnev"
+    }
+  },
+  {
+    "id": "chintz",
+    "name": "Chintz",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Test pressing on the wrong side and check whether the glaze changes when wet.",
+    "avoid": "Avoid ironing the glazed face directly.",
+    "uses": "Curtains, cushion covers and structured decorative pieces",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chintz_fragment_with_tulips_and_insects.JPG",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Karun Thakar Collection photo. Work by unknown Coromandel artisans. Photograhed by Desmond Brambley Photography."
+    }
+  },
+  {
+    "id": "damask",
+    "name": "Damask",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex, depending on fiber",
+    "tip": "Align motifs on prominent seams and test the press temperature for the fiber.",
+    "avoid": "Avoid assuming the reverse of a reversible damask matches the chosen face.",
+    "uses": "Table linens, jackets and decorative furnishings",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:ItalianSilkDamask.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "The original uploader was Brian0918 at English Wikipedia . ( Original text: The New York Public Library )"
+    }
+  },
+  {
+    "id": "duck-cloth",
+    "name": "Duck Cloth",
+    "weave": "woven",
+    "needle_family": "Jeans",
+    "tip": "Use firm clips and test stitches over folded edges before assembly.",
+    "avoid": "Avoid sewing heavy cotton duck if the feed or needle stalls.",
+    "uses": "Totes, utility aprons and soft storage",
+    "aliases": [
+      "cotton duck",
+      "duck canvas"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Close_up_of_cotton_duck_canvas.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Clescelius"
+    }
+  },
+  {
+    "id": "dupioni",
+    "name": "Silk Dupioni",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Finish fraying edges promptly and use a press cloth on the wrong side.",
+    "avoid": "Avoid pulling narrow seam allowances against the slubbed weave.",
+    "uses": "Structured dresses, jackets and formal separates",
+    "aliases": [
+      "dupioni",
+      "duppioni"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Dupion_Seide.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Ujullala"
+    }
+  },
+  {
+    "id": "gingham",
+    "name": "Gingham",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Use the check grid to align matching corners and visible seams.",
+    "avoid": "Avoid assuming the checks are square if the cloth was cut off grain.",
+    "uses": "Blouses, dresses and napkins",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Greengingham.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "author": "Kent Wang"
+    }
+  },
+  {
+    "id": "madras",
+    "name": "Madras",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Prewash separately and test for dye transfer. Match prominent plaid lines when cutting.",
+    "avoid": "Avoid mixing a bleeding madras with light fabrics before washing it.",
+    "uses": "Summer shirts, dresses and patchwork",
+    "aliases": [
+      "cotton madras"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Colourful_Madras_Checks_Fabric_2.jpg",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Shweta Venkateswaran"
+    }
+  },
+  {
+    "id": "faux-leather",
+    "name": "Faux Leather",
+    "weave": "coated",
+    "needle_family": "Microtex or Universal, according to backing",
+    "tip": "Use clips, a nonstick foot and a longer test stitch to reduce perforation.",
+    "avoid": "Avoid pinning outside the allowance or pressing the coated face directly.",
+    "uses": "Bags, trims and decorative panels",
+    "aliases": [
+      "artificial leather",
+      "vegan leather",
+      "pleather",
+      "pu leather"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Synthetic_PU_leather_HC1.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Holger Casselmann"
+    }
+  },
+  {
+    "id": "batik",
+    "name": "Batik",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Prewash separately if the fabric will be laundered. Test colorfastness before pairing colors.",
+    "avoid": "Avoid heavy needles on tightly woven cotton batik.",
+    "uses": "Quilts, shirts and printed dresses",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Batik_Trusmi_Cirebon_(23).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Fpangestuphotographer"
+    }
+  },
+  {
+    "id": "bobbin-lace",
+    "name": "Bobbin Lace",
+    "weave": "lace",
+    "needle_family": "Fine Universal",
+    "tip": "Use a fine thread and catch the denser lace bars when attaching the edge.",
+    "avoid": "Avoid trimming across unsecured motifs that might unravel.",
+    "uses": "Trims, overlays and heirloom sewing",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Fragment,_Bobbin_Lace_3,_17th_century_(CH_18101181).jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Unknown artist Unknown artist"
+    }
+  },
+  {
+    "id": "boucle",
+    "name": "Bouclé",
+    "weave": "woven",
+    "needle_family": "Universal, adjusted to the backing",
+    "tip": "Handle minimally after cutting and secure loose edges with lightweight stay tape.",
+    "avoid": "Avoid catching the surface loops with rough pins or tight pressing.",
+    "uses": "Textured jackets, coats and skirts",
+    "aliases": [
+      "boucle"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Boucle_fabric.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "PKM"
+    }
+  },
+  {
+    "id": "brocade",
+    "name": "Brocade",
+    "weave": "woven",
+    "needle_family": "Microtex or Universal",
+    "tip": "Align large motifs and secure the fraying edges as soon as you cut them.",
+    "avoid": "Avoid pulling floats or pressing metallic threads on the face.",
+    "uses": "Formal jackets, dresses and decorative panels",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Brocart_de_soie_fran%C3%A7ais.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "The original uploader was Yelkrokoyade at French Wikipedia ."
+    }
+  },
+  {
+    "id": "burlap",
+    "name": "Burlap",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Stitch within a wide allowance and bind easily frayed edges.",
+    "avoid": "Avoid using narrow allowances that can pull apart at the seam.",
+    "uses": "Decorative totes, table runners and crafts",
+    "aliases": [
+      "hessian",
+      "jute burlap"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Burlap_(8963603095).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Laurie Lane"
+    }
+  },
+  {
+    "id": "cashmere",
+    "name": "Cashmere",
+    "weave": "woven",
+    "needle_family": "Fine Universal for woven cashmere, Ballpoint for knits",
+    "tip": "Use low pressure and a press cloth. Test for impressions left by the seam allowance.",
+    "avoid": "Avoid stretching or oversteaming the fabric while it is damp.",
+    "uses": "Soft scarves, wraps and lightweight tailoring",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kaschmirschal_1.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Ryj"
+    }
+  },
+  {
+    "id": "challis",
+    "name": "Rayon Challis",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Cut flat, support the drape as you sew, and let bias-cut hems hang before leveling.",
+    "avoid": "Avoid pulling the fabric as it passes under the presser foot.",
+    "uses": "Flowing dresses, wide-leg trousers and blouses",
+    "aliases": [
+      "challis"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Rayon_challis_fabric.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "TrudiJ"
+    }
+  },
+  {
+    "id": "charmeuse",
+    "name": "Charmeuse",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Cut in a single layer and use fine pins only within the allowance.",
+    "avoid": "Avoid leaving seam ripping or pin marks on the glossy face.",
+    "uses": "Slip dresses, blouses and luxury linings",
+    "aliases": [
+      "silk charmeuse"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Charmeuse.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Enby"
+    }
+  },
+  {
+    "id": "crepe",
+    "name": "Crêpe",
+    "weave": "woven",
+    "needle_family": "Microtex or Universal, depending on weight",
+    "tip": "Test pressing with a cloth and allow bias edges to relax before hemming.",
+    "avoid": "Avoid flattening or stretching the pebbled surface with the iron.",
+    "uses": "Dresses, blouses and flowing trousers",
+    "aliases": [
+      "crepe"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Chirimen_(Japanese_crepe)_of_rayon.jpg",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Asanagi ( talk )"
+    }
+  },
+  {
+    "id": "felt",
+    "name": "Felt",
+    "weave": "nonwoven",
+    "needle_family": "Universal for fabric felt",
+    "tip": "Cut with clean shears and test the stitch length on layered scraps.",
+    "avoid": "Avoid sharp folds that leave a permanent crease on dense felt.",
+    "uses": "Appliqué, crafts and structured pouches",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Colored_felt_cloth.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Bastet78"
+    }
+  },
+  {
+    "id": "flannel",
+    "name": "Flannel",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Prewash for shrinkage and cut brushed fabric with a consistent nap.",
+    "avoid": "Avoid stretching soft flannel when matching a plaid seam.",
+    "uses": "Pajamas, shirts and relaxed layers",
+    "aliases": [
+      "cotton flannel"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Flannel_Shirt_For_Abi.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "author": "kelly"
+    }
+  },
+  {
+    "id": "gabardine",
+    "name": "Gabardine",
+    "weave": "woven",
+    "needle_family": "Microtex or Universal",
+    "tip": "Press through a cloth and test whether topstitching puckers the tight weave.",
+    "avoid": "Avoid heavy direct pressing that can leave shine.",
+    "uses": "Tailored trousers, raincoats and jackets",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Gaba_101.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Ryj"
+    }
+  },
+  {
+    "id": "grosgrain",
+    "name": "Grosgrain",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Secure the cut ends and test the feed before catching the ribbon in a seam.",
+    "avoid": "Avoid pulling the trim tighter than the fabric when attaching it.",
+    "uses": "Waist stays, bindings and ribbon trims",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Grosgrain_ribbon_detail.JPG",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Loggie-log"
+    }
+  },
+  {
+    "id": "guipure-lace",
+    "name": "Guipure Lace",
+    "weave": "lace",
+    "needle_family": "Fine Universal",
+    "tip": "Plan motif placement and test overlapping motifs for an inconspicuous join.",
+    "avoid": "Avoid cutting unanchored connecting bars before securing them.",
+    "uses": "Overlay bodices, sleeves and appliqué",
+    "aliases": [
+      "guipure",
+      "venise lace"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Guipure.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Joedkins"
+    }
+  },
+  {
+    "id": "hemp",
+    "name": "Hemp Fabric",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans for heavier blends",
+    "tip": "Prewash woven hemp and finish fraying seams promptly.",
+    "avoid": "Avoid sizing the needle before checking the actual fabric weight.",
+    "uses": "Shirts, trousers and utility accessories",
+    "aliases": [
+      "hemp cloth"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hemp_fabric.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Gaurav Dhwaj Khadka"
+    }
+  },
+  {
+    "id": "herringbone",
+    "name": "Herringbone",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Match the zigzag across visible centers and cut all pieces in the intended direction.",
+    "avoid": "Avoid treating the broken diagonal as the grainline.",
+    "uses": "Jackets, trousers and outerwear",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6perbindung_Fischgrat.jpeg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Ikiwaner (original), Elya (revision)"
+    }
+  },
+  {
+    "id": "houndstooth",
+    "name": "Houndstooth",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Match the checks at visible seams and allow extra yardage for the repeat.",
+    "avoid": "Avoid cutting paired pieces on different repeats.",
+    "uses": "Tailored jackets, skirts and coats",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Red-white-houndstooth.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Andrea Smith from San Clemente, USA"
+    }
+  },
+  {
+    "id": "ikat",
+    "name": "Ikat",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Identify the dominant motifs before cutting and test dye transfer on a damp scrap.",
+    "avoid": "Avoid forcing every blurred motif to align at shaped or curved seams.",
+    "uses": "Statement shirts, skirts and home accents",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kasuri_detail_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Madame"
+    }
+  },
+  {
+    "id": "lace",
+    "name": "Lace",
+    "weave": "lace",
+    "needle_family": "Fine Universal or Microtex",
+    "tip": "Use a removable stabilizer when sewing open motifs and finish edges as the lace construction allows.",
+    "avoid": "Avoid clipping through unsecured motifs that carry the seam.",
+    "uses": "Overlays, trims and occasionwear",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Verknipte_kantstrook.JPG",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Carolus"
+    }
+  },
+  {
+    "id": "mesh",
+    "name": "Mesh",
+    "weave": "net",
+    "needle_family": "Stretch for elastic mesh, Microtex for stable mesh",
+    "tip": "Check the direction of stretch and stabilize the beginning of the seam.",
+    "avoid": "Avoid pulling the openings out of shape as the fabric feeds.",
+    "uses": "Activewear panels, linings and ventilated pockets",
+    "aliases": [
+      "stretch mesh",
+      "mesh fabric"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Mesh_Fabric_Texture_DTXR-FB-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Shadowmeld Photography"
+    }
+  },
+  {
+    "id": "microfiber",
+    "name": "Microfiber",
+    "weave": "varies",
+    "needle_family": "Microtex for tightly woven microfiber, Ballpoint for knits",
+    "tip": "Check the construction first and test the iron on a scrap of synthetic microfiber.",
+    "avoid": "Avoid applying high heat before checking the care instructions.",
+    "uses": "Light accessories, linings and soft cleaning cloths",
+    "aliases": [
+      "microfibre"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Microfibre_cloth.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Polyesterchen"
+    }
+  },
+  {
+    "id": "moire",
+    "name": "Moiré",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Plan for the direction of the watered pattern and use a press cloth on the reverse.",
+    "avoid": "Avoid hard pressing until a scrap confirms the finish stays intact.",
+    "uses": "Formal skirts, trims and decorative furnishings",
+    "aliases": [
+      "moire",
+      "watered silk"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Moireband.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Madame"
+    }
+  },
+  {
+    "id": "moleskin",
+    "name": "Moleskin",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Check the brushed face for direction and grade thick seam allowances.",
+    "avoid": "Avoid pressing the face flat or cutting panels in opposing nap directions.",
+    "uses": "Workwear, trousers and jackets",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Moleskin.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "deviantART Subscriber Beatminister"
+    }
+  },
+  {
+    "id": "neoprene",
+    "name": "Neoprene",
+    "weave": "foam-backed",
+    "needle_family": "Stretch or Ballpoint for fabric-faced neoprene",
+    "tip": "Test layers on the machine and use a joining method appropriate for the required flexibility.",
+    "avoid": "Avoid dense stitches or pins that leave unnecessary holes in the foam.",
+    "uses": "Cushioned sleeves, costume structures and wetsuit repairs",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Diving_suit_neoprene.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Mark.murphy"
+    }
+  },
+  {
+    "id": "oilcloth",
+    "name": "Oilcloth",
+    "weave": "coated",
+    "needle_family": "Microtex or Universal",
+    "tip": "Use clips and a nonstick foot, and lengthen the stitch if the coating perforates easily.",
+    "avoid": "Avoid direct iron heat and pins outside the allowance.",
+    "uses": "Wipe-clean mats, bags and table covers",
+    "aliases": [
+      "waxed oilcloth"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Oilcloth.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Lori L. Stalteri"
+    }
+  },
+  {
+    "id": "oxford",
+    "name": "Oxford Cloth",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Test pressing on a scrap and reduce bulk at collar and placket corners.",
+    "avoid": "Avoid stretching the basket weave on bias-cut edges.",
+    "uses": "Button-down shirts and casual separates",
+    "aliases": [
+      "oxford",
+      "oxford shirting"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Oxford_cloth.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Chris Hoare"
+    }
+  },
+  {
+    "id": "percale",
+    "name": "Percale",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Prewash and use a fine sharp needle if the tightly woven cloth puckers.",
+    "avoid": "Avoid heavy seams that distort lightweight percale.",
+    "uses": "Bedding, crisp linings and simple shirts",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Textile,_19th_century_(CH_18569189).jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Unknown artist Unknown artist"
+    }
+  },
+  {
+    "id": "pique",
+    "name": "Piqué",
+    "weave": "textured",
+    "needle_family": "Ballpoint for knit piqué, Universal for woven piqué",
+    "tip": "Identify whether the fabric is knit or woven and test the seam for the needed stretch.",
+    "avoid": "Avoid flattening the raised texture with heavy pressing.",
+    "uses": "Polo shirts, textured dresses and light jackets",
+    "aliases": [
+      "pique",
+      "knit pique"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Fumarel_piqu%C3%A9_polo_shirt.jpg",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Fumarel1987"
+    }
+  },
+  {
+    "id": "ponte",
+    "name": "Ponte Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch",
+    "tip": "Test seam recovery and use a stretch-compatible stitch where the garment must flex.",
+    "avoid": "Avoid judging size or ease before checking the fabric’s actual stretch.",
+    "uses": "Structured dresses, knit trousers and jackets",
+    "aliases": [
+      "ponte",
+      "ponte di roma"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Ponte_fabric.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "RAJIVVASUDEV"
+    }
+  },
+  {
+    "id": "ripstop",
+    "name": "Ripstop",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Use clips on coated ripstop and test feed and seam strength on layered scraps.",
+    "avoid": "Avoid assuming a stitched seam stays waterproof without sealing.",
+    "uses": "Utility bags, windbreakers and gear repairs",
+    "aliases": [
+      "ripstop nylon"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:RipStop.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Flyout"
+    }
+  },
+  {
+    "id": "seersucker",
+    "name": "Seersucker",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Cut without smoothing out the raised stripes and finish the edges lightly.",
+    "avoid": "Avoid flattening the puckers with a hot, heavy iron.",
+    "uses": "Summer shirts, dresses and lightweight suits",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Seersucker_fabric.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Wpktsfs"
+    }
+  },
+  {
+    "id": "shantung",
+    "name": "Shantung",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Cut with the slubs in the intended direction and test a closely spaced seam finish.",
+    "avoid": "Avoid placing pins outside the allowance on crisp silk shantung.",
+    "uses": "Crisp occasionwear, jackets and formal bodices",
+    "aliases": [
+      "silk shantung"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Shantung.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Embroiderizer"
+    }
+  },
+  {
+    "id": "silk-noil",
+    "name": "Silk Noil",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Test washing and pressing before cutting, and finish loosely woven edges early.",
+    "avoid": "Avoid pulling soft edges out of shape while handling them.",
+    "uses": "Relaxed blouses, dresses and lightweight jackets",
+    "aliases": [
+      "raw silk",
+      "silk noile"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_Dyed_Silk_Noil.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Ever Improving Me"
+    }
+  },
+  {
+    "id": "taffeta",
+    "name": "Taffeta",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Use fine pins within the allowance and test pressing on the reverse.",
+    "avoid": "Avoid unpicking prominent seams without testing for persistent marks.",
+    "uses": "Formal skirts, structured dresses and crisp linings",
+    "aliases": [
+      "silk taffeta"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Woman%27s_Dress_LACMA_M.2007.211.35_(3_of_7).jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "Mademoiselles Giroux (France, active circa 1880)"
+    }
+  },
+  {
+    "id": "tartan",
+    "name": "Tartan",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Plan the plaid repeat on a single layer and match visible seam lines.",
+    "avoid": "Avoid cutting pairs on different repeats unless the design calls for it.",
+    "uses": "Kilts, tailored separates and scarves",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Three_tartans.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Britta Gustafson (Dreamyshade)"
+    }
+  },
+  {
+    "id": "terrycloth",
+    "name": "Terrycloth",
+    "weave": "pile",
+    "needle_family": "Universal for woven terry",
+    "tip": "Finish looped edges promptly and shave or grade bulk in hidden allowances if needed.",
+    "avoid": "Avoid forcing layered seams under a low presser foot.",
+    "uses": "Towels, robes and absorbent accessories",
+    "aliases": [
+      "terry cloth",
+      "woven terry"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Frottee.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "No machine-readable author provided. MatthiasKabel assumed (based on copyright claims)."
+    }
+  },
+  {
+    "id": "ticking",
+    "name": "Ticking",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Match visible stripes and test the needle on folded layers of tightly woven ticking.",
+    "avoid": "Avoid assuming every ticking will prevent feather or down leakage.",
+    "uses": "Pillow covers, bags and striped upholstery",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Settee_ticking_fabric_upholstery.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "frenchfinds.co.uk"
+    }
+  },
+  {
+    "id": "tulle",
+    "name": "Tulle",
+    "weave": "net",
+    "needle_family": "Fine Universal or Microtex",
+    "tip": "Anchor the seam start with tissue and test whether the specific tulle can be left unhemmed.",
+    "avoid": "Avoid catching multiple unintended layers under the presser foot.",
+    "uses": "Veils, underskirts and sheer volume",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_nylon_ball_gown_2007.154.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Science History Institute"
+    }
+  },
+  {
+    "id": "tweed",
+    "name": "Tweed",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Staystitch or secure unstable edges and test steaming through a press cloth.",
+    "avoid": "Avoid letting loosely woven seam allowances fray during construction.",
+    "uses": "Tailored jackets, skirts and coats",
+    "aliases": [
+      "wool tweed"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Harris_tweed.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "PKM"
+    }
+  },
+  {
+    "id": "velour",
+    "name": "Velour",
+    "weave": "pile",
+    "needle_family": "Ballpoint or Stretch for knit velour",
+    "tip": "Cut each piece in the same nap direction and test the seam at the needed stretch.",
+    "avoid": "Avoid ironing the pile directly or stretching edges while feeding.",
+    "uses": "Loungewear, costumes and soft layers",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Velour.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "hvassaleiti"
+    }
+  },
+  {
+    "id": "velveteen",
+    "name": "Velveteen",
+    "weave": "pile",
+    "needle_family": "Universal or Microtex",
+    "tip": "Cut all pieces in a consistent nap direction and press over a soft surface.",
+    "avoid": "Avoid crushing the short pile under direct pressure.",
+    "uses": "Jackets, dresses and accessories",
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Morris_Acanthus_Velveteen_1876.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "author": "William Morris"
+    }
+  },
+  {
+    "id": "voile",
+    "name": "Voile",
+    "weave": "woven",
+    "needle_family": "Fine Universal or Microtex",
+    "tip": "Use fine thread and try a narrow enclosed seam where allowances will show.",
+    "avoid": "Avoid an opaque or bulky seam finish on an unlined sheer garment.",
+    "uses": "Light blouses, curtains and overlays",
+    "aliases": [
+      "cotton voile"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:Voile_safety_bag.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Zak Greant"
+    }
+  },
+  {
+    "id": "waffle-weave",
+    "name": "Waffle Weave",
+    "weave": "textured",
+    "needle_family": "Universal for woven waffle, Ballpoint for knit waffle",
+    "tip": "Prewash for shrinkage and test edge stability before cutting.",
+    "avoid": "Avoid stretching waffle cells out of shape when hemming.",
+    "uses": "Robes, towels and textured layering pieces",
+    "aliases": [
+      "waffle fabric",
+      "waffle cloth"
+    ],
+    "photo": {
+      "source": "https://commons.wikimedia.org/wiki/File:An_example_of_waffle_fabric.jpeg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Alexandra.birenbaum"
+    }
+  }
+]

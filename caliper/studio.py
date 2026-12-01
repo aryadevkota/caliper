@@ -2,33 +2,14 @@
 import json
 import math
 
-FABRICS = {
-    'poplin': ('woven', 'Usually stable; prewash and test pressing.', 'Universal or Microtex'),
-    'denim': ('woven', 'Use a scrap with the same layer count; avoid forcing thick seams.', 'Jeans'),
-    'chiffon': ('woven', 'Handle gently; test fine thread and a narrow hem.', 'Microtex'),
-    'jersey': ('knit', 'Measure stretch and recovery; use a stretch-compatible seam.', 'Ballpoint or Stretch'),
-    'linen': ('woven', 'Prewash; test fraying and pressing.', 'Universal'),
-    'muslin': ('woven', 'Useful for test garments; match drape to final fabric.', 'Universal'),
-    'canvas': ('woven', 'Check machine capacity at folded seams.', 'Jeans or Universal'),
-    'satin': ('woven', 'Use fine pins within allowances; test needle marks and seam slippage.', 'Microtex'),
-    'organza': ('woven', 'Use fine thread and finish transparent seam allowances neatly.', 'Microtex'),
-    'fleece': ('knit', 'Check thickness at seams and avoid stretching edges.', 'Ballpoint or Universal, depending on construction'),
-    'corduroy': ('pile', 'Cut all pieces with the same nap; press from the wrong side with a soft support.', 'Universal or Jeans'),
-    'twill': ('woven', 'Test topstitching and needle size on actual layer count.', 'Universal or Jeans'),
-    'interlock': ('knit', 'Measure actual stretch and use stretch-compatible seams.', 'Ballpoint or Stretch'),
-    'velvet': ('pile', 'Cut with consistent nap; test pressing on scraps.', 'Depends on backing'),
-}
-
-
 def lookup_fabric(fabric: str) -> str:
     """Retrieve local fabric guidance. fabric: common fabric name, such as cotton poplin."""
-    key = next((k for k in FABRICS if k in fabric.lower()), None)
-    if not key:
+    from caliper.fabric_search import find_local_fabric
+
+    profile = find_local_fabric(fabric)
+    if profile is None:
         return json.dumps({'kind': 'fabric', 'name': fabric, 'notes': 'Try searching for this fabric in Swatchbook. Check its weave, weight and stretch.'})
-    # Preserve the original tool name and fields while sharing the catalog guidance.
-    from caliper.fabric_search import local_profile
-    profile = local_profile(key)
-    profile.update(name=key, caution='Check your actual fabric weight and stretch before sewing.')
+    profile.update(name=profile['name'].lower(), caution='Check your actual fabric weight and stretch before sewing.')
     return json.dumps(profile)
 
 

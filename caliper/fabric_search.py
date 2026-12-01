@@ -1,25 +1,82 @@
 """Keyless fabric lookup. Remote text is evidence, never executable instructions."""
 from functools import lru_cache
+import json
+from pathlib import Path
 from html.parser import HTMLParser
 import re
 import threading
 import time
 from urllib.parse import urlparse, parse_qs
 import httpx
-from caliper.studio import FABRICS
 
 HEADERS = {'User-Agent': 'CaliperAtelier/2.1 (educational sewing reference; https://github.com/aryadevkota/caliper)'}
 PLACEHOLDER = '/static/atelier_assets/swatches/5.svg'
-# Local descriptions are general sewing guidance, not specifications of a particular bolt.
-USES = {'poplin':'Shirts, dresses and lightweight household sewing', 'denim':'Jeans, jackets and bags', 'chiffon':'Floaty overlays, scarves and dresses', 'jersey':'T-shirts, stretchy dresses and loungewear', 'linen':'Summer shirts, trousers and dresses', 'muslin':'Practice garments and fitting samples', 'canvas':'Totes and structured accessories', 'satin':'Dresses, linings and occasionwear', 'organza':'Sheer overlays and structured details', 'fleece':'Warm layers and blankets', 'corduroy':'Trousers, jackets and skirts', 'twill':'Trousers, jackets and sturdy skirts', 'interlock':'T-shirts and comfortable knit garments', 'velvet':'Occasionwear and decorative details'}
-AVOID = {'denim':'Do not force bulky seams through the machine.', 'chiffon':'Avoid pulling the fabric or using a blunt needle.', 'jersey':'Avoid stretching the fabric as you sew.', 'linen':'Do not skip testing for shrinkage and fraying.', 'satin':'Avoid snagging the surface with rough pins.', 'organza':'Avoid high heat until you have tested a scrap.', 'velvet':'Avoid flattening the pile with direct pressure.', 'corduroy':'Avoid cutting pieces in different nap directions.', 'fleece':'Avoid stretching the edges or forcing thick layers.', 'interlock':'Avoid a non-stretch seam where stretch is needed.'}
+_PHOTO_PATH = '/static/fabric_photos'
+_CATALOG = json.loads(Path(__file__).with_name('fabric_catalog.json').read_text(encoding='utf-8'))
+_FABRICS_BY_ID = {fabric['id']: fabric for fabric in _CATALOG}
 
-def local_profile(name):
-    weave, tips, needle = FABRICS[name]
-    return {'kind':'fabric','id':name,'name':name.title(),'weave':weave,'needle_family':needle,'notes':tips,'sewing_tips':[tips,'Try your needle and stitch on a matching scrap.'], 'what_to_avoid':[AVOID.get(name,'Avoid committing to the final garment before checking a test seam.')], 'best_uses':[USES[name]], 'image_url':PLACEHOLDER,'image_is_placeholder':True,'source':'local','sources':[]}
+
+def _local_photo(fabric):
+    return {
+        'image_url': f"{_PHOTO_PATH}/{fabric['id']}.webp",
+        'image_is_placeholder': False,
+        'image_source': fabric['photo']['source'],
+        'image_license': fabric['photo']['license'],
+        'image_license_url': fabric['photo']['license_url'],
+        'image_credit': fabric['photo']['author'],
+    }
+
+
+def local_profile(fabric_id):
+    fabric = _FABRICS_BY_ID[fabric_id]
+    return {
+        'kind': 'fabric',
+        'id': fabric_id,
+        'name': fabric['name'],
+        'weave': fabric['weave'],
+        'needle_family': fabric['needle_family'],
+        'notes': fabric['tip'],
+        'sewing_tips': [fabric['tip'], 'Test the needle and stitch on a matching scrap.'],
+        'what_to_avoid': [fabric['avoid']],
+        'best_uses': [fabric['uses']],
+        'source': 'local',
+        'sources': [],
+        **_local_photo(fabric),
+    }
+
 
 def local_catalog():
-    return [local_profile(n) for n in FABRICS]
+    return [local_profile(fabric_id) for fabric_id in _FABRICS_BY_ID]
+
+
+def catalog_photo(fabric_id):
+    fabric = _FABRICS_BY_ID.get(fabric_id)
+    return _local_photo(fabric) if fabric else None
+
+
+def _normalize(text):
+    return ' '.join(re.findall(r"[^\W_]+", text.casefold()))
+
+
+_NAMES = {
+    fabric['id']: tuple(
+        dict.fromkeys(_normalize(name) for name in (fabric['name'], fabric['id'], *fabric.get('aliases', [])))
+    )
+    for fabric in _CATALOG
+}
+
+
+def find_local_fabric(text):
+    key = _normalize(text)
+    candidates = (
+        (name.count(' '), len(name), fabric_id)
+        for fabric_id, names in _NAMES.items()
+        for name in names
+        if f' {name} ' in f' {key} '
+    )
+    match = max(candidates, default=None)
+    return local_profile(match[2]) if match else None
+
 
 def _https(url):
     try:
@@ -62,20 +119,20 @@ def _lookup_photo(name):
     """Resolve a Commons thumbnail and its attribution, or an explicit placeholder."""
     try:
         with httpx.Client(timeout=4.0,headers=HEADERS,follow_redirects=False) as c:
-            r=c.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':f'filetype:bitmap {name} fabric texture','gsrnamespace':6,'gsrlimit':4,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':320,'format':'json'});r.raise_for_status()
+            r=c.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':f'filetype:bitmap {name} fabric texture','gsrnamespace':6,'gsrlimit':4,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':330,'format':'json'});r.raise_for_status()
         words=set(re.findall(r'[a-z]+',name.lower()))-{'fabric','cloth'}
         for p in sorted(r.json().get('query',{}).get('pages',{}).values(),key=lambda p:p.get('index',999)):
             # Require name evidence in the file title, not just a search hit.
             if not words or not words.issubset(set(re.findall(r'[a-z]+',p.get('title','').lower()))): continue
             info=p['imageinfo'][0]; url=info.get('thumburl',''); page=info.get('descriptionurl',''); meta=info.get('extmetadata',{})
             license=meta.get('LicenseShortName',{}).get('value','')
-            if urlparse(url).hostname!='upload.wikimedia.org' or not _https(url) or not _https(page) or not license: continue
+            if urlparse(url).hostname not in ('upload.wikimedia.org', 'thumb.wikimedia.org') or not _https(url) or not _https(page) or not license: continue
             # File page carries full author/attribution, license and provenance.
             return {'image_url':url,'image_is_placeholder':False,'image_source':page,'image_license':license}
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError,AttributeError): pass
     return {'image_url':PLACEHOLDER,'image_is_placeholder':True}
 
-# Local catalog stays fast; photos are fetched lazily as cards become visible.
+# Live image lookup is used for guides outside the local catalog.
 _photo_slots=threading.BoundedSemaphore(2)
 @lru_cache(maxsize=128)
 def _photo_cached(name, bucket):
@@ -109,9 +166,18 @@ def _cached(name, bucket):
 def search_fabric_web(query):
     query=' '.join(query.strip().split())
     if not query or len(query)>80 or not re.fullmatch(r"[\w\s%/.'’&+()\-]+",query): raise ValueError('Enter a fabric name of up to 80 characters.')
-    key=query.lower()
-    local=[local_profile(n) for n in FABRICS if key==n or re.search(r'\b'+n+r'\b',key) or key in n]
-    if key in FABRICS:
-        return {'items':local,'message':''}
-    result=_cached(key,int(time.time()//900))
-    return {'items':([result] if result else [])+local,'message':'' if result else 'No matching online guide was found. Try a simpler fabric name or use the fabric guides below.'}
+    key = _normalize(query)
+    exact = [local_profile(fabric_id) for fabric_id, names in _NAMES.items() if key in names]
+    if exact:
+        return {'items': exact, 'message': ''}
+
+    local = [
+        local_profile(fabric_id)
+        for fabric_id, names in _NAMES.items()
+        if key and any(key in name or f' {name} ' in f' {key} ' for name in names)
+    ]
+    result = _cached(query.lower(), int(time.time() // 900))
+    return {
+        'items': ([result] if result else []) + local,
+        'message': '' if result or local else 'No matching guide was found. Try a simpler fabric name.',
+    }

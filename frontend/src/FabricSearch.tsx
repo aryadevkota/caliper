@@ -4,31 +4,59 @@ import {fabricCatalog,searchFabrics} from './api';
 import type {FabricArtifact} from './types';
 import {Art,PageHeading,Trim} from './Editorial';
 const FALLBACK='/static/atelier_assets/swatches/5.svg';
-const validPhoto=(url:string|undefined|null)=>{if(!url)return FALLBACK;try{const parsed=new URL(url);return parsed.protocol==='https:'&&parsed.hostname==='upload.wikimedia.org'?url:FALLBACK;}catch{return FALLBACK;}};
+function validPhoto(url?: string | null) {
+ if (!url) return FALLBACK;
+ if (/^\/static\/fabric_photos\/[a-z0-9-]+\.webp$/.test(url)) return url;
+ try {
+  const parsed = new URL(url);
+  return parsed.protocol === 'https:' && ['upload.wikimedia.org', 'thumb.wikimedia.org'].includes(parsed.hostname) ? url : FALLBACK;
+ } catch { return FALLBACK; }
+}
 function safeLink(url?:string|null){if(!url)return undefined;try{return new URL(url).protocol==='https:'?url:undefined;}catch{return undefined;}}
-type Photo=Pick<FabricArtifact,'image_url'|'image_is_placeholder'|'image_source'|'image_license'>;
-const photoCache=new Map<string,Promise<Photo>>();
-let photoQueue=Promise.resolve();
-function photoFor(id:string){
- let pending=photoCache.get(id);if(!pending){pending=photoQueue.then(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),7000);try{const r=await fetch(`/api/fabrics/photo?q=${encodeURIComponent(id)}`,{signal:c.signal});if(!r.ok)throw Error('Photo unavailable');return await r.json() as Photo;}catch{return {image_is_placeholder:true};}finally{clearTimeout(timer);}});if(photoCache.size>=64)photoCache.delete(photoCache.keys().next().value!);photoCache.set(id,pending);photoQueue=pending.then(()=>undefined,()=>undefined);}return pending;
+type Photo = Pick<FabricArtifact, 'image_url' | 'image_is_placeholder' | 'image_source' | 'image_license' | 'image_license_url' | 'image_credit'>;
+
+function usePhoto(fabric: FabricArtifact) {
+ const legacyId = fabric.source === 'local' && validPhoto(fabric.image_url) === FALLBACK ? fabric.id : null;
+ const [extra, setExtra] = useState<{id: string; photo: Photo}>();
+ useEffect(() => {
+  if (!legacyId) return;
+  const controller = new AbortController();
+  void fetch('/api/fabrics/photo?q=' + encodeURIComponent(legacyId), {signal: controller.signal})
+   .then(async response => {
+    if (response.ok && !controller.signal.aborted) {
+     const photo: Photo = await response.json();
+     if (!controller.signal.aborted) setExtra({id: legacyId, photo});
+    }
+   }).catch(() => { /* Keep the placeholder if the saved guide no longer has a photo. */ });
+  return () => controller.abort();
+ }, [legacyId]);
+ return extra && extra.id === legacyId ? {...fabric, ...extra.photo} : fabric;
 }
-function usePhoto(fabric:FabricArtifact,enabled:boolean){
- const [extra,setExtra]=useState<Photo>({});
- useEffect(()=>{let live=true;setExtra({});if(enabled&&fabric.source==='local'&&fabric.id&&validPhoto(fabric.image_url)===FALLBACK)void photoFor(fabric.id).then(p=>{if(live)setExtra(p);});return()=>{live=false;};},[fabric.id,fabric.source,fabric.image_url,enabled]);
- return {...fabric,...extra};
-}
-export function FabricThumbnail({fabric,className=''}:{fabric:FabricArtifact;className?:string}){
- const ref=useRef<HTMLSpanElement>(null);const [visible,setVisible]=useState(false);const [failed,setFailed]=useState(false);
- useEffect(()=>{if(!ref.current)return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setVisible(true);observer.disconnect();}},{rootMargin:'100px'});observer.observe(ref.current);return()=>observer.disconnect();},[]);
- const withPhoto=usePhoto(fabric,visible);const photo=validPhoto(withPhoto.image_url);
- useEffect(()=>setFailed(false),[photo]);
- const placeholder=failed||photo===FALLBACK||withPhoto.image_is_placeholder;
- return <span ref={ref} className={`fabric-photo ${className}`}><img src={placeholder?FALLBACK:photo} alt={placeholder?'':`Reference photo for ${fabric.name}`} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>{placeholder&&<span className="photo-label">Photo unavailable</span>}</span>;
+
+export function FabricThumbnail({fabric: source, className = ''}: {fabric: FabricArtifact; className?: string}) {
+ const fabric = usePhoto(source);
+ const photo = validPhoto(fabric.image_url);
+ const [failedPhoto, setFailedPhoto] = useState<string>();
+ const placeholder = failedPhoto === photo || photo === FALLBACK || fabric.image_is_placeholder;
+ return <span className={`fabric-photo ${className}`}>
+  <img src={placeholder ? FALLBACK : photo} alt={placeholder ? '' : `Reference photo for ${fabric.name}`}
+   loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedPhoto(photo)} />
+  {placeholder && <span className="photo-label">Photo unavailable</span>}
+ </span>;
 }
 export function FabricGuidance({fabric:sourceFabric}:{fabric:FabricArtifact}){
- const fabric=usePhoto(sourceFabric,true);
+ const fabric=usePhoto(sourceFabric);
+ const photoSource = safeLink(fabric.image_source);
+ const photoLicense = safeLink(fabric.image_license_url);
  const fields:[string,string[]][]=[['Suggested needle family',[fabric.needle_family||'Check the needle guide for your fabric.']],['Sewing tips',fabric.sewing_tips?.length?fabric.sewing_tips:[fabric.notes]],['What to avoid',fabric.what_to_avoid?.length?fabric.what_to_avoid:[fabric.caution||'Try a scrap before sewing your garment.']],['Best uses',fabric.best_uses?.length?fabric.best_uses:['Choose a project that matches your fabric’s weight, drape and stretch.']]];
- return <><dl className="fabric-guidance">{fields.map(([label,values])=><div key={label}><dt>{label}</dt><dd>{values.length===1?<p>{values[0]}</p>:<ul>{values.map((v,i)=><li key={i}>{v}</li>)}</ul>}</dd></div>)}</dl>{fabric.source==='web'&&<p className="small">These are excerpts from online sewing references. Check their advice against your actual fabric.</p>}{fabric.sources?.length?<details className="fabric-sources"><summary>Read the sewing references</summary><ul>{fabric.sources.map((s,i)=>{const url=safeLink(s.url);return url?<li key={i}><a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname}</a><p className="small">{s.text}</p></li>:null;})}</ul></details>:null}{safeLink(fabric.image_source)&&<p className="small"><a href={safeLink(fabric.image_source)} target="_blank" rel="noopener noreferrer">Photo credit and license: {fabric.image_license||'Wikimedia Commons'}</a></p>}</>;
+ return <><dl className="fabric-guidance">{fields.map(([label,values])=><div key={label}><dt>{label}</dt><dd>{values.length===1?<p>{values[0]}</p>:<ul>{values.map((v,i)=><li key={i}>{v}</li>)}</ul>}</dd></div>)}</dl>{fabric.source==='web'&&<p className="small">These are excerpts from online sewing references. Check their advice against your actual fabric.</p>}{fabric.sources?.length?<details className="fabric-sources"><summary>Read the sewing references</summary><ul>{fabric.sources.map((s,i)=>{const url=safeLink(s.url);return url?<li key={i}><a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname}</a><p className="small">{s.text}</p></li>:null;})}</ul></details>:null}{photoSource && <p className="small">
+  <a href={photoSource} target="_blank" rel="noopener noreferrer">Photo credit</a>
+  {fabric.image_credit && <> · {fabric.image_credit}</>}
+  {fabric.image_license && <> · {photoLicense
+   ? <a href={photoLicense} target="_blank" rel="noopener noreferrer">{fabric.image_license}</a>
+   : fabric.image_license}</>}
+  {fabric.source === 'local' && <> · Resized for display</>}
+ </p>}</>;
 }
 export function FabricSearch({selected,onSelect,onAsk,busy,onProjects}:{selected?:FabricArtifact;onSelect:(a:FabricArtifact)=>void;onAsk:(s:string)=>void;busy:boolean;onProjects:()=>void}){
  const [items,setItems]=useState<FabricArtifact[]>([]),[query,setQuery]=useState(''),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
