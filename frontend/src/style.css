@@ -2112,36 +2112,29 @@ dd {
 .projects-bg-pattern-layer {
   position: absolute;
   inset: 0;
-  background-image:
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png'),
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png'),
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png'),
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png'),
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png'),
-    url('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png');
+  background-image: url('/assets/Caliper_Embroidered_Figures_Pattern.png');
   background-repeat: no-repeat;
 }
 
 .projects-bg-pattern-layer.layer-base {
-  background-size: 205px auto;
-  background-position:
-    2% 24px,
-    52% 48px,
-    98% 22px,
-    18% 465px,
-    78% 485px,
-    48% 855px;
+  background-size: cover;
+  background-position: center;
   opacity: 1;
 }
 
 .projects-page .department-heading {
   margin-bottom: 18px;
+  text-shadow: none;
 }
 
 .projects-kicker {
   display: inline-block;
+  background: var(--background);
   color: var(--title-on-bg);
-  text-shadow: 0 2px 10px rgba(15, 58, 45, 0.96), 0 1px 4px rgba(15, 58, 45, 0.92);
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-shadow: none;
+  box-shadow: none;
   margin-bottom: 6px;
 }
 
@@ -2188,7 +2181,16 @@ dd {
 [data-page='projects'] .atelier-footer {
   position: relative;
   z-index: 1;
-  text-shadow: 0 2px 12px rgba(15, 58, 45, 0.98), 0 1px 4px rgba(15, 58, 45, 0.95);
+  text-shadow: none;
+}
+
+[data-page='projects'] .atelier-footer p,
+[data-page='projects'] .atelier-footer .handwritten {
+  background: var(--background);
+  padding: 4px 10px;
+  border-radius: 2px;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 .new-project {

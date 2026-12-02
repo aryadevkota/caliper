@@ -164,7 +164,7 @@ export function ProjectFolio({ name, machine, proposal, artifacts, dials }: { na
   const estimate = artifacts.find(a => a.kind === 'yardage');
   return <section className="project-collage" aria-label="Current sewing context">
     <Art id="HA-02" className="collage-bg-thread" />
-    <div className="project-brief"><Art id="HA-08f" className="folio-clip" /><div className="brief-title"><span className="eyebrow">On the cutting table</span><h3>{name.trim() || 'Your next make'}</h3></div>
+    <div className="project-brief"><Art id="HA-08f" className="folio-clip" /><div className="brief-title"><span className="eyebrow">On the cutting table</span><h3>{name.trim() || 'Plan your next statement piece'}</h3></div>
       <dl className="folio-facts"><dt>Machine</dt><dd>{machine ? `${machine.brand} ${machine.model_name}` : 'Choose your machine'}</dd>
         {fabric && <><dt>Fabric reference</dt><dd>{fabric.name}</dd></>}
         {pattern && <><dt>Draft</dt><dd>{pattern.name}</dd></>}
@@ -204,7 +204,7 @@ export function ToolPage(props: ToolPageProps) {
   const result = selected ? <ArtifactView key={JSON.stringify(selected)} a={selected} onAsk={onAsk} disabled={busy} /> : null;
   if (page === 'fabric') return <FabricSearch selected={selected?.kind === 'fabric' ? selected : undefined} onSelect={props.onFabricSelect} onAsk={onAsk} busy={busy} onProjects={onProjects} />;
   if (page === 'pattern') return <section className="department pattern-page" aria-label="Pattern Drafter workspace">
-    <section className="drafting-sheet"><Trim id="BE-09" /><PageHeading kicker="Make a pattern to your measurements" title="Pattern Drafter" />
+    <section className="drafting-sheet"><PageHeading kicker="Make a pattern to your measurements" title="Pattern Drafter" />
       <div className="garment-workspace"><aside className="garment-sidebar"><GarmentForm busy={busy || !canRun} onRun={onRun} selected={selected} /><ToolStatus {...props} /></aside><div className="drafting-board">{result || <div className="draft-empty"><Art id="FD-12" /><h2>Make your own pattern</h2><p>Choose a garment and enter your measurements to see the pieces, cutting instructions and grainlines.</p></div>}</div></div>
       {selected && <button className="secondary" type="button" disabled={busy} onClick={() => onProjects()}>Save with a project</button>}
     </section>
@@ -247,7 +247,7 @@ export function ProjectArchive({ projects, machines, activeProject, projectName,
   const featured = projects.find(p => p.id === selectedId) ?? projects.find(p => p.id === activeProject) ?? projects[0];
   const actions = (p: Project) => <div className="actions project-actions"><button type="button" disabled={busy} onClick={() => onOpen(p)}>Open in Assistant →</button>{p.artifacts.some(a => a.kind === 'pattern' || a.kind === 'garment') && <button type="button" className="secondary" disabled={busy} onClick={() => onOpen(p, 'pattern')}>View pattern</button>}<button type="button" className="secondary delete-project" aria-label={`Delete local project ${p.name}`} disabled={busy} onClick={() => onDelete(p.id)}>Delete</button></div>;
   return <section className={`department projects-page${pendingFabric ? ' is-picking' : ''}`} aria-label="Saved Projects workspace">
-    <div id="EA-01" className="projects-bg-pattern" aria-hidden="true">
+    <div className="projects-bg-pattern" aria-hidden="true">
       <div className="projects-bg-pattern-layer layer-base"/>
     </div>
     {pendingFabric && <div className="project-picker-backdrop" aria-hidden="true" onClick={onCancelPending} />}
