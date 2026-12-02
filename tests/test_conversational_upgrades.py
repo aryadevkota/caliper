@@ -262,6 +262,28 @@ class TestConversationalUpgrades(unittest.TestCase):
         self.assertIn("twill", r4.final_answer.lower())
         self.assertIsNotNone(r4.dials.get("tension"))
 
+    def test_stretchy_skirt_and_mermaid_pattern_drafter_followup(self):
+        """11. Asking how to make a skirt stretchy + following up with 'Mermaid skirt... not in the pattern drafter' responds naturally."""
+        r1 = run_agent("How can i make a skirt stretchy instead of stiff?", provider="deterministic")
+        self.assertEqual(r1.stopped_reason, "completed")
+        self.assertIn("stretch", r1.final_answer.lower())
+        self.assertIn("zigzag", r1.final_answer.lower())
+        self.assertNotIn("80/12 universal", r1.final_answer.lower())
+
+        r2 = run_agent(
+            "a Mermaid skirt. It's not in the pattern drafter, but it is a popular style of skirts",
+            provider="deterministic",
+            history=[
+                {"role": "user", "content": "How can i make a skirt stretchy instead of stiff?"},
+                {"role": "assistant", "content": r1.final_answer},
+            ],
+        )
+        self.assertEqual(r2.stopped_reason, "completed")
+        self.assertNotIn("Please provide all measurements and units", r2.final_answer)
+        self.assertIn("mermaid", r2.final_answer.lower())
+        self.assertIn("pencil skirt", r2.final_answer.lower())
+        self.assertIn("stretch", r2.final_answer.lower())
+
     def test_hf_space_gradio_endpoint_routing(self):
         """9. CALIPER_HF_ENDPOINT routes to Gradio /gradio_api/call/chat when Gemini & Ollama are absent."""
         import os

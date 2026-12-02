@@ -530,22 +530,44 @@ class CaliperAgent:
             needle_spec = f"80/12 {needle_family} needle"
 
         # Handle mermaid skirt (either initial prompt or follow-up like "Mermaid" / "The mermaid skirt")
-        if "skirt" in combined and "mermaid" in combined:
+        if "mermaid" in combined and any(w in combined for w in ("skirt", "skirts", "dress")):
             is_denim = "denim" in combined
+            wants_stretch = bool(
+                re.search(r"\b(stretchy|stretch|elastane|spandex|jersey|knit|ponte|scuba|less\s+stiff|instead\s+of\s+stiff)\b", combined)
+            )
+            mentioned_drafter = bool(re.search(r"\bpattern\s+drafter\b", q_lower))
+            drafter_note = (
+                "Good catch—**Pattern Drafter** doesn't have a dedicated mermaid block yet (it currently focuses on **Pencil, A-line, Straight, Wrap, Gathered, and Circle** skirts), "
+                "so adapting a fitted base is the cleanest way to sew one!\n\n"
+                if mentioned_drafter
+                else ""
+            )
             fabric_bit = f" in **{fabric_label}**" if fabric_label else ""
-            denim_tips = (
-                "- **Use a sturdy setup for denim:** Pair a **90/14 or 100/16 Jeans/Denim needle** with a slightly longer straight stitch (around **3.0 mm**) so thick seams feed smoothly without skipping. Keep a hump jumper or folded scrap handy when sewing over bulky seam intersections.\n"
-                if is_denim
-                else f"- **Needle & seams:** Start with a **{needle_spec}** and a **2.5–3.0 mm** straight stitch, pressing each panel seam flat as you go.\n"
-            )
-            answer = (
-                f"A mermaid skirt{fabric_bit} is such a fun, sculptural project!\n\n"
-                "Because a mermaid skirt fits closely through the waist and hips before flaring out below the knee, here's a clean way to build it:\n"
-                "- **Choose your shaping method:** The easiest way is **6 or 8 shaped gore panels** (fitted down to the mid-thigh/knee, then flaring outward into the hem), or a fitted pencil base with triangular **godets** sewn into the lower seams.\n"
-                f"{denim_tips}"
-                "- **Closure & fit:** Plan for a back or side zipper (especially for non-stretch fabric) and baste the hip seams first so you can test the fit before topstitching.\n\n"
-                "Are you working with **non-stretch or stretch** fabric, and would you like tips on drafting the flared gore panels or estimating how much yardage to buy?"
-            )
+            if wants_stretch and not is_denim:
+                answer = (
+                    f"{drafter_note}"
+                    f"A **stretchy mermaid skirt**{fabric_bit} gives you that sculpted hourglass flare without any stiff pull when you walk or sit!\n\n"
+                    "Here is the easiest way to build one from Caliper's blocks:\n"
+                    "- **Adapt a Pencil skirt base:** Start from the **Pencil skirt** in **Pattern Drafter** with **ponte knit, heavy jersey, or stretch sateen/twill** (at least 15–30% stretch), then flare the side and back seams outward smoothly from mid-thigh or just above the knee—or add triangular **bias-cut godets** for a softer ripple.\n"
+                    "- **Keep the seams flexible (not stiff):** Skip rigid horsehair braid at the hem and use a **75/11 Ballpoint or Stretch needle** with a **narrow zigzag (0.5–1.0 mm width × 2.5 mm length)** or lightning stitch so the fitted hip curve stretches with your body.\n"
+                    "- **Easy waistband:** With a 4-way stretch knit like ponte or jersey, you can sew a comfortable **elastic waistband** and skip installing a zipper altogether.\n\n"
+                    "What kind of fabric are you eyeing (like ponte knit, jersey, or a stretch woven), and would you like **machine dial settings** for it?"
+                )
+            else:
+                denim_tips = (
+                    "- **Use a sturdy setup for denim:** Pair a **90/14 or 100/16 Jeans/Denim needle** with a slightly longer straight stitch (around **3.0 mm**) so thick seams feed smoothly without skipping. Keep a hump jumper or folded scrap handy when sewing over bulky seam intersections.\n"
+                    if is_denim
+                    else f"- **Needle & seams:** Start with a **{needle_spec}** and a **2.5–3.0 mm** straight stitch, pressing each panel seam flat as you go.\n"
+                )
+                answer = (
+                    f"{drafter_note}"
+                    f"A mermaid skirt{fabric_bit} is such a fun, sculptural project!\n\n"
+                    "Because a mermaid skirt fits closely through the waist and hips before flaring out below the knee, here's a clean way to build it:\n"
+                    "- **Choose your shaping method:** The easiest way is **6 or 8 shaped gore panels** (fitted through the hip and flaring out from mid-thigh/knee), or start with a fitted **Pencil skirt** in **Pattern Drafter** and insert triangular **godets** into the lower seams.\n"
+                    f"{denim_tips}"
+                    "- **Closure & fit:** Plan for a back or side zipper (especially for non-stretch fabric) and baste the hip seams first so you can test the fit before topstitching.\n\n"
+                    "Are you working with **non-stretch or stretch** fabric, and would you like help choosing dial settings or estimating yardage?"
+                )
             return answer, fabric_profile
 
         # Handle follow-up turns choosing skirt silhouette / waistband details
@@ -569,6 +591,17 @@ class CaliperAgent:
                 "- **Press as you go:** Press darts toward the center and press side seams open so everything sits flat before inserting your zipper.\n"
                 "- **Use a zipper foot:** Basting the seam shut first or switching to your zipper foot helps keep your stitching straight right next to the zipper teeth.\n\n"
                 "Are you leaning toward a **back or side zipper**, and would you like a hand choosing a waistband or facing style?"
+            )
+            return answer, fabric_profile
+
+        # Handle stretch / drape / non-stiff skirt questions (e.g. "How can i make a skirt stretchy instead of stiff?")
+        if "skirt" in q_lower and re.search(r"\b(stretchy|less\s+stiff|instead\s+of\s+stiff|not\s+stiff|drape|drapey|flowy|flexible)\b", q_lower):
+            answer = (
+                "To get a skirt that stretches and moves softly instead of feeling stiff, two things matter most: **the fabric grain/fiber** and **using a stretch stitch**.\n\n"
+                "- **Pick fabric with give (or cut on the bias):** Choose a knit with spandex/elastane like **jersey, ponte knit, or rib knit**, or a **stretch woven** with 2–5% elastane. If you're sewing a regular woven fabric, cutting panels **on the bias (45° diagonal)** adds natural give and fluid drape.\n"
+                "- **Use stitches & needles that stretch:** Avoid locking down stretch seams with a standard straight stitch—switch to a **75/11 Ballpoint or Stretch needle** and a **narrow zigzag (0.5–1.0 mm width × 2.5 mm length)** or lightning stitch so seams flex without snapping.\n"
+                "- **Keep the waist & hem soft:** Choose an **elasticized waistband or shirring** instead of heavy interfacing, and finish the hem with a narrow zigzag or twin needle.\n\n"
+                "What skirt style (like an A-line, pencil, gathered, or mermaid skirt) and fabric are you thinking of using?"
             )
             return answer, fabric_profile
 
@@ -1396,7 +1429,21 @@ class CaliperAgent:
                         return AgentResult(provider="deterministic", final_answer="Here is the calculated sewing reference. Review the measurements and limitations before cutting.", trace=trace)
                     except (ValueError, TypeError):
                         pass
-            return AgentResult(provider="deterministic", stopped_reason="needs_clarification", final_answer="Please provide all measurements and units. Use the pattern or yardage form to calculate without guessing.")
+            explicit_calc_request = bool(
+                re.search(
+                    r"\b(?:estimate|calculate)\s+(?:sewing\s+)?(?:fabric\s+)?yardage\b"
+                    r"|\bdraft\s+(?:a|an|me|the)\b"
+                    r"|\bcircle\s+skirt\b.*\b(?:waist|length|ease|allowance|in|cm)\b",
+                    goal,
+                    re.I,
+                )
+            ) and not re.search(
+                r"\b(?:pattern\s+drafter|not\s+in|instead\s+of|how\s+(?:do|can)\s+i|stretchy|mermaid)\b",
+                goal,
+                re.I,
+            )
+            if explicit_calc_request:
+                return AgentResult(provider="deterministic", stopped_reason="needs_clarification", final_answer="Please provide all measurements and units. Use the pattern or yardage form to calculate without guessing.")
         if re.search(r"\b(swatchbook|fabric guide)\b", goal, re.I):
             from caliper.studio import lookup_fabric
             obs = lookup_fabric(goal)
