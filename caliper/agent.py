@@ -451,13 +451,16 @@ class CaliperAgent:
                     "waistband",
                     "closure",
                     "what style",
+                    "style or pattern",
                     "what silhouette",
                     "which style",
+                    "fabric weight or measurements",
                     "next steps",
                 ]
             ):
                 if re.search(
-                    r"\b(mermaid|circle|gathered|elastic|a-line|aline|wrap|pencil|tiered|pleated|zipper|drawstring|button|pocket|lining|facing)\b",
+                    r"\b(mermaid|circle|gathered|elastic|a-line|aline|wrap|pencil|tiered|pleated|zipper|drawstring|button|pocket|lining|facing|"
+                    r"t[- ]?shirt[s]?|tee[s]?|shirt[s]?|overlay|crew\s*neck|crewneck|v[- ]?neck|scoop\s*neck|boxy|oversized|fitted|loose|pullover|raglan|dolman)\b",
                     q_lower,
                 ):
                     return True
@@ -473,7 +476,8 @@ class CaliperAgent:
         )
         has_garment_or_project = bool(
             re.search(
-                r"\b(skirt|dress|shirt|blouse|trousers|pants|shorts|jacket|coat|blazer|vest|cardigan|"
+                r"\b(skirt|dress|t[- ]?shirt[s]?|tee[s]?|shirt|blouse|trousers|pants|shorts|jacket|coat|blazer|vest|cardigan|"
+                r"hoodie|sweatshirt|sweater|tunic|corset|jumpsuit|romper|legging[s]?|pajama[s]?|robe|kimono|overlay|"
                 r"apron|tote|bag|pouch|pillowcase|curtain|quilt|garment|zipper|buttonhole|waistband|sleeve|collar|pocket)\b",
                 q_lower,
             )
@@ -586,11 +590,35 @@ class CaliperAgent:
             )
             return answer, fabric_profile
 
+        # Handle t-shirt / tee / boxy shirt overlay guidance (initial or follow-up like "a tshirt")
+        if re.search(r"\b(t[- ]?shirt[s]?|tee[s]?)\b", q_lower):
+            if fabric_label and fabric_label.lower() not in ("jersey", "knit", "interlock", "rib knit", "modal", "bamboo", "spandex", "scuba"):
+                answer = (
+                    f"Great choice—a **T-shirt silhouette** in **{fabric_label}** makes a crisp, structured overlay!\n\n"
+                    f"Because **{fabric_label}** is a woven fabric without the stretch of knit jersey, a couple of small adjustments help it fit comfortably:\n"
+                    "- **Allow easy pull-on room:** Choose a relaxed or boxy fit with extra ease (such as the **Boxy woven top** in **Pattern Drafter**), or add a small **back keyhole with a button/loop** or short neck zipper so the collar slips cleanly over your head.\n"
+                    f"- **Needle & seams:** Stitch seams with a **{needle_spec}** and a **2.5–3.0 mm straight stitch**, then finish raw edges with a zigzag or French seam so they don't fray.\n"
+                    "- **Clean neckline:** Finish the neckline with a narrow bias binding cut on the 45° diagonal or a shaped facing, pressing it flat before topstitching.\n\n"
+                    "Would you like this to be a **boxy pullover with a back keyhole** or an **open/button-front overlay**, and do you want help estimating how much yardage you'll need?"
+                )
+            else:
+                answer = (
+                    f"Sewing a **T-shirt**{f' in **{fabric_label}**' if fabric_label else ''} is a really fun, fast make!\n\n"
+                    "Here are the essentials for smooth knit seams:\n"
+                    f"- **Use the right needle & stitch:** Pair a **75/11 Ballpoint or Stretch needle** (so the tip glides between knit loops instead of snagging) with a **narrow zigzag** (around **0.5–1.0 mm width × 2.5 mm length**) or stretch stitch so seams give without popping.\n"
+                    "- **Stabilize shoulder seams:** Stitch clear elastic or a strip of thin twill tape into the shoulder seams so they stay crisp and don't droop with wear.\n"
+                    "- **Neckband & hems:** You can check the **Classic crewneck / V-neck / Scoop-neck T-shirt** blocks in **Pattern Drafter** and test your twin-needle or zigzag hem on a scrap first.\n\n"
+                    "What neckline style (**crewneck, V-neck, or boxy**) and fabric weight are you planning to use?"
+                )
+            return answer, fabric_profile
+
         # Other garments / sewn projects (dress, shirt, tote, apron, zipper, etc.)
         project_subject = next(
-            (w for w in ("dress", "shirt", "blouse", "trousers", "pants", "shorts", "jacket", "coat", "apron", "tote bag", "tote", "bag", "pouch", "pillowcase", "curtain", "quilt", "zipper", "buttonhole") if w in q_lower),
+            (w for w in ("t-shirt", "tshirt", "dress", "shirt", "blouse", "trousers", "pants", "shorts", "jacket", "coat", "apron", "tote bag", "tote", "bag", "pouch", "pillowcase", "curtain", "quilt", "zipper", "buttonhole") if w in q_lower),
             "sewing project",
         )
+        if project_subject == "tshirt":
+            project_subject = "t-shirt"
         article = "an" if project_subject[0] in "aeiou" else "a"
         fabric_line = ""
         if fabric_label:

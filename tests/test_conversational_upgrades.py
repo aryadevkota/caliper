@@ -175,6 +175,60 @@ class TestConversationalUpgrades(unittest.TestCase):
         self.assertIn("elastic", r2.final_answer.lower())
         self.assertIn("casing", r2.final_answer.lower())
 
+    def test_tshirt_and_twill_overlay_followup_not_scope_blocked(self):
+        """10. Short garment replies like 'a tshirt' after 'shirt overlay out of twill' pass scope checks cleanly."""
+        from fastapi.testclient import TestClient
+        from caliper.guardrails import evaluate_input
+        import app as app_module
+
+        self.assertTrue(evaluate_input("a tshirt").allowed)
+        r1 = run_agent("hi how do i make a shirt overlay out of twill", provider="deterministic")
+        self.assertEqual(r1.stopped_reason, "completed")
+        r2 = run_agent(
+            "a tshirt",
+            provider="deterministic",
+            history=[
+                {"role": "user", "content": "hi how do i make a shirt overlay out of twill"},
+                {"role": "assistant", "content": r1.final_answer},
+            ],
+        )
+        self.assertEqual(r2.stopped_reason, "completed")
+        self.assertIn("twill", r2.final_answer.lower())
+        self.assertIn("t-shirt", r2.final_answer.lower())
+
+        client = TestClient(app_module.app)
+        resp = client.post(
+            "/api/calibrate",
+            json={
+                "message": "a tshirt",
+                "machine_id": "brother_sm3701",
+                "provider": "deterministic",
+                "history": [
+                    {"role": "user", "content": "hi how do i make a shirt overlay out of twill"},
+                    {"role": "assistant", "content": r1.final_answer},
+                ],
+            },
+        )
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["stopped_reason"], "completed")
+        self.assertIn("twill", data["final_answer"].lower())
+
+        off_topic = client.post(
+            "/api/calibrate",
+            json={
+                "message": "Write a poem about cats",
+                "machine_id": "brother_sm3701",
+                "provider": "deterministic",
+                "history": [
+                    {"role": "user", "content": "hi how do i make a shirt overlay out of twill"},
+                    {"role": "assistant", "content": r1.final_answer},
+                ],
+            },
+        )
+        self.assertEqual(off_topic.status_code, 200)
+        self.assertEqual(off_topic.json()["stopped_reason"], "blocked_by_guardrail")
+
     def test_hf_space_gradio_endpoint_routing(self):
         """9. CALIPER_HF_ENDPOINT routes to Gradio /gradio_api/call/chat when Gemini & Ollama are absent."""
         import os

@@ -175,10 +175,18 @@ def run_calibration(req: CalibrateRequest):
         bounds={'tension':('tension_min','tension_max'),'stitch_length':('stitch_length_min_mm','stitch_length_max_mm'),'stitch_width':('stitch_width_min_mm','stitch_width_max_mm')}.get(canonical)
         if bounds and type(val) in (int,float) and math.isfinite(val) and specs[bounds[0]]<=val<=specs[bounds[1]]:
             current[{'stitch_length':'length','stitch_width':'width'}.get(canonical,canonical)]=val
-    for text in [query]+[t['content'] for t in history if t['role']=='user']:
-        gate=evaluate_input(text.strip())
-        if not gate.allowed:
-            return AgentResponse(final_answer=gate.refusal_message,trace=[{'step':1,'tool_name':'guardrail_check','status':'rejected'}],dials=None,safety=Safety(severity='WARNING',message='Request blocked by Caliper safety or scope checks.'),stopped_reason='blocked_by_guardrail',machine_specs=specs,provider='none',artifacts=[]).model_dump(mode='json')
+    for turn in history:
+        if turn['role']=='user':
+            hist_gate=evaluate_input(turn['content'].strip())
+            if not hist_gate.allowed:
+                return AgentResponse(final_answer=hist_gate.refusal_message,trace=[{'step':1,'tool_name':'guardrail_check','status':'rejected'}],dials=None,safety=Safety(severity='WARNING',message='Request blocked by Caliper safety or scope checks.'),stopped_reason='blocked_by_guardrail',machine_specs=specs,provider='none',artifacts=[]).model_dump(mode='json')
+    gate=evaluate_input(query.strip())
+    if not gate.allowed and gate.category=='out_of_scope' and history:
+        last_user=next((t['content'].strip() for t in reversed(history) if t['role']=='user' and t['content'].strip()),'')
+        if last_user and len(query.split())<=8 and not re.search(r'\b(poem|recipe|capital|calculus|integral|joke|song|story|code|python|javascript|weather)\b',query,re.I):
+            gate=evaluate_input(f'{last_user} {query}'.strip())
+    if not gate.allowed:
+        return AgentResponse(final_answer=gate.refusal_message,trace=[{'step':1,'tool_name':'guardrail_check','status':'rejected'}],dials=None,safety=Safety(severity='WARNING',message='Request blocked by Caliper safety or scope checks.'),stopped_reason='blocked_by_guardrail',machine_specs=specs,provider='none',artifacts=[]).model_dump(mode='json')
     p=(req.provider or 'auto').lower()
     provider,model={'auto':('auto',None),'gemini':('gemini',None),'deterministic':('deterministic',None),'ollama':('ollama',None),'llama3.1':('ollama','llama3.1:latest'),'qwen2.5':('ollama','qwen2.5:0.5b')}.get(p,(None,None))
     if provider is None:

@@ -205,8 +205,11 @@ _RE_SEWING_DOMAIN = re.compile(
     r"|waist(?:band)?|hem\s+allowance|seam\s+allowance|circle\s+skirt|pattern[s]?|draft(?:ing)?|yardage|swatch\w*|gather(?:ed|ing)?|pleat\w*|ruffle[s]?|piping|bias(?:\s+tape)?|zigzag|straight\s+stitch|blind\s+hem"
     r"|selvage|selvedge|grainline|interfacing|stabilizer|batting|wadding|fusible|toile|mock[- ]?up"
     # Garments, sewn items, and parts
-    r"|skirt[s]?|dress(?:es)?|shirt[s]?|blouse[s]?|trousers|pants|shorts|jacket[s]?|coat[s]?|blazer[s]?|vest[s]?|cardigan[s]?"
+    r"|skirt[s]?|dress(?:es)?|t[- ]?shirt[s]?|tee[s]?|shirt[s]?|blouse[s]?|crop\s*top[s]?|tank\s*top[s]?|camisole[s]?"
+    r"|trousers|pants|shorts|jacket[s]?|coat[s]?|blazer[s]?|vest[s]?|cardigan[s]?|hoodie[s]?|sweatshirt[s]?|sweater[s]?|pullover[s]?"
+    r"|tunic[s]?|corset[s]?|bustier[s]?|bodysuit[s]?|jumpsuit[s]?|romper[s]?|legging[s]?|jogger[s]?|jean[s]?|overalls|pyjama[s]?|pajama[s]?"
     r"|apron[s]?|tote[s]?|pillowcase[s]?|curtain[s]?|garment[s]?|bodice|sleeve[s]?|collar[s]?|cuff[s]?|placket|yoke|facing|lining"
+    r"|overlay|peplum|raglan|dolman|crew\s*neck|crewneck|v[- ]?neck|scoop\s*neck|boat\s*neck|turtleneck|mock\s*neck|button[- ]?up|button[- ]?down|henley|polo|robe[s]?|kimono|poncho|cape|lingerie|bralette|brief[s]?|boxer[s]?"
     r"|zipper[s]?|buttonhole[s]?|gusset[s]?|dart[s]?|pocket[s]?|elastic|drawstring|a-line|pencil\s+skirt|wrap\s+skirt|mermaid(?:\s+skirt)?|godet[s]?|gore[sd]?|flounce|mend(?:ing)?"
     # Sewing notions & tools
     r"|scissors|shears|pinking|rotary\s+cutter|seam\s+ripper|pincushion|thimble"
