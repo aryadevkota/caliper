@@ -20,7 +20,7 @@ def ollama_available() -> bool:
 
 def ollama_client():
     import ollama
-    return ollama.Client(host='http://127.0.0.1:11434', timeout=20.0)
+    return ollama.Client(host='http://127.0.0.1:11434', timeout=60.0)
 
 
 def gemini_client(api_key=None):

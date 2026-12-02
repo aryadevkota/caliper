@@ -1,3 +1,0 @@
-# Approved foundations / technical skin
-
-The original logo remains unmodified at `/assets/caliper_logo.svg`. Young Serif (display), Literata (body/controls) and La Belle Aurore (nonessential handwriting) are the approved webfonts. All five exact approved palettes are defined in `frontend/src/palettes.ts` and shared status colors in `frontend/src/style.css`. Do not change them without approval. The default is Embroidered Emerald as an interim engineering decision; all five are selectable. This is not final art direction or screen composition. Do not mistake the technical skin for the Figma deliverable.

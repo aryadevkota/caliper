@@ -44,10 +44,10 @@
       "silk chiffon"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:1970s_Givenchy_cocktail_dress,_orange_printed_silk_chiffon_03.jpg",
+      "source": "caliper://swatch/chiffon",
       "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "author": "Staff photographer, Rhode Island School of Design Museum of Art"
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -78,10 +78,10 @@
     "avoid": "Avoid leaving fray-prone allowances unfinished.",
     "uses": "Summer shirts, trousers and dresses",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Handkerchief.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/linen",
+      "license": "CC0",
       "license_url": "",
-      "author": "PKM (attributed)"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -93,10 +93,10 @@
     "avoid": "Avoid using crisp muslin to judge the fit of a fluid or stretchy garment.",
     "uses": "Practice garments, fitting samples and lightweight layers",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Muslin_transparency_2015_Kolkata.jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "author": "Faizul Latif Chowdhury"
+      "source": "caliper://swatch/muslin",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -141,10 +141,10 @@
       "silk organza"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Organza_skirt_2.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "author": "Own work / rmkoske"
+      "source": "caliper://swatch/organza",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -159,10 +159,10 @@
       "polar fleece"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Antron_Fleece.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/fleece",
+      "license": "CC0",
       "license_url": "",
-      "author": "iPowahFX Studio"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -189,10 +189,10 @@
     "avoid": "Avoid cutting off grain. The visible diagonal ribs do not replace the grainline.",
     "uses": "Trousers, jackets and sturdy skirts",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Woolen_diamond_twill.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "author": "Bullenwächter"
+      "source": "caliper://swatch/twill",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -240,10 +240,10 @@
       "aida"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Aida-cloth.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "author": "Wikipedia.it et Wikipedia.en"
+      "source": "caliper://swatch/aida-cloth",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -255,10 +255,10 @@
     "avoid": "Avoid bulky finishes that show through the fabric.",
     "uses": "Light blouses, heirloom sewing and soft linings",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Handkerchief,_embroidered_initials,_%27H.S.%27_--_White_applique_on_linen_batiste_with_needlepoint_fillings;_embroidered_initials._Made_in_Germany_or_Switzerland,_19th_century._LACMA_60.41.108.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/batiste",
+      "license": "CC0",
       "license_url": "",
-      "author": ""
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -273,10 +273,10 @@
       "broadcloth"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Broadcloth_detail_on_a_Man%27s_Military_Uniform_LACMA_M.65.8a-d.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/broadcloth",
+      "license": "CC0",
       "license_url": "",
-      "author": "LACMA"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -348,10 +348,10 @@
     "avoid": "Avoid assuming the reverse of a reversible damask matches the chosen face.",
     "uses": "Table linens, jackets and decorative furnishings",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:ItalianSilkDamask.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/damask",
+      "license": "CC0",
       "license_url": "",
-      "author": "The original uploader was Brian0918 at English Wikipedia . ( Original text: The New York Public Library )"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -386,10 +386,10 @@
       "duppioni"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Dupion_Seide.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/dupioni",
+      "license": "CC0",
       "license_url": "",
-      "author": "Ujullala"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -401,10 +401,10 @@
     "avoid": "Avoid assuming the checks are square if the cloth was cut off grain.",
     "uses": "Blouses, dresses and napkins",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Greengingham.jpg",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "author": "Kent Wang"
+      "source": "caliper://swatch/gingham",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -419,10 +419,10 @@
       "cotton madras"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Colourful_Madras_Checks_Fabric_2.jpg",
+      "source": "caliper://swatch/madras",
       "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "author": "Shweta Venkateswaran"
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -440,10 +440,10 @@
       "pu leather"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Synthetic_PU_leather_HC1.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "author": "Holger Casselmann"
+      "source": "caliper://swatch/faux-leather",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -455,10 +455,10 @@
     "avoid": "Avoid heavy needles on tightly woven cotton batik.",
     "uses": "Quilts, shirts and printed dresses",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Batik_Trusmi_Cirebon_(23).jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "author": "Fpangestuphotographer"
+      "source": "caliper://swatch/batik",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -537,10 +537,10 @@
     "avoid": "Avoid stretching or oversteaming the fabric while it is damp.",
     "uses": "Soft scarves, wraps and lightweight tailoring",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Kaschmirschal_1.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/cashmere",
+      "license": "CC0",
       "license_url": "",
-      "author": "Ryj"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -606,10 +606,10 @@
     "avoid": "Avoid sharp folds that leave a permanent crease on dense felt.",
     "uses": "Appliqué, crafts and structured pouches",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Colored_felt_cloth.jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "author": "Bastet78"
+      "source": "caliper://swatch/felt",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -624,10 +624,10 @@
       "cotton flannel"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Flannel_Shirt_For_Abi.jpg",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "author": "kelly"
+      "source": "caliper://swatch/flannel",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -751,10 +751,10 @@
     "avoid": "Avoid clipping through unsecured motifs that carry the seam.",
     "uses": "Overlays, trims and occasionwear",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Verknipte_kantstrook.JPG",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "author": "Carolus"
+      "source": "caliper://swatch/lace",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -788,10 +788,10 @@
       "microfibre"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Microfibre_cloth.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/microfiber",
+      "license": "CC0",
       "license_url": "",
-      "author": "Polyesterchen"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -837,10 +837,10 @@
     "avoid": "Avoid dense stitches or pins that leave unnecessary holes in the foam.",
     "uses": "Cushioned sleeves, costume structures and wetsuit repairs",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Diving_suit_neoprene.jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/neoprene",
+      "license": "CC0",
       "license_url": "",
-      "author": "Mark.murphy"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -908,10 +908,10 @@
       "knit pique"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Fumarel_piqu%C3%A9_polo_shirt.jpg",
+      "source": "caliper://swatch/pique",
       "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "author": "Fumarel1987"
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -927,10 +927,10 @@
       "ponte di roma"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Ponte_fabric.jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "author": "RAJIVVASUDEV"
+      "source": "caliper://swatch/ponte",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -978,10 +978,10 @@
       "silk shantung"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Shantung.jpg",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "author": "Embroiderizer"
+      "source": "caliper://swatch/shantung",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -997,10 +997,10 @@
       "silk noile"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Hand_Dyed_Silk_Noil.jpg",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "author": "Ever Improving Me"
+      "source": "caliper://swatch/silk-noil",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1015,10 +1015,10 @@
       "silk taffeta"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Woman%27s_Dress_LACMA_M.2007.211.35_(3_of_7).jpg",
-      "license": "Public domain",
+      "source": "caliper://swatch/taffeta",
+      "license": "CC0",
       "license_url": "",
-      "author": "Mademoiselles Giroux (France, active circa 1880)"
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1030,10 +1030,10 @@
     "avoid": "Avoid cutting pairs on different repeats unless the design calls for it.",
     "uses": "Kilts, tailored separates and scarves",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Three_tartans.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "author": "Britta Gustafson (Dreamyshade)"
+      "source": "caliper://swatch/tartan",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1064,10 +1064,10 @@
     "avoid": "Avoid assuming every ticking will prevent feather or down leakage.",
     "uses": "Pillow covers, bags and striped upholstery",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Settee_ticking_fabric_upholstery.jpg",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "author": "frenchfinds.co.uk"
+      "source": "caliper://swatch/ticking",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1079,10 +1079,10 @@
     "avoid": "Avoid catching multiple unintended layers under the presser foot.",
     "uses": "Veils, underskirts and sheer volume",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Blue_nylon_ball_gown_2007.154.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "author": "Science History Institute"
+      "source": "caliper://swatch/tulle",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1112,10 +1112,10 @@
     "avoid": "Avoid ironing the pile directly or stretching edges while feeding.",
     "uses": "Loungewear, costumes and soft layers",
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Velour.jpg",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "author": "hvassaleiti"
+      "source": "caliper://swatch/velour",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1145,10 +1145,10 @@
       "cotton voile"
     ],
     "photo": {
-      "source": "https://commons.wikimedia.org/wiki/File:Voile_safety_bag.jpg",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "author": "Zak Greant"
+      "source": "caliper://swatch/voile",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
     }
   },
   {
@@ -1169,5 +1169,2049 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "author": "Alexandra.birenbaum"
     }
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Prewash before cutting to account for shrinkage and press flat along the grain.",
+    "avoid": "Avoid sewing unwashed cotton if the finished garment will be machine laundered.",
+    "uses": "Everyday shirts, dresses, quilting and linings",
+    "photo": {
+      "source": "caliper://swatch/cotton",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "100% cotton",
+      "cotton woven"
+    ]
+  },
+  {
+    "id": "cotton-lawn",
+    "name": "Cotton Lawn",
+    "weave": "woven",
+    "needle_family": "Microtex or Fine Universal",
+    "tip": "Use a fine 70/10 needle and narrow French seams for crisp lightweight garments.",
+    "avoid": "Avoid heavy thread or wide seam finishes that show through fine lawn.",
+    "uses": "Summer blouses, gathered dresses and crisp linings",
+    "photo": {
+      "source": "caliper://swatch/cotton-lawn",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "lawn"
+    ]
+  },
+  {
+    "id": "quilting-cotton",
+    "name": "Quilting Cotton",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Press seams flat before crossing intersections and use a consistent 1/4-inch or 5/8-inch allowance.",
+    "avoid": "Avoid stretching bias edges when piecing triangles or curves.",
+    "uses": "Quilts, structured shirts, bags and craft projects",
+    "photo": {
+      "source": "caliper://swatch/quilting-cotton",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "quilters cotton"
+    ]
+  },
+  {
+    "id": "cotton-broadcloth",
+    "name": "Cotton Broadcloth",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Use a fresh sharp needle so tightly packed crosswise ribs do not pucker.",
+    "avoid": "Avoid blunt needles or high upper tension on crisp broadcloth.",
+    "uses": "Crisp button-down shirts, uniforms and tailored dresses",
+    "photo": {
+      "source": "caliper://swatch/cotton-broadcloth",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "poplin broadcloth"
+    ]
+  },
+  {
+    "id": "sateen",
+    "name": "Cotton Sateen",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex",
+    "tip": "Cut all panels in the same nap direction because the satin float reflects light directionally.",
+    "avoid": "Avoid pressing directly on the lustrous face without a cloth.",
+    "uses": "Structured dresses, skirts, trousers and luxury bedding",
+    "photo": {
+      "source": "caliper://swatch/sateen",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "stretch sateen"
+    ]
+  },
+  {
+    "id": "selvedge-denim",
+    "name": "Selvedge Denim",
+    "weave": "woven",
+    "needle_family": "Jeans",
+    "tip": "Use a 100/16 or 110/18 Jeans needle, longer topstitch length, and a hump jumper over felled seams.",
+    "avoid": "Avoid fine 70/10 or 75/11 needles on heavy selvedge stacks.",
+    "uses": "Structured jeans, chore coats and heavy workwear",
+    "photo": {
+      "source": "caliper://swatch/selvedge-denim",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "raw denim",
+      "japanese denim"
+    ]
+  },
+  {
+    "id": "stretch-denim",
+    "name": "Stretch Denim",
+    "weave": "woven",
+    "needle_family": "Jeans or Stretch (for high elastane)",
+    "tip": "Match thread and needle to elastane content and let fabric relax unstretched before cutting.",
+    "avoid": "Avoid pulling stretch denim tight as it feeds under the presser foot.",
+    "uses": "Fitted jeans, denim skirts and close-fitting jackets",
+    "photo": {
+      "source": "caliper://swatch/stretch-denim",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "denim stretch"
+    ]
+  },
+  {
+    "id": "chino-twill",
+    "name": "Chino Twill",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Prewash to soften sizing and test topstitching tension on a two-layer folded scrap.",
+    "avoid": "Avoid scorch shine when pressing dark cotton twill directly.",
+    "uses": "Chinos, utility trousers, trench coats and skirts",
+    "photo": {
+      "source": "caliper://swatch/chino-twill",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "chino",
+      "cotton twill"
+    ]
+  },
+  {
+    "id": "drill",
+    "name": "Cotton Drill",
+    "weave": "woven",
+    "needle_family": "Jeans or Universal",
+    "tip": "Grade thick seam allowances at pockets and use a clapper after steaming flat seams.",
+    "avoid": "Avoid sewing multiple folded corners with a light 75/11 needle.",
+    "uses": "Overalls, work pants, aprons and sturdy bags",
+    "photo": {
+      "source": "caliper://swatch/drill",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "khaki drill"
+    ]
+  },
+  {
+    "id": "cavalry-twill",
+    "name": "Cavalry Twill",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans",
+    "tip": "Use a press cloth with steam to shape steep double-diagonal ribs without glazing.",
+    "avoid": "Avoid cutting off grain or pressing bare wool-blend twill with dry high heat.",
+    "uses": "Riding trousers, tailored coats and structured uniforms",
+    "photo": {
+      "source": "caliper://swatch/cavalry-twill",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "double twill"
+    ]
+  },
+  {
+    "id": "glen-plaid",
+    "name": "Glen Plaid",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Cut on a single layer and align horizontal and vertical windowpane checks at center seams.",
+    "avoid": "Avoid ignoring plaid asymmetry when placing paired sleeves or pockets.",
+    "uses": "Tailored blazers, trousers, skirts and coats",
+    "photo": {
+      "source": "caliper://swatch/glen-plaid",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "prince of wales check",
+      "glencheck"
+    ]
+  },
+  {
+    "id": "melton",
+    "name": "Melton Wool",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans (90/14–100/16)",
+    "tip": "Use a walking foot for thick layers and steam-press seams open with a wooden clapper.",
+    "avoid": "Avoid heavy topstitching that sinks unevenly or forcing thick stacks under a standard foot.",
+    "uses": "Peacoats, overcoats and winter outerwear",
+    "photo": {
+      "source": "caliper://swatch/melton",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "wool melton"
+    ]
+  },
+  {
+    "id": "boiled-wool",
+    "name": "Boiled Wool",
+    "weave": "woven",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Take advantage of raw edges that resist fraying for lapped seams, and steam lightly with a cloth.",
+    "avoid": "Avoid machine washing finished boiled wool or stretching damp seams.",
+    "uses": "Unlined jackets, cardigans, capes and vests",
+    "photo": {
+      "source": "caliper://swatch/boiled-wool",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "felted wool"
+    ]
+  },
+  {
+    "id": "alpaca",
+    "name": "Alpaca Wool",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Cut with consistent nap on brushed alpaca and support heavy coats on the worktable while sewing.",
+    "avoid": "Avoid direct hot iron contact that flattens delicate hollow alpaca fibers.",
+    "uses": "Luxury winter coats, wraps and draped outerwear",
+    "photo": {
+      "source": "caliper://swatch/alpaca",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "alpaca blend",
+      "suri alpaca"
+    ]
+  },
+  {
+    "id": "mohair",
+    "name": "Mohair",
+    "weave": "woven",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Cut with nap running downward and baste slippery hairy layers before machine stitching.",
+    "avoid": "Avoid pressing the halo flat; steam hovering above a velvet needle board or towel.",
+    "uses": "Statement coats, suits and textured wraps",
+    "photo": {
+      "source": "caliper://swatch/mohair",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "kid mohair"
+    ]
+  },
+  {
+    "id": "tropical-wool",
+    "name": "Tropical Wool",
+    "weave": "woven",
+    "needle_family": "Microtex or Fine Universal",
+    "tip": "Use silk or fine polyester thread, staystitch curves, and press through a damp wool press cloth.",
+    "avoid": "Avoid skipping seam finishes on open high-twist wool weaves.",
+    "uses": "Summer suiting, pleated trousers and lightweight blazers",
+    "photo": {
+      "source": "caliper://swatch/tropical-wool",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "fresco wool",
+      "suiting wool"
+    ]
+  },
+  {
+    "id": "wool-flannel",
+    "name": "Wool Flannel",
+    "weave": "woven",
+    "needle_family": "Universal",
+    "tip": "Cut all panels in one nap direction and press gently over a tailor ham with a press cloth.",
+    "avoid": "Avoid glazing the brushed wool nap with direct dry iron pressure.",
+    "uses": "Tailored trousers, pleated skirts and classic blazers",
+    "photo": {
+      "source": "caliper://swatch/wool-flannel",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "worsted flannel",
+      "flannel wool"
+    ]
+  },
+  {
+    "id": "silk",
+    "name": "Silk",
+    "weave": "woven",
+    "needle_family": "Microtex",
+    "tip": "Test needle puncture and pressing on a hidden scrap first since silk weaves vary from sheer to heavy.",
+    "avoid": "Avoid hot steam spots or dull pins that leave permanent snags or water rings.",
+    "uses": "Blouses, dresses, linings and heirloom garments",
+    "photo": {
+      "source": "caliper://swatch/silk",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "pure silk",
+      "mulberry silk"
+    ]
+  },
+  {
+    "id": "crepe-de-chine",
+    "name": "Crêpe de Chine",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Use tissue under seams if feed dogs pull, and let bias skirts hang 24 hours before hemming.",
+    "avoid": "Avoid heavy pins or high steam that spots fine silk crepe.",
+    "uses": "Draped blouses, bias dresses and scarves",
+    "photo": {
+      "source": "caliper://swatch/crepe-de-chine",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk crepe de chine",
+      "cdc"
+    ]
+  },
+  {
+    "id": "georgette",
+    "name": "Georgette",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Stabilize seams with tissue paper and finish edges with narrow French seams or rolled hems.",
+    "avoid": "Avoid stretching springy high-twist yarns along curved necklines.",
+    "uses": "Flowing blouses, layered skirts and evening overlays",
+    "photo": {
+      "source": "caliper://swatch/georgette",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk georgette",
+      "poly georgette"
+    ]
+  },
+  {
+    "id": "habotai",
+    "name": "Silk Habotai",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Cut on paper or tissue to prevent shifting and use silk pins only in seam allowances.",
+    "avoid": "Avoid heavy topstitching or pressing wet spots directly.",
+    "uses": "Luxury garment linings, summer blouses and scarves",
+    "photo": {
+      "source": "caliper://swatch/habotai",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "china silk",
+      "habutai"
+    ]
+  },
+  {
+    "id": "duchesse-satin",
+    "name": "Duchesse Satin",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10–80/12)",
+    "tip": "Use a single layer for cutting, hand-baste fitted seams, and press lightly from the wrong side.",
+    "avoid": "Avoid unpicking visible stitches on dense bridal duchesse satin.",
+    "uses": "Bridal gowns, structured eveningwear and bodices",
+    "photo": {
+      "source": "caliper://swatch/duchesse-satin",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bridal satin",
+      "duchess satin"
+    ]
+  },
+  {
+    "id": "mikado",
+    "name": "Mikado",
+    "weave": "woven",
+    "needle_family": "Microtex (80/12)",
+    "tip": "Support structured seams with horsehair or crisp interfacing and use a fresh sharp needle.",
+    "avoid": "Avoid crushing architectural pleats with heavy wet steam.",
+    "uses": "Sculptural bridal gowns, structured skirts and evening jackets",
+    "photo": {
+      "source": "caliper://swatch/mikado",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk mikado"
+    ]
+  },
+  {
+    "id": "peau-de-soie",
+    "name": "Peau de Soie",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10–80/12)",
+    "tip": "Identify the duller versus satin side clearly before cutting and press over a seam roll.",
+    "avoid": "Avoid letting pins pierce outside the seam allowance.",
+    "uses": "Evening dresses, tailored lapels and formal wear",
+    "photo": {
+      "source": "caliper://swatch/peau-de-soie",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "paduasoy"
+    ]
+  },
+  {
+    "id": "faille",
+    "name": "Faille",
+    "weave": "woven",
+    "needle_family": "Microtex or Universal (75/11–80/12)",
+    "tip": "Match crosswise rib direction across panels and finish fraying raw edges immediately.",
+    "avoid": "Avoid stretching ribbed cross-grains along curved armholes.",
+    "uses": "Structured dresses, coats and tailored evening separates",
+    "photo": {
+      "source": "caliper://swatch/faille",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk faille",
+      "bengaline faille"
+    ]
+  },
+  {
+    "id": "ottoman",
+    "name": "Ottoman",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex (80/12–90/14)",
+    "tip": "Use a walking foot or lengthen stitches slightly to prevent slipping on pronounced horizontal cords.",
+    "avoid": "Avoid flattening raised ribs with heavy iron pressure.",
+    "uses": "Structured jackets, coats and formal skirts",
+    "photo": {
+      "source": "caliper://swatch/ottoman",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "ottoman rib"
+    ]
+  },
+  {
+    "id": "bengaline",
+    "name": "Bengaline",
+    "weave": "woven",
+    "needle_family": "Stretch or Microtex",
+    "tip": "Verify whether stretch runs crosswise or lengthwise before placing pattern pieces.",
+    "avoid": "Avoid mixing stretch direction between front and back garment panels.",
+    "uses": "Fitted trousers, pencil skirts and structured dresses",
+    "photo": {
+      "source": "caliper://swatch/bengaline",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "stretch bengaline"
+    ]
+  },
+  {
+    "id": "matelasse",
+    "name": "Matelassé",
+    "weave": "woven",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Bind or serge puffy quilted edges cleanly and avoid flattening embossed motifs with steam.",
+    "avoid": "Avoid sewing dense tight stitches that crush the padded blister pockets.",
+    "uses": "Structured jackets, skirts, coverlets and cushions",
+    "photo": {
+      "source": "caliper://swatch/matelasse",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "matelasse"
+    ]
+  },
+  {
+    "id": "jacquard",
+    "name": "Jacquard",
+    "weave": "woven",
+    "needle_family": "Microtex or Universal",
+    "tip": "Center large woven motifs symmetrically and finish raw floats promptly to stop fraying.",
+    "avoid": "Avoid snagging long surface floats on feed dogs or rough pins.",
+    "uses": "Statement jackets, skirts, upholstery and formalwear",
+    "photo": {
+      "source": "caliper://swatch/jacquard",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "woven jacquard"
+    ]
+  },
+  {
+    "id": "cloque",
+    "name": "Cloqué",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10–80/12)",
+    "tip": "Press lightly without steam so the blistered puckered surface keeps its 3D dimension.",
+    "avoid": "Avoid high heat or heavy pressing that permanently flattens the raised pattern.",
+    "uses": "Cocktail dresses, textured jackets and formal skirts",
+    "photo": {
+      "source": "caliper://swatch/cloque",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cloque",
+      "blister cloth"
+    ]
+  },
+  {
+    "id": "lame",
+    "name": "Lamé",
+    "weave": "woven",
+    "needle_family": "Microtex or Metallic (70/10–80/12)",
+    "tip": "Line itchy metallic seams, use a press cloth at low synthetic heat, and sew slowly.",
+    "avoid": "Avoid direct hot iron contact, which melts metallic film yarns immediately.",
+    "uses": "Evening gowns, trims and stage costumes",
+    "photo": {
+      "source": "caliper://swatch/lame",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "lame",
+      "tissue lame"
+    ]
+  },
+  {
+    "id": "tencel",
+    "name": "Tencel / Lyocell",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10)",
+    "tip": "Use fine sharp pins and test low steam on a scrap to prevent water rings or sheen.",
+    "avoid": "Avoid rough handling or blunt needles that pull white fiber snags.",
+    "uses": "Fluid shirts, wide-leg pants, shirtdresses and trench coats",
+    "photo": {
+      "source": "caliper://swatch/tencel",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "lyocell",
+      "tencel twill"
+    ]
+  },
+  {
+    "id": "cupro",
+    "name": "Cupro / Bemberg",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Cut over tissue paper to curb slipperiness and press at low silk temperature without water drops.",
+    "avoid": "Avoid water spotting or dull pins that snag fine regenerated cellulose filaments.",
+    "uses": "Breathable luxury linings, slip dresses and fluid blouses",
+    "photo": {
+      "source": "caliper://swatch/cupro",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bemberg",
+      "cupro lining"
+    ]
+  },
+  {
+    "id": "bamboo-woven",
+    "name": "Bamboo Woven",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10)",
+    "tip": "Prewash gently and support overhanging fabric weight while stitching smooth drapes.",
+    "avoid": "Avoid high heat pressing or heavy seam finishes on soft bamboo twill.",
+    "uses": "Breezy blouses, resort wear and soft bedding",
+    "photo": {
+      "source": "caliper://swatch/bamboo-woven",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bamboo silk",
+      "bamboo twill"
+    ]
+  },
+  {
+    "id": "ramie",
+    "name": "Ramie",
+    "weave": "woven",
+    "needle_family": "Universal (80/12)",
+    "tip": "Prewash to soften crisp bast fibers and finish seams to keep stiff edges comfortable.",
+    "avoid": "Avoid creasing sharp permanent fold lines before checking fit.",
+    "uses": "Crisp summer shirts, warm-weather skirts and structured tops",
+    "photo": {
+      "source": "caliper://swatch/ramie",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "china grass"
+    ]
+  },
+  {
+    "id": "linen-cotton",
+    "name": "Linen-Cotton Blend",
+    "weave": "woven",
+    "needle_family": "Universal (80/12)",
+    "tip": "Prewash before cutting and finish raw edges with French seams or overlocking.",
+    "avoid": "Avoid skipping staystitching on curved necklines.",
+    "uses": "Everyday trousers, jumpsuits, dresses and aprons",
+    "photo": {
+      "source": "caliper://swatch/linen-cotton",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton linen"
+    ]
+  },
+  {
+    "id": "double-gauze",
+    "name": "Double Gauze",
+    "weave": "woven",
+    "needle_family": "Universal or Microtex (70/10–80/12)",
+    "tip": "Prewash to lock in natural crinkle, use extra pins, and avoid stretching loose grids.",
+    "avoid": "Avoid heavy steam pressing that stretches the two lightly tacked gauze layers unevenly.",
+    "uses": "Baby blankets, relaxed dresses, loungewear and tops",
+    "photo": {
+      "source": "caliper://swatch/double-gauze",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton double gauze",
+      "muslin gauze"
+    ]
+  },
+  {
+    "id": "sailcloth",
+    "name": "Sailcloth",
+    "weave": "woven",
+    "needle_family": "Jeans (90/14–100/16)",
+    "tip": "Use UV-resistant polyester thread, clips instead of pins, and lengthen stitches to 3.5 mm.",
+    "avoid": "Avoid light needles or cotton thread on heavy outdoor sailcloth.",
+    "uses": "Tote bags, outdoor cushions, awnings and marine covers",
+    "photo": {
+      "source": "caliper://swatch/sailcloth",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "duck sailcloth"
+    ]
+  },
+  {
+    "id": "bedford-cord",
+    "name": "Bedford Cord",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans (80/12–90/14)",
+    "tip": "Match vertical cord lines across pockets and seams and grade bulky seam intersections.",
+    "avoid": "Avoid cutting cross-grain if vertical ridge structure is desired.",
+    "uses": "Trousers, jackets, skirts and structured workwear",
+    "photo": {
+      "source": "caliper://swatch/bedford-cord",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton bedford cord"
+    ]
+  },
+  {
+    "id": "shot-silk",
+    "name": "Shot Silk",
+    "weave": "woven",
+    "needle_family": "Microtex (70/10)",
+    "tip": "Keep all pattern pieces oriented in the exact same warp/weft direction so iridescence stays uniform.",
+    "avoid": "Avoid mixing directional layout or pressing without a test scrap.",
+    "uses": "Iridescent eveningwear, historical gowns and statement linings",
+    "photo": {
+      "source": "caliper://swatch/shot-silk",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "changeable silk"
+    ]
+  },
+  {
+    "id": "scuba-knit",
+    "name": "Scuba Knit",
+    "weave": "knit",
+    "needle_family": "Stretch or Ballpoint (75/11–80/12)",
+    "tip": "Use a walking foot or lengthen stitch to 3.0 mm; raw edges resist fraying so hems can be simple.",
+    "avoid": "Avoid hot iron contact or stretching thick spongy layers through the feed dogs.",
+    "uses": "Sculptural dresses, structured skirts and bomber jackets",
+    "photo": {
+      "source": "caliper://swatch/scuba-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "scuba",
+      "neoprene scuba"
+    ]
+  },
+  {
+    "id": "french-terry",
+    "name": "French Terry",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (80/12)",
+    "tip": "Stabilize shoulder seams with clear elastic and use a narrow zigzag or stretch stitch.",
+    "avoid": "Avoid catching looped backing threads on feed dogs or pins.",
+    "uses": "Sweatshirts, joggers, hoodies and casual dresses",
+    "photo": {
+      "source": "caliper://swatch/french-terry",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton french terry",
+      "loopback terry"
+    ]
+  },
+  {
+    "id": "sweatshirt-fleece",
+    "name": "Sweatshirt Fleece",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (80/12–90/14)",
+    "tip": "Trim seam bulk at cuffs and neckbands and use a walking foot over ribbed trim seams.",
+    "avoid": "Avoid melting polyester-blend fleece backing with a high iron setting.",
+    "uses": "Hoodies, crewnecks, sweatpants and cozy pullovers",
+    "photo": {
+      "source": "caliper://swatch/sweatshirt-fleece",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "brushed fleece knit",
+      "3-end fleece"
+    ]
+  },
+  {
+    "id": "rib-knit",
+    "name": "Rib Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (75/11)",
+    "tip": "Check recovery before calculating neckband length and use tissue or wash-away tape on wavy hems.",
+    "avoid": "Avoid pulling high-recovery rib knit while feeding under a standard presser foot.",
+    "uses": "Neckbands, cuffs, fitted tops and sweater dresses",
+    "photo": {
+      "source": "caliper://swatch/rib-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "2x2 rib",
+      "1x1 rib knit"
+    ]
+  },
+  {
+    "id": "double-knit",
+    "name": "Double Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (80/12)",
+    "tip": "Enjoy stable edges that resist curling, and test seam flexibility with a narrow zigzag.",
+    "avoid": "Avoid assuming heavy double knits have high 4-way recovery for tight leggings.",
+    "uses": "Tailored knit blazers, shift dresses and pull-on pants",
+    "photo": {
+      "source": "caliper://swatch/double-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "doubleknit"
+    ]
+  },
+  {
+    "id": "bamboo-jersey",
+    "name": "Bamboo Jersey",
+    "weave": "knit",
+    "needle_family": "Stretch or Ballpoint (70/10–75/11)",
+    "tip": "Let draped hems hang before trimming and reinforce shoulder seams with stay tape.",
+    "avoid": "Avoid heavy needles or stretching fluid bamboo jersey while stitching.",
+    "uses": "Soft T-shirts, wrap dresses, sleepwear and loungewear",
+    "photo": {
+      "source": "caliper://swatch/bamboo-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bamboo spandex jersey"
+    ]
+  },
+  {
+    "id": "modal-jersey",
+    "name": "Modal Jersey",
+    "weave": "knit",
+    "needle_family": "Stretch (70/10–75/11)",
+    "tip": "Use a Stretch needle to prevent skipped stitches and a roller or walking foot for smooth feeding.",
+    "avoid": "Avoid pinning with blunt pins or skipping stay tape on shoulder seams.",
+    "uses": "Draped tees, undergarments and fluid knit tops",
+    "photo": {
+      "source": "caliper://swatch/modal-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton modal",
+      "micromodal"
+    ]
+  },
+  {
+    "id": "merino-jersey",
+    "name": "Merino Wool Jersey",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (75/11)",
+    "tip": "Test gentle steam pressing and use thin clear elastic in shoulder and waist seams.",
+    "avoid": "Avoid hot water washing or high-heat drying that felts fine wool fibers.",
+    "uses": "Base layers, breathable travel tees and lightweight cardigans",
+    "photo": {
+      "source": "caliper://swatch/merino-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "wool jersey"
+    ]
+  },
+  {
+    "id": "cotton-jersey",
+    "name": "Cotton Jersey",
+    "weave": "knit",
+    "needle_family": "Ballpoint (75/11–80/12)",
+    "tip": "Prewash before cutting, use a twin needle for hems, and allow cut edges to rest flat.",
+    "avoid": "Avoid sewing seams with a rigid straight stitch on fitted garments.",
+    "uses": "T-shirts, casual dresses and children’s wear",
+    "photo": {
+      "source": "caliper://swatch/cotton-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton spandex jersey"
+    ]
+  },
+  {
+    "id": "rayon-spandex-jersey",
+    "name": "Rayon Spandex Jersey",
+    "weave": "knit",
+    "needle_family": "Stretch (70/10–75/11)",
+    "tip": "Use a Stretch needle and stabilize hems with wash-away tape to stop tunneling.",
+    "avoid": "Avoid hanging cut pieces before sewing; fluid rayon stretches under its own weight.",
+    "uses": "Maxi dresses, draped tops and wrap garments",
+    "photo": {
+      "source": "caliper://swatch/rayon-spandex-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "viscose jersey",
+      "ity knit"
+    ]
+  },
+  {
+    "id": "slub-jersey",
+    "name": "Slub Jersey",
+    "weave": "knit",
+    "needle_family": "Ballpoint (70/10–75/11)",
+    "tip": "Test seam tension on uneven slub yarns and press lightly without pulling.",
+    "avoid": "Avoid pulling curling edges taut during overlocking or zigzag stitching.",
+    "uses": "Relaxed T-shirts, tanks and casual summer tops",
+    "photo": {
+      "source": "caliper://swatch/slub-jersey",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton slub knit"
+    ]
+  },
+  {
+    "id": "sweater-knit",
+    "name": "Sweater Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint (80/12–90/14)",
+    "tip": "Staystitch or fuse lightweight knit tricot tape along shoulder and neckline seams before assembling.",
+    "avoid": "Avoid cutting without immediately securing loose open-gauge knit edges.",
+    "uses": "Cardigans, pullovers and cozy knit dresses",
+    "photo": {
+      "source": "caliper://swatch/sweater-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "brushed sweater knit",
+      "knitted sweater"
+    ]
+  },
+  {
+    "id": "cable-knit",
+    "name": "Cable Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint (90/14)",
+    "tip": "Align vertical cable motifs symmetrically and reduce seam bulk by serging or zig-zagging cleanly.",
+    "avoid": "Avoid stretching thick textured cables under high presser-foot tension.",
+    "uses": "Chunky sweaters, winter dresses and knit accessories",
+    "photo": {
+      "source": "caliper://swatch/cable-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "aran knit"
+    ]
+  },
+  {
+    "id": "pointelle",
+    "name": "Pointelle Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint (70/10–75/11)",
+    "tip": "Test stitch placement so the needle catches solid ribs rather than open eyelet holes.",
+    "avoid": "Avoid high tension or aggressive stretching that widens decorative holes.",
+    "uses": "Heirloom baby clothes, delicate tops and camisoles",
+    "photo": {
+      "source": "caliper://swatch/pointelle",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "pointelle"
+    ]
+  },
+  {
+    "id": "tricot",
+    "name": "Tricot",
+    "weave": "knit",
+    "needle_family": "Stretch (65/9–75/11)",
+    "tip": "Use fine polyester thread, tissue beneath seams if tunneling occurs, and a Stretch needle.",
+    "avoid": "Avoid hot iron heat that melts delicate nylon or polyester filaments.",
+    "uses": "Lingerie, slip linings, swimwear linings and sportswear",
+    "photo": {
+      "source": "caliper://swatch/tricot",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "nylon tricot",
+      "fusible tricot"
+    ]
+  },
+  {
+    "id": "lycra-swim",
+    "name": "Lycra / Swimwear Knit",
+    "weave": "knit",
+    "needle_family": "Stretch (75/11)",
+    "tip": "Use woolly nylon or polyester thread, chlorine-resistant elastic, and a Stretch needle to prevent skipped stitches.",
+    "avoid": "Avoid regular cotton thread or Universal needles on high-elastane swimwear.",
+    "uses": "Swimsuits, leotards, rashguards and dancewear",
+    "photo": {
+      "source": "caliper://swatch/lycra-swim",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "spandex",
+      "elastane knit",
+      "swim knit"
+    ]
+  },
+  {
+    "id": "activewear-knit",
+    "name": "Activewear Compression Knit",
+    "weave": "knit",
+    "needle_family": "Stretch (75/11–80/12)",
+    "tip": "Sew seams with flatlock, lightning stretch, or narrow zigzag stitches and strong polyester thread.",
+    "avoid": "Avoid pressing with hot steam that damages elastane recovery.",
+    "uses": "Leggings, sports bras and athletic tops",
+    "photo": {
+      "source": "caliper://swatch/activewear-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "supplex",
+      "compression spandex",
+      "athletic knit"
+    ]
+  },
+  {
+    "id": "stretch-velvet",
+    "name": "Stretch Velvet",
+    "weave": "knit",
+    "needle_family": "Stretch (75/11–80/12)",
+    "tip": "Cut all panels with pile running in one direction, hand-baste seams, and use a walking foot.",
+    "avoid": "Avoid pinning across seams or pressing flat without a needle board.",
+    "uses": "Dancewear, holiday dresses and wrap tops",
+    "photo": {
+      "source": "caliper://swatch/stretch-velvet",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "crushed stretch velvet",
+      "velvet knit"
+    ]
+  },
+  {
+    "id": "stretch-lace",
+    "name": "Stretch Lace",
+    "weave": "knit",
+    "needle_family": "Stretch (70/10–75/11)",
+    "tip": "Use water-soluble stabilizer under open scalloped seams and verify stretch direction matches the pattern.",
+    "avoid": "Avoid catching presser foot toes in open floral loops.",
+    "uses": "Bralettes, lace sleeves, trims and fitted overlays",
+    "photo": {
+      "source": "caliper://swatch/stretch-lace",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "elastic lace"
+    ]
+  },
+  {
+    "id": "liverpool-knit",
+    "name": "Liverpool Bullet Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (75/11–80/12)",
+    "tip": "Match the textured pebbled right side outward and enjoy curl-free edges for clean hems.",
+    "avoid": "Avoid high heat pressing on textured polyester/spandex ribs.",
+    "uses": "Bows, fitted skirts, structured tops and dresses",
+    "photo": {
+      "source": "caliper://swatch/liverpool-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bullet knit",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "hacci-knit",
+    "name": "Hacci Sweater Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint (75/11–80/12)",
+    "tip": "Stabilize shoulder and neckline seams with lightweight fusible stay tape before stitching.",
+    "avoid": "Avoid letting heavy draped panels hang off the machine edge and stretch seams.",
+    "uses": "Soft cardigans, tunics and draped tops",
+    "photo": {
+      "source": "caliper://swatch/hacci-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "hacci"
+    ]
+  },
+  {
+    "id": "waffle-knit",
+    "name": "Waffle Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (75/11–80/12)",
+    "tip": "Prewash and test recovery after stretching; use a lightning stitch or narrow zigzag.",
+    "avoid": "Avoid pressing thermal waffle pockets flat with heavy steam.",
+    "uses": "Henleys, thermal layers, loungewear and baby sets",
+    "photo": {
+      "source": "caliper://swatch/waffle-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "thermal knit"
+    ]
+  },
+  {
+    "id": "milano-knit",
+    "name": "Milano Knit",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (80/12)",
+    "tip": "Steam-press seams over a ham to set crisp tailored lines without flattening stitch definition.",
+    "avoid": "Avoid sewing fitted garments without checking crosswise vs lengthwise stretch.",
+    "uses": "Tailored knit dresses, jackets and trousers",
+    "photo": {
+      "source": "caliper://swatch/milano-knit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "milano stitch"
+    ]
+  },
+  {
+    "id": "athletic-mesh",
+    "name": "Athletic Mesh Knit",
+    "weave": "knit",
+    "needle_family": "Stretch or Ballpoint (75/11)",
+    "tip": "Start stitching over tissue paper or a tear-away strip so open mesh does not sink into the throat plate.",
+    "avoid": "Avoid stretching elastic mesh edges while attaching bindings.",
+    "uses": "Sports jerseys, breathable panels and garment bags",
+    "photo": {
+      "source": "caliper://swatch/athletic-mesh",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "poly mesh knit",
+      "birdseye mesh"
+    ]
+  },
+  {
+    "id": "microfleece",
+    "name": "Microfleece",
+    "weave": "knit",
+    "needle_family": "Ballpoint (75/11–80/12)",
+    "tip": "Lengthen stitch to 3.0 mm and use clips instead of pins through plush pile.",
+    "avoid": "Avoid high iron heat, which melts synthetic fleece fibers instantly.",
+    "uses": "Pullovers, baby outerwear, linings and blankets",
+    "photo": {
+      "source": "caliper://swatch/microfleece",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "micro fleece"
+    ]
+  },
+  {
+    "id": "silk-chiffon",
+    "name": "Silk Chiffon",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8)",
+    "tip": "Cut between tissue paper layers with a rotary cutter and finish seams with ultra-narrow French seams.",
+    "avoid": "Avoid dull needles, heavy thread, or pinning outside seam allowances.",
+    "uses": "Evening overlays, floating scarves and layered blouses",
+    "photo": {
+      "source": "caliper://swatch/silk-chiffon",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "sheer silk chiffon"
+    ]
+  },
+  {
+    "id": "organdy",
+    "name": "Organdy",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Use fine cotton or silk thread and crisp French seams for transparent architectural silhouettes.",
+    "avoid": "Avoid crushing crisp acid-finished organdy with heavy moisture.",
+    "uses": "Crisp collars, sheer sleeves, millinery and heirloom dresses",
+    "photo": {
+      "source": "caliper://swatch/organdy",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton organdy"
+    ]
+  },
+  {
+    "id": "illusion-mesh",
+    "name": "Illusion Mesh",
+    "weave": "net",
+    "needle_family": "Microtex or Stretch (65/9–70/10)",
+    "tip": "Use fine neutral thread matching skin or overlay tone, and sew with tissue paper underneath.",
+    "avoid": "Avoid pulling delicate hex netting along necklines and armholes.",
+    "uses": "Bridal necklines, sheer backs and dancewear inserts",
+    "photo": {
+      "source": "caliper://swatch/illusion-mesh",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "bridal illusion",
+      "skin mesh"
+    ]
+  },
+  {
+    "id": "bobbinet",
+    "name": "Bobbinet",
+    "weave": "net",
+    "needle_family": "Microtex (65/9–70/10)",
+    "tip": "Stabilize curves with tissue paper and keep seam allowances narrow and neatly trimmed.",
+    "avoid": "Avoid high tension that puckers open hexagonal tulle structure.",
+    "uses": "Couture underlining, veils and structured sheer skirts",
+    "photo": {
+      "source": "caliper://swatch/bobbinet",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk bobbinet",
+      "english net"
+    ]
+  },
+  {
+    "id": "point-desprit",
+    "name": "Point d'Esprit",
+    "weave": "net",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Position woven dots carefully away from darts and finish seams with fine French or rolled seams.",
+    "avoid": "Avoid crushing raised dotted motifs with direct iron heat.",
+    "uses": "Veils, romantic sleeves and sheer blouse overlays",
+    "photo": {
+      "source": "caliper://swatch/point-desprit",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "dotted tulle",
+      "point desprit"
+    ]
+  },
+  {
+    "id": "chantilly-lace",
+    "name": "Chantilly Lace",
+    "weave": "lace",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Appliqué scalloped borders by hand or zigzag over net, and piece seams along floral motif contours.",
+    "avoid": "Avoid straight cutting across scalloped edges or heavy machine seams.",
+    "uses": "Bridal overlays, lingerie trims and heirloom sleeves",
+    "photo": {
+      "source": "caliper://swatch/chantilly-lace",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "french chantilly"
+    ]
+  },
+  {
+    "id": "alencon-lace",
+    "name": "Alençon Lace",
+    "weave": "lace",
+    "needle_family": "Microtex or Fine Universal (70/10)",
+    "tip": "Trim away heavy cording inside seam allowances to reduce bulk and re-appliqué motifs over joins.",
+    "avoid": "Avoid stitching directly over thick raised cord outlines at high speed.",
+    "uses": "Bridal bodices, formal overlays and corded trims",
+    "photo": {
+      "source": "caliper://swatch/alencon-lace",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "alencon lace",
+      "corded lace"
+    ]
+  },
+  {
+    "id": "eyelet",
+    "name": "Eyelet / Broderie Anglaise",
+    "weave": "lace",
+    "needle_family": "Universal (75/11–80/12)",
+    "tip": "Line opaque areas with lawn or batiste and align scalloped borders cleanly at hems.",
+    "avoid": "Avoid placing buttonholes directly over open embroidered eyelets.",
+    "uses": "Summer sundresses, blouses and heirloom trims",
+    "photo": {
+      "source": "caliper://swatch/eyelet",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "broderie anglaise",
+      "cotton eyelet"
+    ]
+  },
+  {
+    "id": "power-mesh",
+    "name": "Power Mesh",
+    "weave": "net",
+    "needle_family": "Stretch (70/10–75/11)",
+    "tip": "Use a Stretch needle and tight narrow zigzag or serger stitch so high-recovery stretch seams hold.",
+    "avoid": "Avoid Universal needles, which skip stitches on elastic spandex mesh.",
+    "uses": "Activewear panels, lingerie, shapewear and dancewear",
+    "photo": {
+      "source": "caliper://swatch/power-mesh",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "power net",
+      "stretch power mesh"
+    ]
+  },
+  {
+    "id": "marquisette",
+    "name": "Marquisette",
+    "weave": "net",
+    "needle_family": "Microtex (65/9–70/10)",
+    "tip": "Use fine French seams and tissue backing to stabilize the open leno weave.",
+    "avoid": "Avoid heavy thread or sharp pulls along open bias edges.",
+    "uses": "Sheer curtains, structured petticoats and evening overlays",
+    "photo": {
+      "source": "caliper://swatch/marquisette",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "leno marquisette"
+    ]
+  },
+  {
+    "id": "crinoline",
+    "name": "Crinoline",
+    "weave": "net",
+    "needle_family": "Universal (80/12)",
+    "tip": "Bind rough stiffened net edges with bias tape or ribbon so they do not scratch skin or snag tights.",
+    "avoid": "Avoid pressing stiff synthetic crinoline with hot iron settings.",
+    "uses": "Petticoats, structured hems and costume foundations",
+    "photo": {
+      "source": "caliper://swatch/crinoline",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "stiff net",
+      "horsehair net"
+    ]
+  },
+  {
+    "id": "silk-velvet",
+    "name": "Silk Velvet",
+    "weave": "pile",
+    "needle_family": "Microtex (70/10)",
+    "tip": "Hand-baste seams with silk thread, use a walking foot, and steam over a velvet needle board.",
+    "avoid": "Avoid pressing flat on a normal ironing board, which crushes silk/rayon pile permanently.",
+    "uses": "Evening gowns, draped wraps and luxury jackets",
+    "photo": {
+      "source": "caliper://swatch/silk-velvet",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silk rayon velvet",
+      "devore velvet"
+    ]
+  },
+  {
+    "id": "pinwale-corduroy",
+    "name": "Pinwale Corduroy",
+    "weave": "pile",
+    "needle_family": "Universal (80/12)",
+    "tip": "Cut all pattern pieces with the nap running the same way and press from the wrong side over a towel.",
+    "avoid": "Avoid mixing nap directions between sleeves and bodice panels.",
+    "uses": "Shirts, children’s overalls, dresses and light trousers",
+    "photo": {
+      "source": "caliper://swatch/pinwale-corduroy",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "21-wale corduroy",
+      "baby cord"
+    ]
+  },
+  {
+    "id": "wide-wale-corduroy",
+    "name": "Wide-Wale Corduroy",
+    "weave": "pile",
+    "needle_family": "Jeans or Universal (90/14–100/16)",
+    "tip": "Align wide wales symmetrically at center seams, grade allowances, and use a walking foot.",
+    "avoid": "Avoid forcing thick crossed wales with a thin 75/11 needle.",
+    "uses": "Structured jackets, coats, trousers and bags",
+    "photo": {
+      "source": "caliper://swatch/wide-wale-corduroy",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "8-wale corduroy",
+      "jumbo cord"
+    ]
+  },
+  {
+    "id": "minky",
+    "name": "Minky",
+    "weave": "pile",
+    "needle_family": "Stretch or Ballpoint (80/12–90/14)",
+    "tip": "Pin abundantly or baste seams with wash-away tape to stop plush layers from creeping while feeding.",
+    "avoid": "Avoid ironing minky polyester pile directly, which permanently melts the dots and fibers.",
+    "uses": "Baby blankets, plush toys, robe linings and throws",
+    "photo": {
+      "source": "caliper://swatch/minky",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "plush minky",
+      "cuddle fleece"
+    ]
+  },
+  {
+    "id": "sherpa",
+    "name": "Sherpa",
+    "weave": "pile",
+    "needle_family": "Ballpoint or Universal (90/14)",
+    "tip": "Cut single layer from the backing side with sharp tips, trim pile from seam allowances, and lengthen stitches.",
+    "avoid": "Avoid pressing curly synthetic shearling pile with heat.",
+    "uses": "Coat linings, cozy vests, blankets and winter hats",
+    "photo": {
+      "source": "caliper://swatch/sherpa",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "faux shearling",
+      "teddy fleece"
+    ]
+  },
+  {
+    "id": "faux-fur",
+    "name": "Faux Fur",
+    "weave": "pile",
+    "needle_family": "Universal or Jeans (90/14–100/16)",
+    "tip": "Cut only the backing with a craft knife or small scissors from the reverse so hair stays full, then tuck fur inward before stitching.",
+    "avoid": "Avoid cutting straight through long fur fibers with large shears or using iron heat.",
+    "uses": "Winter collars, trims, plush coats and costume pieces",
+    "photo": {
+      "source": "caliper://swatch/faux-fur",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "fake fur",
+      "fur pile"
+    ]
+  },
+  {
+    "id": "panne-velvet",
+    "name": "Panne Velvet",
+    "weave": "pile",
+    "needle_family": "Stretch (75/11)",
+    "tip": "Keep nap oriented consistently and stabilize seams with tissue paper to curb stretch shifting.",
+    "avoid": "Avoid hot pressing or heavy topstitching on shiny crushed synthetic pile.",
+    "uses": "Costumes, draped evening tops and accessories",
+    "photo": {
+      "source": "caliper://swatch/panne-velvet",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "crushed panne"
+    ]
+  },
+  {
+    "id": "chenille",
+    "name": "Chenille",
+    "weave": "pile",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Finish loose fraying edges right after cutting and vacuum stray fuzz from the bobbin case regularly.",
+    "avoid": "Avoid narrow seam allowances that shed chenille pile yarns.",
+    "uses": "Throws, cozy robes, cushions and structured upholstery",
+    "photo": {
+      "source": "caliper://swatch/chenille",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton chenille"
+    ]
+  },
+  {
+    "id": "polar-fleece",
+    "name": "Polar Fleece",
+    "weave": "knit",
+    "needle_family": "Ballpoint or Stretch (80/12–90/14)",
+    "tip": "Use a 3.0–3.5 mm stitch length; raw edges do not fray and can be topstitched flat.",
+    "avoid": "Avoid high heat pressing or dense stitches that stretch fleece edges wavy.",
+    "uses": "Jackets, vests, blankets, mittens and outdoor midlayers",
+    "photo": {
+      "source": "caliper://swatch/polar-fleece",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "anti-pill fleece"
+    ]
+  },
+  {
+    "id": "full-grain-leather",
+    "name": "Full-Grain Leather",
+    "weave": "coated",
+    "needle_family": "Leather (90/14–110/18)",
+    "tip": "Use a wedge-point Leather needle, clips or leather tape instead of pins, and a 3.5–4.0 mm stitch length.",
+    "avoid": "Avoid short dense stitches that perforate leather like a postage stamp tear line.",
+    "uses": "Bags, belts, moto jackets and structured accessories",
+    "photo": {
+      "source": "caliper://swatch/full-grain-leather",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "genuine leather",
+      "hide leather"
+    ]
+  },
+  {
+    "id": "suede",
+    "name": "Suede",
+    "weave": "coated",
+    "needle_family": "Leather (90/14)",
+    "tip": "Cut with consistent nap direction, use a Teflon or roller foot, and tap seams flat with a cobbler hammer.",
+    "avoid": "Avoid steam, pins outside allowances, or unpicking visible stitches.",
+    "uses": "Jackets, skirts, fringe trims and structured bags",
+    "photo": {
+      "source": "caliper://swatch/suede",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "genuine suede",
+      "split suede"
+    ]
+  },
+  {
+    "id": "microsuede",
+    "name": "Microsuede / Faux Suede",
+    "weave": "coated",
+    "needle_family": "Microtex or Universal (80/12–90/14)",
+    "tip": "Align nap direction across all panels and press lightly from the back using a dry press cloth.",
+    "avoid": "Avoid direct hot iron contact on polyester microsuede.",
+    "uses": "Jackets, skirts, upholstery and handbag linings",
+    "photo": {
+      "source": "caliper://swatch/microsuede",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "faux suede",
+      "alcantara",
+      "ultrasuede"
+    ]
+  },
+  {
+    "id": "nubuck",
+    "name": "Nubuck",
+    "weave": "coated",
+    "needle_family": "Leather (90/14–100/18)",
+    "tip": "Use leather tape and a nonstick foot, and lengthen stitches to prevent tearing the fine sanded grain.",
+    "avoid": "Avoid wet steam or pins that leave permanent marks on velvety top-grain hide.",
+    "uses": "Structured bags, footwear accents and rugged jackets",
+    "photo": {
+      "source": "caliper://swatch/nubuck",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "nubuck leather"
+    ]
+  },
+  {
+    "id": "patent-leather",
+    "name": "Patent Leather / Vinyl",
+    "weave": "coated",
+    "needle_family": "Leather or Microtex (90/14)",
+    "tip": "Place tissue paper over sticky glossy surfaces when using a standard foot, or use a Teflon foot with clips.",
+    "avoid": "Avoid pinning, high heat, or short stitch lengths that crack glossy coatings.",
+    "uses": "Statement bags, trims, shoes and structured collars",
+    "photo": {
+      "source": "caliper://swatch/patent-leather",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "glossy vinyl",
+      "patent vinyl"
+    ]
+  },
+  {
+    "id": "vinyl",
+    "name": "Clear / Marine Vinyl",
+    "weave": "coated",
+    "needle_family": "Microtex or Jeans (90/14)",
+    "tip": "Use clips, lengthen stitch to 3.5–4.0 mm, and keep tissue paper under sticky vinyl against metal beds.",
+    "avoid": "Avoid sewing short stitches or ironing vinyl.",
+    "uses": "Clear pouches, bag windows, rain covers and outdoor cushions",
+    "photo": {
+      "source": "caliper://swatch/vinyl",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "pvc vinyl",
+      "clear vinyl"
+    ]
+  },
+  {
+    "id": "waxed-canvas",
+    "name": "Waxed Canvas",
+    "weave": "coated",
+    "needle_family": "Jeans (90/14–110/18)",
+    "tip": "Use clips instead of pins, longer stitches (3.5 mm), and heavy polyester thread; finger-press seams.",
+    "avoid": "Avoid ironing waxed canvas (it melts the wax finish) or machine washing.",
+    "uses": "Backpacks, field jackets, tool rolls and waxed totes",
+    "photo": {
+      "source": "caliper://swatch/waxed-canvas",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "oilskin",
+      "waxed cotton"
+    ]
+  },
+  {
+    "id": "laminated-cotton",
+    "name": "Laminated Cotton",
+    "weave": "coated",
+    "needle_family": "Microtex (80/12–90/14)",
+    "tip": "Use a nonstick Teflon foot, clips, and a 3.0–3.5 mm stitch length so coating feeds without sticking.",
+    "avoid": "Avoid direct hot iron contact on the laminated polyurethane face.",
+    "uses": "Raincoats, lunch bags, bibs and travel pouches",
+    "photo": {
+      "source": "caliper://swatch/laminated-cotton",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "coated cotton"
+    ]
+  },
+  {
+    "id": "pul",
+    "name": "PUL (Polyurethane Laminate)",
+    "weave": "coated",
+    "needle_family": "Ballpoint or Stretch (75/11–80/12)",
+    "tip": "Sew with matte laminate facing down or under a Teflon foot, use clips, and seal seams if waterproofing is critical.",
+    "avoid": "Avoid pins inside the waterproof area or hot pressing.",
+    "uses": "Wet bags, cloth diapers, rain gear and waterproof liners",
+    "photo": {
+      "source": "caliper://swatch/pul",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "polyurethane laminate"
+    ]
+  },
+  {
+    "id": "cork-fabric",
+    "name": "Cork Fabric",
+    "weave": "coated",
+    "needle_family": "Microtex or Jeans (90/14)",
+    "tip": "Use clips, a longer 3.5 mm stitch length, and topstitch cleanly along raw unfrayed edges.",
+    "avoid": "Avoid folding sharp tight creases or pinning outside seam allowances.",
+    "uses": "Wallets, bags, book covers and structured accents",
+    "photo": {
+      "source": "caliper://swatch/cork-fabric",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cork leather"
+    ]
+  },
+  {
+    "id": "kraft-tex",
+    "name": "Kraft-Tex",
+    "weave": "nonwoven",
+    "needle_family": "Jeans (90/14–100/16)",
+    "tip": "Use a longer 3.5 mm stitch length and clips; pre-wash or soften before sewing bags if a crinkled leather look is wanted.",
+    "avoid": "Avoid dense zigzag stitches that perforate and tear paper fibers.",
+    "uses": "Washable paper bags, labels, journals and organizers",
+    "photo": {
+      "source": "caliper://swatch/kraft-tex",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "washable kraft paper"
+    ]
+  },
+  {
+    "id": "gore-tex",
+    "name": "Gore-Tex / Waterproof Hardshell",
+    "weave": "coated",
+    "needle_family": "Microtex (70/10–80/12)",
+    "tip": "Use clips, a fine sharp Microtex needle, polyester thread, and iron-on seam tape to waterproof stitched seams.",
+    "avoid": "Avoid pinning outside allowances or applying unprotected hot iron heat to PTFE/PU membranes.",
+    "uses": "Technical rain shells, hiking jackets and waterproof packs",
+    "photo": {
+      "source": "caliper://swatch/gore-tex",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "hardshell",
+      "waterproof breathable",
+      "goretex"
+    ]
+  },
+  {
+    "id": "softshell",
+    "name": "Softshell",
+    "weave": "coated",
+    "needle_family": "Stretch or Microtex (80/12–90/14)",
+    "tip": "Use a walking foot for fleece-backed laminate layers and lengthen stitches to 3.0–3.5 mm.",
+    "avoid": "Avoid hot ironing or pinning outside allowances.",
+    "uses": "Outdoor jackets, ski pants and wind-resistant vests",
+    "photo": {
+      "source": "caliper://swatch/softshell",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "fleece backed softshell"
+    ]
+  },
+  {
+    "id": "cordura",
+    "name": "Cordura",
+    "weave": "woven",
+    "needle_family": "Jeans (100/16–110/18)",
+    "tip": "Use heavy bonded nylon or Tex 40–70 polyester thread, clips, and bind raw interior edges with grosgrain.",
+    "avoid": "Avoid standard light needles or cotton thread on 500D–1000D nylon packcloth.",
+    "uses": "Backpacks, bike bags, luggage and tactical gear",
+    "photo": {
+      "source": "caliper://swatch/cordura",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "500d cordura",
+      "1000d cordura",
+      "packcloth"
+    ]
+  },
+  {
+    "id": "ballistic-nylon",
+    "name": "Ballistic Nylon",
+    "weave": "woven",
+    "needle_family": "Jeans (100/16–110/18)",
+    "tip": "Heat-seal frayed basket-weave edges lightly or bind with webbing, and sew with heavy synthetic thread.",
+    "avoid": "Avoid trying to turn tight corners in thick 1050D–1680D ballistic cloth.",
+    "uses": "Heavy-duty tool bags, motorcycle gear and rugged luggage",
+    "photo": {
+      "source": "caliper://swatch/ballistic-nylon",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "1680d ballistic"
+    ]
+  },
+  {
+    "id": "taffeta-lining",
+    "name": "Nylon Taffeta Lining",
+    "weave": "woven",
+    "needle_family": "Microtex (65/9–70/10)",
+    "tip": "Use tissue paper beneath seams to curb puckering and press at low synthetic heat only.",
+    "avoid": "Avoid hot irons or dull needles that snag smooth nylon filaments.",
+    "uses": "Jacket linings, windbreakers and bag interiors",
+    "photo": {
+      "source": "caliper://swatch/taffeta-lining",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "nylon taffeta",
+      "lining taffeta"
+    ]
+  },
+  {
+    "id": "ripstop-nylon",
+    "name": "Ripstop Nylon (Ultralight)",
+    "weave": "woven",
+    "needle_family": "Microtex (60/8–70/10)",
+    "tip": "Use fine polyester thread, slightly reduced upper tension, and French or flat-felled seams for strength.",
+    "avoid": "Avoid high heat pressing or large needle holes in coated ultralight silnylon.",
+    "uses": "Hammocks, wind shells, stuff sacks and kites",
+    "photo": {
+      "source": "caliper://swatch/ripstop-nylon",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "silnylon",
+      "parachute nylon"
+    ]
+  },
+  {
+    "id": "tyvek",
+    "name": "Tyvek",
+    "weave": "nonwoven",
+    "needle_family": "Universal or Microtex (80/12)",
+    "tip": "Use clips and a long 3.5–4.0 mm stitch length so non-woven HDPE fibers do not tear along perforations.",
+    "avoid": "Avoid ironing directly—Tyvek melts rapidly at low temperatures.",
+    "uses": "Ultralight pouches, envelopes, kites and protective covers",
+    "photo": {
+      "source": "caliper://swatch/tyvek",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "hdpe tyvek"
+    ]
+  },
+  {
+    "id": "reflective-fabric",
+    "name": "Reflective Fabric",
+    "weave": "coated",
+    "needle_family": "Microtex (80/12)",
+    "tip": "Use clips, lengthen stitch to 3.0–3.5 mm, and test feed with tissue paper over glass-bead surfaces.",
+    "avoid": "Avoid dull needles (glass-bead coatings dull needles quickly) or direct hot pressing.",
+    "uses": "Safety vests, runner trim, bag accents and cycling jackets",
+    "photo": {
+      "source": "caliper://swatch/reflective-fabric",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "high vis reflective"
+    ]
+  },
+  {
+    "id": "wool-felt",
+    "name": "Wool Felt",
+    "weave": "nonwoven",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Cut crisp unfrayed edges with sharp shears and topstitch lapped seams without turning under.",
+    "avoid": "Avoid soaking and twisting wool felt, which can shrink or distort shapes.",
+    "uses": "Structured hats, bags, coasters and wool appliqué",
+    "photo": {
+      "source": "caliper://swatch/wool-felt",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "100% wool felt",
+      "merino felt"
+    ]
+  },
+  {
+    "id": "fusible-interfacing",
+    "name": "Fusible Interfacing",
+    "weave": "nonwoven",
+    "needle_family": "Universal",
+    "tip": "Fuse adhesive-side down onto wrong side of fabric with a damp press cloth using step-and-press, never sliding.",
+    "avoid": "Avoid letting adhesive touch the iron soleplate or overheating delicate fashion fabrics.",
+    "uses": "Collars, cuffs, waistbands, bag stiffening and facings",
+    "photo": {
+      "source": "caliper://swatch/fusible-interfacing",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "pellon",
+      "fusible stabilizer"
+    ]
+  },
+  {
+    "id": "sew-in-interfacing",
+    "name": "Sew-In Interfacing",
+    "weave": "nonwoven",
+    "needle_family": "Universal",
+    "tip": "Baste within seam allowances and trim back out of seams after stitching to prevent bulky edges.",
+    "avoid": "Avoid using heavy crisp sew-in stabilizers on fluid drape garments.",
+    "uses": "Sheer blouses, heat-sensitive fabrics and couture tailoring",
+    "photo": {
+      "source": "caliper://swatch/sew-in-interfacing",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "sew in stabilizer"
+    ]
+  },
+  {
+    "id": "horsehair-canvas",
+    "name": "Horsehair Canvas (Haircloth)",
+    "weave": "woven",
+    "needle_family": "Universal (80/12–90/14)",
+    "tip": "Cut on true bias or grain as drafted, pad-stitch gently, and bind cut edges to trap prickly hair ends.",
+    "avoid": "Avoid letting sharp horsehair fibers protrude through delicate outer suiting.",
+    "uses": "Tailored suit chest pieces, lapels and couture structures",
+    "photo": {
+      "source": "caliper://swatch/horsehair-canvas",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "hymo",
+      "haircloth"
+    ]
+  },
+  {
+    "id": "buckram",
+    "name": "Buckram",
+    "weave": "woven",
+    "needle_family": "Universal or Jeans (90/14)",
+    "tip": "Shape carefully with light steam only if non-water-soluble, or score gently for crisp structured turns.",
+    "avoid": "Avoid soaking stiffened cotton buckram in water, which washes out the sizing.",
+    "uses": "Millinery hat crowns, bag bottoms and drapery headers",
+    "photo": {
+      "source": "caliper://swatch/buckram",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "millinery buckram"
+    ]
+  },
+  {
+    "id": "quilt-batting",
+    "name": "Quilt Batting",
+    "weave": "nonwoven",
+    "needle_family": "Universal or Quilting (80/12–90/14)",
+    "tip": "Baste evenly through all three quilt layers and sew with a walking foot to stop shifting.",
+    "avoid": "Avoid exceeding the batting’s maximum recommended quilting distance.",
+    "uses": "Quilts, potholders, padded jackets and quilted bags",
+    "photo": {
+      "source": "caliper://swatch/quilt-batting",
+      "license": "CC0",
+      "license_url": "",
+      "author": "Caliper Textile Studio"
+    },
+    "aliases": [
+      "cotton batting",
+      "wadding"
+    ]
   }
 ]

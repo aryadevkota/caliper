@@ -154,6 +154,52 @@ class TestConversationalUpgrades(unittest.TestCase):
             self.assertIn("needle", res.final_answer.lower())
             self.assertIn("tension", res.final_answer.lower())
 
+    def test_project_planning_calico_skirt_and_followup(self):
+        """8. Garment/project questions like 'How do i make a calico skirt?' pass guardrails warmly and ask follow-ups."""
+        r1 = run_agent("How do i make a calico skirt?", provider="deterministic")
+        self.assertEqual(r1.stopped_reason, "completed")
+        self.assertNotIn("SCOPE NOTICE", r1.final_answer)
+        self.assertIn("calico", r1.final_answer.lower())
+        self.assertIn("?", r1.final_answer)
+        self.assertIsNone(r1.dials.get("tension"))
+
+        r2 = run_agent(
+            "gathered elastic waist skirt",
+            provider="deterministic",
+            history=[
+                {"role": "user", "content": "How do i make a calico skirt?"},
+                {"role": "assistant", "content": r1.final_answer},
+            ],
+        )
+        self.assertEqual(r2.stopped_reason, "completed")
+        self.assertIn("elastic", r2.final_answer.lower())
+        self.assertIn("casing", r2.final_answer.lower())
+
+    def test_hf_space_gradio_endpoint_routing(self):
+        """9. CALIPER_HF_ENDPOINT routes to Gradio /gradio_api/call/chat when Gemini & Ollama are absent."""
+        import os
+        from unittest.mock import MagicMock, patch
+        from caliper.agent import CaliperAgent
+
+        post_resp = MagicMock()
+        post_resp.json.return_value = {"event_id": "evt-123"}
+        get_resp = MagicMock()
+        get_resp.text = 'event: complete\ndata: ["Pre-wash calico first!"]\n'
+
+        agent = CaliperAgent(provider="auto")
+        with (
+            patch.dict(os.environ, {"CALIPER_HF_ENDPOINT": "https://aryadevkota-caliper-api.hf.space", "GEMINI_API_KEY": ""}, clear=False),
+            patch.object(agent, "_check_ollama_available", return_value=False),
+            patch("httpx.post", return_value=post_resp) as mock_post,
+            patch("httpx.get", return_value=get_resp) as mock_get,
+        ):
+            res = agent.run("How do i make a calico skirt?")
+            self.assertEqual(res.provider, "hf_space")
+            self.assertEqual(res.stopped_reason, "completed")
+            self.assertEqual(res.final_answer, "Pre-wash calico first!")
+            self.assertTrue(mock_post.call_args.args[0].endswith("/gradio_api/call/chat"))
+            self.assertTrue(mock_get.call_args.args[0].endswith("/gradio_api/call/chat/evt-123"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,8 +39,10 @@ export async function fabric(name:string,signal?:AbortSignal){const data=await p
 export const garmentCatalog=(signal?:AbortSignal)=>json<GarmentCatalog>('/api/pattern/catalog',{signal});
 export async function draftGarment(req:GarmentRequest,signal?:AbortSignal){const a=await post<GarmentArtifact>('/api/pattern/draft',req,signal);if(!validArtifact(a)||a.kind!=='garment')throw Error('Could not read the pattern.');return a;}
 export type FabricSearchResult={items:FabricArtifact[];message?:string};
+export type FabricAnalyzeRequest={name:string;construction?:string;weight?:string;stretch?:string};
 export async function fabricCatalog(signal?:AbortSignal){return json<FabricSearchResult>('/api/fabrics',{signal});}
-export async function searchFabrics(query:string,signal?:AbortSignal){return json<FabricSearchResult>(`/api/fabrics/search?q=${encodeURIComponent(query)}`,{signal});}
+export async function searchFabrics(query:string,signal?:AbortSignal,web=true){return json<FabricSearchResult>(`/api/fabrics/search?q=${encodeURIComponent(query)}&web=${web?'1':'0'}`,{signal});}
+export async function analyzeFabric(req:FabricAnalyzeRequest,signal?:AbortSignal){const a=await post<FabricArtifact>('/api/fabrics/analyze',req,signal);if(!validArtifact(a)||a.kind!=='fabric')throw Error('Could not analyze fabric.');return a;}
 export async function streamAgent(payload:AgentRequest, signal:AbortSignal, onEvent:(event:AgentEvent)=>void):Promise<AgentResult>{
   const response=await fetch('/api/agent/stream',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},body:JSON.stringify(payload),signal});
   if(!response.ok)throw Error(await errorMessage(response));

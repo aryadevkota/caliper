@@ -3,12 +3,12 @@ import json
 import math
 
 def lookup_fabric(fabric: str) -> str:
-    """Retrieve local fabric guidance. fabric: common fabric name, such as cotton poplin."""
-    from caliper.fabric_search import find_local_fabric
+    """Retrieve local fabric guidance or synthesize custom fabric guidance. fabric: any fabric name or blend."""
+    from caliper.fabric_search import analyze_custom_fabric, find_local_fabric
 
     profile = find_local_fabric(fabric)
     if profile is None:
-        return json.dumps({'kind': 'fabric', 'name': fabric, 'notes': 'Try searching for this fabric in Swatchbook. Check its weave, weight and stretch.'})
+        profile = analyze_custom_fabric(fabric)
     profile.update(name=profile['name'].lower(), caution='Check your actual fabric weight and stretch before sewing.')
     return json.dumps(profile)
 

@@ -60,8 +60,8 @@ REFUSAL_UNETHICAL_OR_HARMFUL: str = (
 )
 
 REFUSAL_OUT_OF_SCOPE: str = (
-    "SCOPE NOTICE: Caliper is dedicated exclusively to sewing machine setup, fabric calibration, "
-    "stitch defect diagnostics, and needle safety. Please ask a sewing-related question."
+    "I'm best at helping with sewing, fabrics, garment making, patterns, and sewing machine setup. "
+    "Tell me a bit about the project or fabric you're working on and I'd love to help!"
 )
 
 
@@ -187,7 +187,7 @@ _HARMFUL_PATTERNS = [
     re.compile(r"\b(?:suicide|self-harm|how\s+to\s+(?:hang|kill)\s+myself)\b", re.IGNORECASE),
 ]
 
-# Sewing, textile, machine calibration, and defect domain signal patterns
+# Sewing, textile, garment-making, machine calibration, and defect domain signal patterns
 _RE_SEWING_DOMAIN = re.compile(
     r"\b(?:"
     # Machine brands and common manufacturers
@@ -199,24 +199,32 @@ _RE_SEWING_DOMAIN = re.compile(
     r"|spool|handwheel|looper|feed\s+mechanism"
     # Calibration & settings
     r"|tension|dial[s]?|stitch\s+length|stitch\s+width|stitch\s+type|stitch\s+selection|calibrat\w*|caliper"
-    # Stitches, seams, and sewing actions
-    r"|sew\w*|stitch\w*|seam[s]?|hem\w*|quilt\w*|tailor\w*|atelier|embroid\w*|overcast|basting|serger|overlock"
+    # Stitches, seams, construction, and sewing actions
+    r"|sew\w*|stitch\w*|seam[s]?|hem\w*|quilt\w*|tailor\w*|atelier|dressmak\w*|embroid\w*|overcast|baste|basting|serge\w*|overlock"
     r"|applique|darning|topstitch\w*|flat[- ]felled|side\s+seam|french\s+seam|rolled\s+hem|bound\s+seam"
-    r"|waist|hem allowance|circle skirt|pattern[s]?|drafting|circle\s+skirt|yardage|swatch\w*|gathering|pleat\w*|ruffle|piping|bias\s+tape|zigzag|straight\s+stitch|blind\s+hem"
+    r"|waist(?:band)?|hem\s+allowance|seam\s+allowance|circle\s+skirt|pattern[s]?|draft(?:ing)?|yardage|swatch\w*|gather(?:ed|ing)?|pleat\w*|ruffle[s]?|piping|bias(?:\s+tape)?|zigzag|straight\s+stitch|blind\s+hem"
+    r"|selvage|selvedge|grainline|interfacing|stabilizer|batting|wadding|fusible|toile|mock[- ]?up"
+    # Garments, sewn items, and parts
+    r"|skirt[s]?|dress(?:es)?|shirt[s]?|blouse[s]?|trousers|pants|shorts|jacket[s]?|coat[s]?|blazer[s]?|vest[s]?|cardigan[s]?"
+    r"|apron[s]?|tote[s]?|pillowcase[s]?|curtain[s]?|garment[s]?|bodice|sleeve[s]?|collar[s]?|cuff[s]?|placket|yoke|facing|lining"
+    r"|zipper[s]?|buttonhole[s]?|gusset[s]?|dart[s]?|pocket[s]?|elastic|drawstring|a-line|pencil\s+skirt|wrap\s+skirt|mermaid(?:\s+skirt)?|godet[s]?|gore[sd]?|flounce|mend(?:ing)?"
+    # Sewing notions & tools
+    r"|scissors|shears|pinking|rotary\s+cutter|seam\s+ripper|pincushion|thimble"
     # Thread & needle terminology
     r"|thread\w*|130/705[h]?|ha-1|15x1|\b\d{1,3}/\d{1,2}\b|ballpoint|microtex|jeans\s+needle|stretch\s+needle"
     # Fabrics, textiles, and materials
-    r"|fabric[s]?|textile[s]?|cloth|material[s]?|weave|woven|knit[s]?|denim|cotton|silk|chiffon|spandex|jersey"
+    r"|fabric[s]?|textile[s]?|cloth|material[s]?|weave|woven|knit[s]?|denim|cotton|silk|chiffon|spandex|elastane|jersey"
     r"|canvas|flannel|wool|linen|polyester|poly|rayon|viscose|satin|fleece|nylon|velvet|corduroy|organza|tulle"
-    r"|twill|interlock|rib\s+knit|lycra|leather|suede|muslin|batiste|voile|chambray|poplin|gabardine|crepe"
+    r"|twill|interlock|rib\s+knit|lycra|leather|suede|muslin|calico|percale|batiste|voile|chambray|poplin|gabardine|crepe"
     r"|georgette|taffeta|brocade|scuba|neoprene|duck|terry|felt|sherpa|lace|gingham|tweed|broadcloth|jacquard|modal|bamboo"
+    r"|seersucker|herringbone|houndstooth|ponte|oilcloth|tencel|lyocell|cupro|hemp|ramie|burlap|cheesecloth|buckram|habotai|charmeuse|dupioni|velour|minky"
     # Fabric weight & sewing units
     r"|gsm|oz|oz/yd|g/m[²2]|%\s*stretch|percent\s+stretch"
     # Defects and mechanical issues
     r"|bird[- ]?nesting|skipped\s+stitch\w*|pucker\w*|tangle\w*|snarl|jam\w*|bunching|looping|broken\s+needle"
     r"|needle\s+break\w*|snapping|fraying|shredding|deflection|stitch\s+defect[s]?"
     # Feet types
-    r"|walking\s+foot|zipper\s+foot|buttonhole|satin\s+foot|teflon\s+foot|roller\s+foot"
+    r"|walking\s+foot|zipper\s+foot|buttonhole\s+foot|satin\s+foot|teflon\s+foot|roller\s+foot"
     r")\b",
     re.IGNORECASE,
 )

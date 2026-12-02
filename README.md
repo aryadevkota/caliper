@@ -3,7 +3,7 @@
 # Caliper: The Sewing & Calibration Atelier
 
 <div align="center">
-  <img src="assets/caliper_logo.svg" alt="Caliper Logo" width="380"/>
+  <img src="assets/Logo/Caliper%20Logo.svg" alt="Caliper Logo" width="380"/>
   <p><strong>An AI sewing companion, from pattern to stitch</strong></p>
   <p>
     <em>CIS 4394 Final Term Project</em><br>
@@ -152,7 +152,8 @@ caliper/
 ├── requirements.txt                             # Production Dependencies
 ├── requirements-dev.txt                         # Local Testing Dependencies
 ├── caliper_sewing_machines_hardware_specs.xlsx  # 50 Sewing Machine Specifications
-├── assets/                                      # App Screenshots & Preview Images
+├── assets/                                      # App Screenshots, Preview Images & Logo
+│   └── Logo/                                    # Official Caliper Brand Logo (.svg & .png)
 ├── caliper/                                     # Core Agent & Sewing Mechanics
 │   ├── __init__.py                              # Public Exports
 │   ├── hardware_db.py                           # 50-Machine Lookup & Fuzzy Matcher
@@ -164,7 +165,7 @@ caliper/
 │   └── ui_helpers.py                            # SVG Dials & HTML Helpers
 ├── static/
 │   ├── atelier_assets/                          # Consolidated Brand, Catalog & UI Assets
-│   │   ├── brand/                               # Logo, Background & Emblems
+│   │   ├── brand/                               # Background & Emblems
 │   │   ├── catalog/                             # Hero Machine, Gauge & Spec Icons
 │   │   ├── dials/                               # Rotary Dial Bezels & Wheels
 │   │   ├── folders/                             # Tab & Drawer Graphics

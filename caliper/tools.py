@@ -540,8 +540,8 @@ OPENAI_TOOLS: List[Dict[str, Any]] = [
     defn["openai_schema"] for defn in TOOL_DEFINITIONS.values()
 ]
 
-# For Ollama: list of raw Python functions or schemas
-OLLAMA_TOOLS = list(TOOLS.values())
+# For Ollama: OpenAI-compatible JSON tool schemas (avoids Pydantic reflection errors on **kwargs)
+OLLAMA_TOOLS = OPENAI_TOOLS
 
 __all__ = [
     "lookup_sewing_machine_specs",

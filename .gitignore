@@ -47,7 +47,7 @@ logs/
 *.log
 *.zip
 cis4394-agentic-ai-coursematerials/
-newbrandkit/Logo/Caliper Logo.orig.svg
+assets/Logo/Caliper Logo.orig.svg
 
 # Evaluation Harness & Milestone Reports
 MILESTONE_I_REPORT.md
@@ -61,4 +61,6 @@ frontend/node_modules/
 frontend/playwright-report/
 frontend/test-results/
 frontend/.vite/
+frontend/.agents/
+frontend/.claude/
 .pytest_cache/

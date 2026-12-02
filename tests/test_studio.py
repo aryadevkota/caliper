@@ -24,10 +24,13 @@ class StudioTests(unittest.TestCase):
         self.assertNotIn('yards',json.loads(estimate_yardage(101,50,100,1,'cm')))
     def test_fabric(self):
         self.assertEqual(json.loads(lookup_fabric('cotton poplin'))['weave'],'woven')
-        self.assertGreaterEqual(len(local_catalog()),8)
+        self.assertEqual(json.loads(lookup_fabric('70/30 bamboo silk jersey'))['weave'],'knit')
+        self.assertGreaterEqual(len(local_catalog()),150)
         _cached.cache_clear()
         with patch('caliper.fabric_search._search',return_value=[]):
-            self.assertEqual(search_fabric_web('scuba knit')['items'],[])
+            items=search_fabric_web('vintage japanese indigo boro')['items']
+            self.assertEqual(items[0]['source'],'local')
+            self.assertEqual(items[0]['sources'],[])
         _cached.cache_clear()
     def test_garment_pattern_engine(self):
         self.assertGreaterEqual(len(GARMENT_CATALOG),40)

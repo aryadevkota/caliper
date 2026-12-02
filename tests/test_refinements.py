@@ -66,15 +66,29 @@ class FabricRefinements(unittest.TestCase):
         for field in ('needle_family','sewing_tips','what_to_avoid','best_uses'):self.assertTrue(a[field])
         self.assertEqual(client.get('/api/fabrics/photo', params={'q': 'twill'}).json()['image_url'], a['image_url'])
     def test_keyless_relevant_snippets_and_photo(self):
-        evidence=[{'text':'Scuba knit fabric is suitable for dresses. Use a ballpoint needle, avoid stretching, and test your seam.','url':'https://example.org/scuba'},{'text':'Buy a car','url':'https://example.org/car'}]
-        with patch('caliper.fabric_search._search',return_value=evidence),patch('caliper.fabric_search._lookup_photo',return_value={'image_url':'https://upload.wikimedia.org/scuba.jpg','image_source':'https://commons.wikimedia.org/wiki/File:Scuba.jpg','image_license':'CC BY-SA','image_is_placeholder':False}):
-            r=TestClient(app).get('/api/fabrics/search',params={'q':'scuba knit'})
+        evidence=[{'text':'Alpaca boucle knit fabric is suitable for cardigans. Use a ballpoint needle, avoid stretching, and test your seam.','url':'https://example.org/alpaca'},{'text':'Buy a car','url':'https://example.org/car'}]
+        with patch('caliper.fabric_search._search',return_value=evidence),patch('caliper.fabric_search._lookup_photo',return_value={'image_url':'https://upload.wikimedia.org/alpaca.jpg','image_source':'https://commons.wikimedia.org/wiki/File:Alpaca.jpg','image_license':'CC BY-SA','image_is_placeholder':False}):
+            r=TestClient(app).get('/api/fabrics/search',params={'q':'alpaca boucle knit'})
             self.assertEqual(r.status_code,200);a=r.json()['items'][0];self.assertEqual(a['source'],'web');self.assertEqual(len(a['sources']),1);self.assertFalse(a['image_is_placeholder']);self.assertIn('ballpoint',a['needle_family'])
             self.assertEqual(TestClient(app).get('/api/fabrics/photo',params={'q':'twill'}).status_code,200)
-    def test_no_fabrication_when_search_fails(self):
+    def test_universal_analyzer_and_no_fabrication_when_search_fails(self):
+        client=TestClient(app)
         with patch('caliper.fabric_search._search',return_value=[]):
-            self.assertEqual(search_fabric_web('scuba knit')['items'],[])
-        self.assertEqual(TestClient(app).get('/api/fabrics/photo',params={'q':'arbitrary'}).status_code,404)
-        self.assertEqual(TestClient(app).get('/api/fabrics/search',params={'q':'https://invalid.test/'}).status_code,422)
+            res=search_fabric_web('70/30 bamboo silk jersey')
+            self.assertGreaterEqual(len(res['items']),1)
+            top=res['items'][0]
+            self.assertEqual(top['source'],'local')
+            self.assertEqual(top['sources'],[])
+            self.assertEqual(top['weave'],'knit')
+            self.assertFalse(top['image_is_placeholder'])
+            self.assertIn('Stretch',top['needle_family'])
+        swatch=client.get('/api/fabrics/swatch',params={'name':'70/30 bamboo silk jersey','weave':'knit'})
+        self.assertEqual(swatch.status_code,200)
+        self.assertIn('image/svg+xml',swatch.headers['content-type'])
+        analyzed=client.post('/api/fabrics/analyze',json={'name':'14oz waxed shelter canvas','construction':'coated','weight':'heavy','stretch':'none'})
+        self.assertEqual(analyzed.status_code,200)
+        self.assertIn('Jeans',analyzed.json()['needle_family'])
+        self.assertEqual(client.get('/api/fabrics/photo',params={'q':'arbitrary'}).status_code,404)
+        self.assertEqual(client.get('/api/fabrics/search',params={'q':'https://invalid.test/'}).status_code,422)
     def test_search_parser(self):
         p=_SearchParser();p.feed('<a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.org%2Ffabric">Guide</a><a class="result__snippet">Use a <b>needle</b> on fabric.</a>');self.assertEqual(p.results,[{'text':'Use a needle on fabric.','url':'https://example.org/fabric'}])

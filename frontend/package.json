@@ -3,7 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12.0 <23 || >=24" },
+  "engines": {
+    "node": ">=22.12.0 <23 || >=24"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
@@ -11,17 +13,27 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@formkit/auto-animate": "^0.11.0",
+    "lucide-react": "^1.85.0",
+    "motion": "^12.43.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-markdown": "^10.1.0",
-    "motion": "^12.0.0"
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
+    "@onlook/babel-plugin-react": "^2.1.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@types/node": "^22.0.0",
-    "@playwright/test": "^1.56.1",
+    "react-grab": "^0.2.0",
     "typescript": "~5.9.3",
     "vite": "^7.0.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "fsevents": true
   }
 }

@@ -17,6 +17,22 @@ class MigrationAPITests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/health').json()['status'],'ok')
         self.assertEqual(self.client.get('/api/machine/not-a-machine').status_code,404)
 
+    def test_logo_assets(self):
+        svg=self.client.get('/assets/Logo/Caliper%20Logo.svg')
+        self.assertEqual(svg.status_code,200)
+        self.assertIn('image/svg+xml',svg.headers['content-type'])
+        png=self.client.get('/assets/Logo/Caliper%20Logo.png')
+        self.assertEqual(png.status_code,200)
+        self.assertIn('image/png',png.headers['content-type'])
+        self.assertEqual(self.client.get('/assets/caliper_logo.svg').status_code,404)
+        self.assertEqual(self.client.get('/assets/caliper_logo.png').status_code,404)
+        ea=self.client.get('/assets/EA-01_Miniature_Embroidered_Fashion_Figures.png')
+        self.assertEqual(ea.status_code,200)
+        self.assertIn('image/png',ea.headers['content-type'])
+        dial=self.client.get('/assets/HA-11_Faceplate.png')
+        self.assertEqual(dial.status_code,200)
+        self.assertIn('image/png',dial.headers['content-type'])
+
     def test_stream_only_public_tool_activity(self):
         payload={**self.payload,'message':'I am sewing polyester spandex jersey knit, 200 GSM with 50% stretch, for a side seam. Recommend a starting setup.'}
         with self.client.stream('POST','/api/agent/stream',json=payload) as response:

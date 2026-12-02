@@ -13,3 +13,5 @@ services:
         value: 22.16.0
       - key: GEMINI_API_KEY
         sync: false
+      - key: CALIPER_HF_ENDPOINT
+        sync: false

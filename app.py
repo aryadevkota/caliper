@@ -16,7 +16,7 @@ from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, ValidationError
 from dotenv import load_dotenv
@@ -27,7 +27,8 @@ from caliper.contracts import DialProposal, ToolText, Safety, Artifact, artifact
 from caliper.events import activity_sink, cancel_event, checkpoint, AgentCancelled
 from caliper.studio import draft_pattern, estimate_yardage, lookup_fabric
 from caliper.pattern_engine import catalog_data, draft_garment_pattern
-from caliper.fabric_search import catalog_photo, local_catalog, search_fabric_web
+from caliper.fabric_search import analyze_custom_fabric, catalog_photo, local_catalog, search_fabric_web, validate_fabric_query
+from caliper.swatch_render import render_swatch_svg
 from caliper.tools import TOOLS, verify_safety_constraints
 
 BASE = Path(__file__).resolve().parent
@@ -86,13 +87,15 @@ class AgentResponse(BaseModel):
     provider: str
     artifacts: list[Artifact]
 
-@app.get('/assets/caliper_logo.svg')
+@app.get('/assets/Logo/Caliper Logo.svg')
 def logo_svg():
-    return FileResponse(BASE/'assets/caliper_logo.svg', media_type='image/svg+xml')
+    return FileResponse(BASE/'assets/Logo/Caliper Logo.svg', media_type='image/svg+xml')
 
-@app.get('/assets/caliper_logo.png')
+@app.get('/assets/Logo/Caliper Logo.png')
 def logo_png():
-    return FileResponse(BASE/'assets/caliper_logo.png', media_type='image/png')
+    return FileResponse(BASE/'assets/Logo/Caliper Logo.png', media_type='image/png')
+
+app.mount('/assets', StaticFiles(directory=BASE/'assets'), name='assets')
 
 @app.get('/', response_class=HTMLResponse)
 def serve_index():
@@ -312,6 +315,12 @@ def garment_draft(req:GarmentDraftRequest):
     except (ValueError,TypeError,ValidationError) as exc:
         return JSONResponse(status_code=422,content={'error':str(exc) if type(exc) is ValueError else 'Check your measurements.'})
 
+class FabricAnalyzeRequest(RequestModel):
+    name: str = Field(min_length=1, max_length=80)
+    construction: str | None = Field(default=None, max_length=32)
+    weight: str | None = Field(default=None, max_length=32)
+    stretch: str | None = Field(default=None, max_length=32)
+
 @app.get('/api/fabrics')
 def fabrics_catalog(): return {'items':local_catalog()}
 
@@ -322,9 +331,22 @@ def fabric_photo(q: str=Query(min_length=1,max_length=80)):
         return JSONResponse(status_code=404,content={'error':'Choose a fabric in the library.'})
     return photo
 
+@app.get('/api/fabrics/swatch')
+def fabric_swatch(name: str=Query(min_length=1,max_length=80), weave: str=Query(default='woven',max_length=32)):
+    return Response(content=render_swatch_svg(name, weave), media_type='image/svg+xml', headers={'Cache-Control':'public, max-age=86400'})
+
+@app.post('/api/fabrics/analyze')
+def fabric_analyze(req: FabricAnalyzeRequest):
+    try:
+        clean = validate_fabric_query(req.name)
+        profile = analyze_custom_fabric(clean, construction=req.construction, weight=req.weight, stretch=req.stretch)
+        return artifact_adapter.validate_python(profile).model_dump(mode='json')
+    except ValueError as exc:
+        return JSONResponse(status_code=422,content={'error':str(exc)})
+
 @app.get('/api/fabrics/search')
-def fabrics_search(q: str=Query(min_length=1,max_length=80)):
-    try: return search_fabric_web(q)
+def fabrics_search(q: str=Query(min_length=1,max_length=80), web: bool=Query(default=True)):
+    try: return search_fabric_web(q, include_web=web)
     except ValueError as exc: return JSONResponse(status_code=422,content={'error':str(exc)})
 
 @app.post('/api/yardage')
