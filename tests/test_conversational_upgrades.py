@@ -229,6 +229,39 @@ class TestConversationalUpgrades(unittest.TestCase):
         self.assertEqual(off_topic.status_code, 200)
         self.assertEqual(off_topic.json()["stopped_reason"], "blocked_by_guardrail")
 
+        # Turn 3: construction follow-up ("button front") stays in planning mode using twill context
+        r3 = run_agent(
+            "button front",
+            provider="deterministic",
+            history=[
+                {"role": "user", "content": "hi how do i make a shirt overlay out of twill"},
+                {"role": "assistant", "content": r1.final_answer},
+                {"role": "user", "content": "a tshirt"},
+                {"role": "assistant", "content": r2.final_answer},
+            ],
+        )
+        self.assertEqual(r3.stopped_reason, "completed")
+        self.assertIn("twill", r3.final_answer.lower())
+        self.assertIn("placket", r3.final_answer.lower())
+
+        # Turn 4: setup follow-up ("what tension and needle should I use?") carries twill across 3 turns
+        r4 = run_agent(
+            "what tension and needle should I use?",
+            provider="deterministic",
+            machine_override="brother_sm3701",
+            history=[
+                {"role": "user", "content": "hi how do i make a shirt overlay out of twill"},
+                {"role": "assistant", "content": r1.final_answer},
+                {"role": "user", "content": "a tshirt"},
+                {"role": "assistant", "content": r2.final_answer},
+                {"role": "user", "content": "button front"},
+                {"role": "assistant", "content": r3.final_answer},
+            ],
+        )
+        self.assertEqual(r4.stopped_reason, "completed")
+        self.assertIn("twill", r4.final_answer.lower())
+        self.assertIsNotNone(r4.dials.get("tension"))
+
     def test_hf_space_gradio_endpoint_routing(self):
         """9. CALIPER_HF_ENDPOINT routes to Gradio /gradio_api/call/chat when Gemini & Ollama are absent."""
         import os

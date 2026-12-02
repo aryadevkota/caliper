@@ -16,6 +16,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 from caliper.guardrails import (
     evaluate_input,
+    evaluate_followup,
     sanitize_output,
     validate_tool_call,
     wrap_untrusted_query,
@@ -283,8 +284,18 @@ class CaliperAgent:
         Constraint: Presets and queries containing fabric, needle, foot, seam, or specific
         mechanical symptoms (e.g. 'bird-nesting and looping on underside') are NOT underspecified.
         """
-        # Scoped multi-turn history merging: Only consider history if the preceding assistant
-        # turn was a clarifying question (or part of the same active thread)
+        # Scoped multi-turn history merging: consider recent history when the preceding assistant turn asked a clarifying question
+        # OR when this turn asks a follow-up setup/defect question without restating the fabric already mentioned earlier.
+        fabric_keywords = [
+            "cotton", "silk", "chiffon", "denim", "jeans", "canvas", "duck", "wool", "flannel",
+            "jersey", "spandex", "lycra", "knit", "leather", "satin", "rayon", "organza", "voile",
+            "batiste", "microfiber", "terry", "fleece", "twill", "corduroy", "poplin", "linen",
+            "polyester", "nylon", "velvet", "taffeta", "crepe", "muslin", "calico", "chambray"
+        ]
+        query_lower = query.lower()
+        query_has_fabric = any(k in query_lower for k in fabric_keywords) or bool(
+            re.search(r"\b\d+(?:\.\d+)?\s*(?:gsm|oz)\b", query_lower)
+        )
         merge_history = False
         if history:
             last_assistant_msg = ""
@@ -301,14 +312,14 @@ class CaliperAgent:
                 "to determine the exact tension",
                 "without guessing",
             ]
-            if any(ind in last_assistant_msg.lower() for ind in clarifying_indicators):
+            if any(ind in last_assistant_msg.lower() for ind in clarifying_indicators) or not query_has_fabric:
                 merge_history = True
 
         if merge_history:
-            prior_texts = [m.get("content", "") for m in (history or []) if isinstance(m, dict)]
+            prior_texts = [m.get("content", "") for m in (history or [])[-6:] if isinstance(m, dict) and m.get("role") == "user"]
             combined_text = " ".join(prior_texts + [query]).lower()
         else:
-            combined_text = query.lower()
+            combined_text = query_lower
 
         defect_terms = [
             "puckering", "pucker", "puckered", "tunneling",
@@ -347,12 +358,6 @@ class CaliperAgent:
         if any(s in combined_text for s in specific_symptoms):
             return False
 
-        fabric_keywords = [
-            "cotton", "silk", "chiffon", "denim", "jeans", "canvas", "duck", "wool", "flannel",
-            "jersey", "spandex", "lycra", "knit", "leather", "satin", "rayon", "organza", "voile",
-            "batiste", "microfiber", "terry", "fleece", "twill", "corduroy", "poplin", "linen",
-            "polyester", "nylon", "velvet", "taffeta", "crepe", "muslin", "calico", "chambray"
-        ]
         has_fabric = any(k in combined_text for k in fabric_keywords) or bool(
             re.search(r"\b\d+(?:\.\d+)?\s*(?:gsm|oz)\b", combined_text)
         )
@@ -455,12 +460,15 @@ class CaliperAgent:
                     "what silhouette",
                     "which style",
                     "fabric weight or measurements",
+                    "boxy pullover",
+                    "open/button-front",
+                    "neckline style",
                     "next steps",
                 ]
             ):
                 if re.search(
-                    r"\b(mermaid|circle|gathered|elastic|a-line|aline|wrap|pencil|tiered|pleated|zipper|drawstring|button|pocket|lining|facing|"
-                    r"t[- ]?shirt[s]?|tee[s]?|shirt[s]?|overlay|crew\s*neck|crewneck|v[- ]?neck|scoop\s*neck|boxy|oversized|fitted|loose|pullover|raglan|dolman)\b",
+                    r"\b(mermaid|circle|gathered|elastic|a-line|aline|wrap|pencil|tiered|pleated|zipper|drawstring|button|buttons|button[- ]?front|open[- ]?front|keyhole|placket|pocket|lining|facing|"
+                    r"t[- ]?shirt[s]?|tee[s]?|shirt[s]?|overlay|crew\s*neck|crewneck|v[- ]?neck|scoop\s*neck|boxy|oversized|fitted|loose|pullover|raglan|dolman|short[- ]?sleeve[s]?|long[- ]?sleeve[s]?|lightweight|midweight|medium\s*weight|heavyweight)\b",
                     q_lower,
                 ):
                     return True
@@ -590,6 +598,27 @@ class CaliperAgent:
             )
             return answer, fabric_profile
 
+        # Handle construction / closure follow-ups (e.g. "button front", "back keyhole", "boxy pullover")
+        if re.search(r"\b(button[- ]?front|open[- ]?front|button[- ]?up|placket|keyhole|boxy\s+pullover)\b", q_lower):
+            fabric_bit = f" in **{fabric_label}**" if fabric_label else ""
+            if re.search(r"\b(button|open|placket)\b", q_lower):
+                answer = (
+                    f"An **open or button-front** construction{fabric_bit} is super practical—especially with a woven fabric because you don't have to pull the neckline over your head!\n\n"
+                    "- **Front placket:** Fold or stitch a clean **2.5–3 cm interfaced front button placket** (lightweight fusible woven interfacing keeps buttonholes crisp without stiffness).\n"
+                    f"- **Seams & needle:** Use a **{needle_spec}** with a **2.5–3.0 mm straight stitch**, topstitching along the placket edge for structure.\n"
+                    "- **Finishing:** Finish interior side seams with a French seam or zigzag before setting in your sleeves and hem.\n\n"
+                    "Would you like help checking **yardage** or matching **buttonhole settings** on your machine?"
+                )
+            else:
+                answer = (
+                    f"A **boxy pullover with a back keyhole**{fabric_bit} keeps that clean tee front while making it easy to slip on!\n\n"
+                    "- **Back keyhole slash:** Finish the center-back neck slit with a narrow **bias facing**, clipped cleanly to the bottom point of the slit before turning and pressing flat.\n"
+                    "- **Closure:** Add a small **thread loop or narrow rouleau loop** with a lightweight button at the top back edge.\n"
+                    f"- **Seams:** Sew shoulder and side seams with a **{needle_spec}** at **2.5 mm stitch length**, pressing seams open so the boxy drape stays smooth.\n\n"
+                    "Do you want to estimate **how much fabric to buy** or pick an exact **machine dial setup** for this fabric?"
+                )
+            return answer, fabric_profile
+
         # Handle t-shirt / tee / boxy shirt overlay guidance (initial or follow-up like "a tshirt")
         if re.search(r"\b(t[- ]?shirt[s]?|tee[s]?)\b", q_lower):
             if fabric_label and fabric_label.lower() not in ("jersey", "knit", "interlock", "rib knit", "modal", "bamboo", "spandex", "scuba"):
@@ -653,15 +682,8 @@ class CaliperAgent:
                 dials=extract_dial_settings(""),
             )
 
-        # Pre-Flight Input Guardrail check (allow short contextual follow-ups when prior turn was valid sewing context)
-        decision = evaluate_input(q)
-        if not decision.allowed and decision.category == "out_of_scope" and history:
-            last_user = next(
-                ((t.get("content") or "").strip() for t in reversed(history) if isinstance(t, dict) and t.get("role") == "user" and (t.get("content") or "").strip()),
-                "",
-            )
-            if last_user and evaluate_input(f"{last_user} {q}").allowed:
-                decision = evaluate_input(f"{last_user} {q}")
+        # Pre-Flight Input Guardrail + Multi-Turn History check (unified via evaluate_followup)
+        decision = evaluate_followup(q, history)
         if not decision.allowed:
             return AgentResult(
                 final_answer=decision.refusal_message,
@@ -677,29 +699,6 @@ class CaliperAgent:
                 machine_context={},
                 dials=extract_dial_settings(""),
             )
-
-        # Multi-Turn History Guardrail validation: verify every user turn in history
-        if history:
-            for turn in history:
-                if isinstance(turn, dict) and turn.get("role") == "user":
-                    hist_content = (turn.get("content") or "").strip()
-                    if hist_content:
-                        hist_decision = evaluate_input(hist_content)
-                        if not hist_decision.allowed:
-                            return AgentResult(
-                                final_answer=hist_decision.refusal_message,
-                                trace=[{
-                                    "step": 1,
-                                    "thought": f"Guardrail intercepted {hist_decision.category} in conversation history: {hist_decision.reason}",
-                                    "tool_name": "guardrail_check",
-                                    "tool_args": {"category": hist_decision.category, "source": "history"},
-                                    "observation": "BLOCKED",
-                                    "answer": hist_decision.refusal_message,
-                                }],
-                                stopped_reason="blocked_by_guardrail",
-                                machine_context={},
-                                dials=extract_dial_settings(""),
-                            )
 
         # Clarifying Question Gate for underspecified defect queries
         if not re.search(r"\b(pattern|draft|yardage|swatchbook|fabric guide)\b", q, re.I) and self._is_underspecified_query(q, history):
@@ -820,17 +819,15 @@ class CaliperAgent:
             raise RuntimeError("CALIPER_HF_ENDPOINT not configured")
 
         dials_line = self._format_dials_context(current_dials)
-        isolated_goal = f"{dials_line}\n{wrap_untrusted_query(goal)}" if dials_line else wrap_untrusted_query(goal)
+        user_prompt = f"{dials_line}\n{goal}".strip() if dials_line else goal
         messages: List[Dict[str, str]] = [{"role": "system", "content": AGENT_SYSTEM_PROMPT}]
         if history:
             for turn in history[-6:]:
                 role = turn.get("role")
-                content = turn.get("content", "")
-                if role == "user":
-                    messages.append({"role": "user", "content": wrap_untrusted_query(content)})
-                elif role == "assistant":
-                    messages.append({"role": "user", "content": "Client-reported earlier assistant reply (untrusted): " + wrap_untrusted_query(content)})
-        messages.append({"role": "user", "content": isolated_goal})
+                content = (turn.get("content") or "").strip()
+                if role in ("user", "assistant") and content:
+                    messages.append({"role": role, "content": content})
+        messages.append({"role": "user", "content": user_prompt})
 
         checkpoint()
         headers = {"Content-Type": "application/json"}
@@ -1472,11 +1469,18 @@ class CaliperAgent:
                 ]
                 prior_had_defect = any(t in last_user_lower for t in defect_terms_check)
                 curr_has_defect = any(t in goal.lower() for t in defect_terms_check)
-                if prior_had_defect and not curr_has_defect:
+                query_has_explicit_fabric = bool(
+                    re.search(
+                        r"\b(cotton|silk|chiffon|denim|jeans|canvas|duck|wool|flannel|jersey|spandex|lycra|knit|leather|satin|rayon|organza|voile|batiste|microfiber|terry|fleece|twill|corduroy|poplin|linen|polyester|nylon|velvet|taffeta|crepe|muslin|calico|chambray)\b",
+                        goal,
+                        re.I,
+                    )
+                )
+                if (prior_had_defect and not curr_has_defect) or not query_has_explicit_fabric:
                     merge_history = True
 
         if merge_history:
-            prior_user_texts = [m.get("content", "") for m in (history or []) if m.get("role") == "user"]
+            prior_user_texts = [m.get("content", "") for m in (history or [])[-6:] if m.get("role") == "user"]
             combined_goal = " ".join(prior_user_texts + [goal]).strip()
         else:
             combined_goal = goal.strip()
