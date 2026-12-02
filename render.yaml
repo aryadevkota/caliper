@@ -15,3 +15,5 @@ services:
         sync: false
       - key: CALIPER_HF_ENDPOINT
         sync: false
+      - key: HF_TOKEN
+        sync: false

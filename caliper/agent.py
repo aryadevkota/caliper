@@ -9,6 +9,7 @@ and structured dial settings extraction for UI knobs.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from dataclasses import asdict, dataclass, field
@@ -38,6 +39,25 @@ from caliper.tools import (
 
 # Maximum loop iterations strictly guarded
 MAX_STEPS: int = 6
+
+logger = logging.getLogger("caliper.agent")
+
+
+def _log_provider_warning(message: str) -> None:
+    logger.warning(message)
+    uvicorn_err = logging.getLogger("uvicorn.error")
+    if uvicorn_err.handlers:
+        uvicorn_err.warning(message)
+
+
+def _normalize_hf_endpoint(raw_endpoint: str) -> str:
+    endpoint = raw_endpoint.strip().rstrip("/")
+    match = re.match(r"^https?://huggingface\.co/spaces/([^/]+)/([^/?#]+)$", endpoint, re.I)
+    if match:
+        owner = re.sub(r"[._]", "-", match.group(1).lower())
+        space = re.sub(r"[._]", "-", match.group(2).lower())
+        return f"https://{owner}-{space}.hf.space"
+    return endpoint
 
 DEFAULT_OLLAMA_MODEL: str = os.environ.get("MODEL", "llama3.1:latest")
 DEFAULT_GEMINI_MODEL: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
@@ -796,7 +816,8 @@ class CaliperAgent:
                 return self._run_hf_space(q, history=history, current_dials=current_dials, machine_override=machine_override)
             except AgentCancelled:
                 raise
-            except Exception:
+            except Exception as exc:
+                _log_provider_warning(f"HF Space inference failed ({type(exc).__name__}: {exc}); falling back to deterministic engine.")
                 checkpoint()
                 return self._offline_after_failure(q, defect_mode, safety_mode, machine_override, "HF Space unavailable", history, current_dials)
 
@@ -847,7 +868,7 @@ class CaliperAgent:
         """Calls a custom Hugging Face Gradio Space (/gradio_api/call/chat) or OpenAI-compatible endpoint."""
         import httpx
 
-        endpoint = os.environ.get("CALIPER_HF_ENDPOINT", "").strip().rstrip("/")
+        endpoint = _normalize_hf_endpoint(os.environ.get("CALIPER_HF_ENDPOINT", ""))
         if not endpoint:
             raise RuntimeError("CALIPER_HF_ENDPOINT not configured")
 
@@ -885,7 +906,7 @@ class CaliperAgent:
                 call_base,
                 json={"data": [json.dumps(messages, ensure_ascii=False)]},
                 headers=headers,
-                timeout=30.0,
+                timeout=45.0,
             )
             if submit.status_code == 404:
                 call_base = f"{endpoint}/call/chat"
@@ -893,7 +914,7 @@ class CaliperAgent:
                     call_base,
                     json={"data": [json.dumps(messages, ensure_ascii=False)]},
                     headers=headers,
-                    timeout=30.0,
+                    timeout=45.0,
                 )
             submit.raise_for_status()
             event_id = submit.json()["event_id"]
@@ -904,16 +925,23 @@ class CaliperAgent:
             )
             stream.raise_for_status()
             last_event = ""
+            error_detail = ""
             for line in stream.text.splitlines():
                 if line.startswith("event:"):
                     last_event = line.split(":", 1)[1].strip()
-                elif line.startswith("data:") and last_event == "complete":
-                    payload = json.loads(line.split(":", 1)[1].strip())
-                    if isinstance(payload, list) and payload:
-                        raw_answer = str(payload[0])
-                        break
+                elif line.startswith("data:"):
+                    data_str = line.split(":", 1)[1].strip()
+                    if last_event == "complete":
+                        payload = json.loads(data_str)
+                        if isinstance(payload, list) and payload:
+                            raw_answer = str(payload[0])
+                            break
+                    elif last_event == "error":
+                        error_detail = data_str
             if last_event == "error" or not raw_answer:
-                raise RuntimeError("HF Space Gradio inference returned no result")
+                raise RuntimeError(
+                    f"HF Space Gradio inference failed (event={last_event!r}, detail={error_detail!r})"
+                )
 
         final_answer = sanitize_output(raw_answer)
         matched_machine = self._find_machine_in_query(goal, machine_override) or {}

@@ -309,6 +309,34 @@ class TestConversationalUpgrades(unittest.TestCase):
             self.assertTrue(mock_post.call_args.args[0].endswith("/gradio_api/call/chat"))
             self.assertTrue(mock_get.call_args.args[0].endswith("/gradio_api/call/chat/evt-123"))
 
+    def test_hf_space_url_normalization_and_error_logging(self):
+        """12. Hub Space URLs normalize to .hf.space and SSE error payloads log clearly on fallback."""
+        import os
+        from unittest.mock import MagicMock, patch
+        from caliper.agent import CaliperAgent
+
+        post_resp = MagicMock()
+        post_resp.json.return_value = {"event_id": "evt-err"}
+        err_resp = MagicMock()
+        err_resp.text = 'event: error\ndata: {"error": "ZeroGPU quota exceeded"}\n'
+
+        agent = CaliperAgent(provider="auto")
+        with (
+            patch.dict(
+                os.environ,
+                {"CALIPER_HF_ENDPOINT": "https://huggingface.co/spaces/aryadevkota/caliperapi", "GEMINI_API_KEY": ""},
+                clear=False,
+            ),
+            patch.object(agent, "_check_ollama_available", return_value=False),
+            patch("httpx.post", return_value=post_resp) as mock_post,
+            patch("httpx.get", return_value=err_resp),
+            self.assertLogs("caliper.agent", level="WARNING") as logs,
+        ):
+            res = agent.run("How do i make a calico skirt?")
+            self.assertEqual(mock_post.call_args.args[0], "https://aryadevkota-caliperapi.hf.space/gradio_api/call/chat")
+            self.assertTrue(res.stopped_reason.startswith("fallback_executed (HF Space unavailable)"))
+            self.assertTrue(any("ZeroGPU quota exceeded" in msg for msg in logs.output))
+
 
 if __name__ == "__main__":
     unittest.main()

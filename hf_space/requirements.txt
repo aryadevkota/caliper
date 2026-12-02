@@ -1,3 +1,7 @@
---extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-llama-cpp-python>=0.2.90
-huggingface_hub>=1.16.0
+torch
+transformers>=4.46.0
+accelerate>=0.34.0
+gguf>=0.10.0
+huggingface_hub>=0.26.0
+sentencepiece
+protobuf
