@@ -46,7 +46,11 @@ def _select_model_source(repo: str, explicit_file: str) -> Optional[str]:
     ggufs = [f for f in files if f.lower().endswith(".gguf")]
     if not ggufs:
         return None
-    return next((f for f in ggufs if "q4_k_m" in f.lower()), ggufs[0])
+    for preferred_quant in ("q5_k_m", "q4_k_m"):
+        match = next((f for f in ggufs if preferred_quant in f.lower()), None)
+        if match:
+            return match
+    return ggufs[0]
 
 
 def _load_model_and_tokenizer() -> Tuple[AutoTokenizer, AutoModelForCausalLM]:
