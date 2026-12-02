@@ -53,7 +53,7 @@ test('five illustrated departments, real fabric reference and original dial laye
   await expect(page.getByText('collect what you create',{exact:true})).toBeVisible();
   await expect(page.getByText('Projects that you create will automatically show up here for you to revisit.',{exact:true})).toBeVisible();
   await expect.poll(()=>page.locator('.projects-bg-pattern-layer.layer-base').evaluate(el=>{const s=getComputedStyle(el);return `${s.opacity}:${s.backgroundImage}`;})).toContain('1:url(');
-  await expect.poll(()=>page.locator('.projects-bg-pattern-layer.layer-base').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('Caliper_Embroidered_Figures_Pattern.png');
+  await expect.poll(()=>page.locator('.projects-bg-pattern-layer.layer-base').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('Caliper_Embroidered_Figures_Pattern_8_Columns.png');
   await visit(page,'Home','#E86A51');
   await expect(page.getByTestId('dial-tension')).toHaveText('4.1');
   await expect(page.locator('.worktable .artifact')).toHaveCount(0);

@@ -130,6 +130,7 @@ const ASSET_FILES: Record<string, string> = {
   'TS-15': 'TS-15_Eclectic_Patchwork.png',
   'AssetsSVGs': 'AssetsSVGs.svg',
   'homeicon': 'homeicon.svg',
+  'sewingmachinepic': 'sewingmachinepic.svg',
 };
 export const asset = (id: string) => `/assets/${ASSET_FILES[id] ?? `${id}.png`}`;
 export const artwork = asset;
