@@ -285,7 +285,6 @@ export function FabricSearch({selected,onSelect,onAsk,busy,onProjects}:{selected
      {items.map(item=><button type="button" key={item.id||item.name} className="fabric-polaroid" aria-pressed={selected?.id?selected.id===item.id:selected?.name.toLowerCase()===item.name.toLowerCase()} aria-label={`Look up ${item.name.toLowerCase()}`} disabled={busy} onClick={()=>onSelect(item)}>
       <strong>{item.name}</strong>
       <FabricThumbnail fabric={item}/>
-      <span className="small">{item.source==='web'?'Online guide':item.id?.startsWith('custom-')?'Custom guide':'Fabric guide'}</span>
      </button>)}
     </div>
     <div className="swatch-accents" aria-hidden="true"><Art id="TS-03"/><Art id="HA-09b"/><Art id="HA-08c"/><Art id="TS-08"/></div>

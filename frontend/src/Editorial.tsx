@@ -128,15 +128,17 @@ const ASSET_FILES: Record<string, string> = {
   'TS-13': 'TS-13_Polka_Dots.png',
   'TS-14': 'TS-14_Woven_Crosshatch.png',
   'TS-15': 'TS-15_Eclectic_Patchwork.png',
+  'AssetsSVGs': 'AssetsSVGs.svg',
+  'homeicon': 'homeicon.svg',
 };
 export const asset = (id: string) => `/assets/${ASSET_FILES[id] ?? `${id}.png`}`;
 export const artwork = asset;
 export function Art({ id, className = '', alt = '', eager = false }: { id: string; className?: string; alt?: string; eager?: boolean }) {
   return <img className={`atelier-art ${className}`} src={asset(id)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />;
 }
-const NAV: readonly [Page, string, string, string][] = [
-  ['assistant', '00', 'Home', 'FD-14'], ['projects', '01', 'Saved Projects', 'FD-06'], ['pattern', '02', 'Pattern Drafter', 'FD-12'],
-  ['yardage', '03', 'Yardage', 'SN-05'], ['fabric', '04', 'Swatchbook', 'EA-06'],
+const NAV: readonly [Page, string, string][] = [
+  ['assistant', 'Home', 'homeicon'], ['projects', 'Saved Projects', 'PE-02-cropped'], ['pattern', 'Pattern Drafter', 'FD-12'],
+  ['yardage', 'Yardage', 'SN-05'], ['fabric', 'Swatchbook', 'EA-06'],
 ];
 export function Rail({ page, navigate, busy, children }: { page: Page; navigate: (p: Page) => void; busy: boolean; children: ReactNode }) {
   return <header className="atelier-rail">
@@ -145,7 +147,7 @@ export function Rail({ page, navigate, busy, children }: { page: Page; navigate:
       <span className="rail-kicker">Your sewing companion</span>
     </button>
     <nav aria-label="Atelier departments" className="rail-nav">
-      {NAV.map(([key, n, label, id]) => <button key={key} className={`rail-item ${page === key ? 'is-current' : ''}`} type="button" aria-current={page === key ? 'page' : undefined} aria-label={label} disabled={busy && page !== key} onClick={() => navigate(key)}><Art id={id} eager /><span className="rail-label"><span className="rail-number" aria-hidden="true">{n}</span>{label}</span></button>)}
+      {NAV.map(([key, label, id]) => <button key={key} className={`rail-item ${page === key ? 'is-current' : ''}`} type="button" aria-current={page === key ? 'page' : undefined} aria-label={label} disabled={busy && page !== key} onClick={() => navigate(key)}><span className={`rail-art-frame${id === 'homeicon' ? ' is-home' : ''}`}><Art id={id} eager /></span><span className="rail-label">{label}</span></button>)}
     </nav>
     <div className="rail-bottom">{children}<p className="handwritten rail-signoff">stitched with care</p></div>
   </header>;
@@ -161,6 +163,7 @@ export function ProjectFolio({ name, machine, proposal, artifacts, dials }: { na
   const pattern = artifacts.find(a => a.kind === 'pattern' || a.kind === 'garment');
   const estimate = artifacts.find(a => a.kind === 'yardage');
   return <section className="project-collage" aria-label="Current sewing context">
+    <Art id="HA-02" className="collage-bg-thread" />
     <div className="project-brief"><Art id="HA-08f" className="folio-clip" /><div className="brief-title"><span className="eyebrow">On the cutting table</span><h3>{name.trim() || 'Your next make'}</h3></div>
       <dl className="folio-facts"><dt>Machine</dt><dd>{machine ? `${machine.brand} ${machine.model_name}` : 'Choose your machine'}</dd>
         {fabric && <><dt>Fabric reference</dt><dd>{fabric.name}</dd></>}
@@ -171,7 +174,7 @@ export function ProjectFolio({ name, machine, proposal, artifacts, dials }: { na
       <p className="small">Try these settings on a scrap of your fabric first.</p>
     </div>
     <div className="fashion-strip" aria-hidden="true"><Art id="TS-08" className="fashion-textile" /><Art id="FD-01" className="fashion-figure" /></div>
-    <div className="scrap-note"><Art id="SN-11" /><span className="handwritten">test on scrap first</span><Art id="HA-02" className="scrap-thread" /></div>
+    <div className="scrap-note"><span className="handwritten">test on scrap first</span></div>
   </section>;
 }
 type ToolPageProps = { page: NonNullable<Task>; busy: boolean; canRun: boolean; status: string; error: string; artifacts: Artifact[]; onRun: RunTool; onAsk: (s: string) => void; onClose: () => void; onStop: () => void; yardageInput: YardageRequest | null; onProjects: (fabric?: FabricArtifact) => void; onFabricSelect: (a: FabricArtifact) => void; };
@@ -201,10 +204,10 @@ export function ToolPage(props: ToolPageProps) {
   const result = selected ? <ArtifactView key={JSON.stringify(selected)} a={selected} onAsk={onAsk} disabled={busy} /> : null;
   if (page === 'fabric') return <FabricSearch selected={selected?.kind === 'fabric' ? selected : undefined} onSelect={props.onFabricSelect} onAsk={onAsk} busy={busy} onProjects={onProjects} />;
   if (page === 'pattern') return <section className="department pattern-page" aria-label="Pattern Drafter workspace">
-    <section className="drafting-sheet"><Trim id="BE-09" /><PageHeading kicker="Make a pattern to your measurements" title="Pattern Drafter"><span className="technical-tag">49 garments · 1.5 cm seams</span></PageHeading>
-      <div className="garment-workspace"><aside className="garment-sidebar"><GarmentForm busy={busy || !canRun} onRun={onRun} selected={selected} /><ToolStatus {...props} /><Art id="FD-05" className="garment-margin-art" /></aside><div className="drafting-board">{result || <div className="draft-empty"><Art id="FD-12" /><h2>Make your own pattern</h2><p>Choose a garment and enter your measurements to see the pieces, cutting instructions and grainlines.</p></div>}</div></div>
+    <section className="drafting-sheet"><Trim id="BE-09" /><PageHeading kicker="Make a pattern to your measurements" title="Pattern Drafter" />
+      <div className="garment-workspace"><aside className="garment-sidebar"><GarmentForm busy={busy || !canRun} onRun={onRun} selected={selected} /><ToolStatus {...props} /></aside><div className="drafting-board">{result || <div className="draft-empty"><Art id="FD-12" /><h2>Make your own pattern</h2><p>Choose a garment and enter your measurements to see the pieces, cutting instructions and grainlines.</p></div>}</div></div>
       {selected && <button className="secondary" type="button" disabled={busy} onClick={() => onProjects()}>Save with a project</button>}
-    </section><details className="legacy-circle"><summary>Circle skirt with custom seam and hem allowances</summary><section className="draft-form-strip">{form}</section></details>
+    </section>
   </section>;
   return <section className="department yardage-page" aria-label="Yardage workspace"><div className="ruler-strip" aria-hidden="true" /><PageHeading kicker="Tailor’s cutting & bolt calculator" title="Yardage"><Art id="HA-04" className="heading-art" /></PageHeading>
     <div className="yardage-upper"><section className="yardage-inputs"><div className="yardage-band"><span className="eyebrow">Piece & bolt measurements</span><Art id="HA-09b" /></div>{form}<ToolStatus {...props} /></section>
@@ -248,12 +251,23 @@ export function ProjectArchive({ projects, machines, activeProject, projectName,
       <div className="projects-bg-pattern-layer layer-base"/>
     </div>
     {pendingFabric && <div className="project-picker-backdrop" aria-hidden="true" onClick={onCancelPending} />}
-    <PageHeading kicker="Personal sewing archive" title="Saved Projects"><button type="button" className="new-project" disabled={busy} onClick={onNew}>+ New Project</button></PageHeading>
+    <header className="department-heading projects-department-heading">
+      <div>
+        <span className="eyebrow projects-kicker">Personal sewing archive</span>
+        <div className="projects-title-swatch">
+          <div className="projects-title-swatch-bg" aria-hidden="true">
+            <img src={asset('AssetsSVGs')} alt="" decoding="async" draggable={false} />
+          </div>
+          <h1>Saved Projects</h1>
+        </div>
+      </div>
+      <button type="button" className="new-project" disabled={busy} onClick={onNew}>+ New Project</button>
+    </header>
     <form className="project-save-strip" onSubmit={e => { e.preventDefault(); onSave(); }}><div><span className="eyebrow">{activeProject ? 'Update active project' : 'Save your sewing work'}</span><label>Project name<input id="archive-project-name" maxLength={80} value={projectName} disabled={busy} required onChange={e => setProjectName(e.target.value)} /></label></div><button type="submit" disabled={busy || !canSave}>Save project</button><p className="small">Save your machine settings, fabric, pattern and yardage together. You can also save from Home. Your folders stay on this device.</p>{message && <p className="small project-message" role="status">{message}</p>}</form>
     <div className="project-archive-layout">
       <article className="featured-folio">
         <div className="folio-showcase">
-          <Art id="PE-08-cropped" className="folio-figures" />
+          <Art id="PE-01-cropped" className="folio-figures" />
           <div className="folio-collage" aria-hidden="true">
             <Art id="SN-13" className="collage-item collage-needlebook" />
             <Art id="PE-07-cropped" className="collage-item collage-instruction" />
@@ -261,7 +275,7 @@ export function ProjectArchive({ projects, machines, activeProject, projectName,
             <Art id="SN-07" className="collage-item collage-thimble" />
           </div>
         </div>
-        {featured ? <><ProjectDetails project={featured} machines={machines} />{actions(featured)}</> : <div className="archive-empty"><span className="eyebrow">Your personal collection</span><h2>Every make begins somewhere.</h2><p>No saved projects yet. Give your current workspace a name above, then save it to keep your conversation, settings and tool results together.</p></div>}
+        {featured ? <><ProjectDetails project={featured} machines={machines} />{actions(featured)}</> : <div className="archive-empty"><span className="eyebrow">Your personal collection</span><h2>Every collection begins somewhere.</h2><p>No saved projects yet. Give your current workspace a name above, then save it to keep your conversation, settings and tool results together.</p></div>}
       </article>
       <aside ref={boardRef} className={`projects-board${pendingFabric ? ' is-picking' : ''}`} aria-label="Your saved project tabs" style={{ '--board-h': `${boardHeight}px` } as CSSProperties}>
         <span className="board-trim board-trim-top" aria-hidden="true" />
