@@ -497,7 +497,7 @@ class CaliperAgent:
             re.search(
                 r"\b(how\s+(?:do|can|would|should)\s+(?:i|you|we)\s+(?:make|sew|stitch|construct|finish|hem|start|alter|tailor)|"
                 r"how\s+to\s+(?:make|sew|stitch|construct|finish|hem)|"
-                r"want\s+to\s+(?:make|sew)|planning\s+(?:to\s+make|a)|tips\s+(?:for|on)\s+(?:making|sewing)|"
+                r"want\s+to\s+(?:make|sew)|planning\s+(?:to\s+make|a)|tips\s+(?:for|on)\s+(?:making|sewing)|advice\s+(?:for|on)\s+(?:me\s+to\s+|making|sewing|how\s+to\s+sew)|"
                 r"steps\s+(?:for|to)|guide\s+(?:for|to)\s+(?:making|sewing)|beginner\s+project)\b",
                 q_lower,
             )
@@ -813,7 +813,14 @@ class CaliperAgent:
 
         elif provider_to_use == "hf_space":
             try:
-                return self._run_hf_space(q, history=history, current_dials=current_dials, machine_override=machine_override)
+                return self._run_hf_space(
+                    q,
+                    defect_mode=defect_mode,
+                    safety_mode=safety_mode,
+                    history=history,
+                    current_dials=current_dials,
+                    machine_override=machine_override,
+                )
             except AgentCancelled:
                 raise
             except Exception as exc:
@@ -858,9 +865,187 @@ class CaliperAgent:
         """Verifies if local Ollama daemon is reachable on localhost:11434."""
         return ollama_available()
 
+    def _ground_hf_space(
+        self,
+        goal: str,
+        history: Optional[List[Dict[str, str]]],
+        current_dials: Optional[Dict[str, Any]],
+        machine_override: Optional[str],
+        defect_mode: bool,
+        safety_mode: bool,
+    ) -> Tuple[str, List[Dict[str, Any]], Dict[str, Any]]:
+        """Grounds HF Space requests with real Swatchbook notes and machine mechanics tools."""
+        trace: List[Dict[str, Any]] = ActivityTrace()
+        notes: List[str] = []
+
+        prior_users = [t.get("content", "") for t in (history or [])[-6:] if t.get("role") == "user"]
+        combined_goal = " ".join(prior_users + [goal]).strip() if prior_users else goal.strip()
+
+        matched_machine = self._find_machine_in_query(combined_goal, machine_override) or {}
+        machine_query_str = (
+            f"{matched_machine['brand']} {matched_machine['model_name']}"
+            if matched_machine
+            else (machine_override or "")
+        )
+
+        # 1. Swatchbook local fabric lookup (prefer current turn mentions, then history)
+        fabric_profile = None
+        try:
+            from caliper.fabric_search import find_local_fabric
+
+            stop_words = {
+                "how", "make", "sew", "sewing", "skirt", "dress", "shirt", "trousers", "pants",
+                "tote", "bag", "what", "with", "any", "advice", "help", "setup", "tapered",
+                "for", "the", "and", "can", "you", "my", "on",
+            }
+            for scope_text in (goal, combined_goal):
+                tokens = re.findall(r"[a-zA-Z-]+", scope_text.lower())
+                for size in (2, 1):
+                    for idx in range(len(tokens) - size + 1):
+                        phrase = " ".join(tokens[idx : idx + size])
+                        if all(w in stop_words or len(w) < 3 for w in phrase.split()):
+                            continue
+                        found = find_local_fabric(phrase)
+                        if found:
+                            fabric_profile = found
+                            break
+                    if fabric_profile:
+                        break
+                if fabric_profile:
+                    break
+        except Exception:
+            fabric_profile = None
+
+        if fabric_profile:
+            trace.append({
+                "step": len(trace) + 1,
+                "thought": f"Look up Swatchbook sewing notes for '{fabric_profile['name']}'.",
+                "tool_name": "lookup_fabric",
+                "tool_args": {"fabric": fabric_profile["name"]},
+                "observation": json.dumps(fabric_profile),
+                "answer": None,
+            })
+            tips = " ".join(fabric_profile.get("sewing_tips") or [fabric_profile.get("notes", "")]).strip()
+            avoid = " ".join(fabric_profile.get("what_to_avoid") or []).strip()
+            uses = ", ".join(fabric_profile.get("best_uses") or []).strip()
+            notes.append(
+                f"Swatchbook Reference for {fabric_profile['name']} "
+                f"(weave: {fabric_profile.get('weave', 'woven')}, "
+                f"recommended needle family: {fabric_profile.get('needle_family', 'Universal')}): "
+                f"{tips}"
+                + (f" Avoid: {avoid}" if avoid else "")
+                + (f" Best uses: {uses}." if uses else "")
+            )
+
+        # 2. Decide whether the query asks for machine setup/defect/safety vs general garment advice
+        is_project = self._is_project_planning_query(
+            goal, defect_mode=defect_mode, safety_mode=safety_mode, history=history
+        )
+        explicit_machine_request = defect_mode or safety_mode or bool(
+            re.search(
+                r"\b(tension|dial|dials|calibrat\w*|settings?|set\s*up|setup|presser\s+foot|"
+                r"stitch\s+length|stitch\s+width|bird[- ]?nesting|looping|skipped\s+stitch\w*|skipping|"
+                r"pucker\w*|broken\s+needle|needle\s+break\w*|jam\w*|deflection|safety|hazard|gsm|oz|%\s*stretch|\d{2,3}/\d{1,2}\s*needle)\b",
+                goal,
+                re.I,
+            )
+        )
+
+        if explicit_machine_request or (not is_project and bool(fabric_profile)):
+            intent = self._parse_intent_parameters(
+                combined_goal,
+                defect_mode=defect_mode,
+                safety_mode=safety_mode,
+                machine_specs=matched_machine or None,
+                current_dials=current_dials,
+            )
+            if fabric_profile and intent["fabric_name"] in ("Standard Cotton / Blend", "") or (
+                fabric_profile and fabric_profile["name"].lower() in combined_goal.lower()
+            ):
+                intent["fabric_name"] = fabric_profile["name"]
+                if fabric_profile.get("weave") == "knit" and intent["stretch_pct"] == 0.0:
+                    intent["stretch_pct"] = 30.0
+
+            if machine_query_str:
+                spec_obs = lookup_sewing_machine_specs(machine_query_str)
+                trace.append({
+                    "step": len(trace) + 1,
+                    "thought": f"Check specifications for '{machine_query_str}'.",
+                    "tool_name": "lookup_sewing_machine_specs",
+                    "tool_args": {"model_query": machine_query_str},
+                    "observation": spec_obs,
+                    "answer": None,
+                })
+
+            if intent["is_defect"]:
+                diag_obs = diagnose_stitch_defect(defect_symptom=combined_goal, machine_query=machine_query_str)
+                trace.append({
+                    "step": len(trace) + 1,
+                    "thought": f"Diagnose stitch issue for '{goal}'.",
+                    "tool_name": "diagnose_stitch_defect",
+                    "tool_args": {"defect_symptom": combined_goal, "machine_query": machine_query_str},
+                    "observation": diag_obs,
+                    "answer": None,
+                })
+                notes.append(f"Verified Defect Tool Output:\n{diag_obs}\nExplain why and guide one scrap test cleanly.")
+            else:
+                cal_obs = calculate_fabric_calibration(
+                    fabric_name=intent["fabric_name"],
+                    gsm_weight=intent["gsm"],
+                    stretch_pct=intent["stretch_pct"],
+                    seam_type=intent["seam_type"],
+                    machine_query=machine_query_str,
+                )
+                trace.append({
+                    "step": len(trace) + 1,
+                    "thought": f"Calculate calibrated setup for '{intent['fabric_name']}'.",
+                    "tool_name": "calculate_fabric_calibration",
+                    "tool_args": {
+                        "fabric_name": intent["fabric_name"],
+                        "gsm_weight": intent["gsm"],
+                        "stretch_pct": intent["stretch_pct"],
+                        "seam_type": intent["seam_type"],
+                        "machine_query": machine_query_str,
+                    },
+                    "observation": cal_obs,
+                    "answer": None,
+                })
+                notes.append(
+                    f"Verified Machine Setup Tool Output (use these exact dial numbers, needle, stitch type, and presser foot instead of guessing):\n{cal_obs}"
+                )
+                if intent["is_safety"] and intent["needle_eu"] is not None:
+                    saf_obs = verify_safety_constraints(
+                        needle_size_eu=intent["needle_eu"],
+                        fabric_gsm=intent["gsm"],
+                        fabric_type=intent["fabric_name"],
+                    )
+                    trace.append({
+                        "step": len(trace) + 1,
+                        "thought": "Verify needle and fabric safety constraints.",
+                        "tool_name": "verify_safety_constraints",
+                        "tool_args": {
+                            "needle_size_eu": intent["needle_eu"],
+                            "fabric_gsm": intent["gsm"],
+                            "fabric_type": intent["fabric_name"],
+                        },
+                        "observation": saf_obs,
+                        "answer": None,
+                    })
+                    notes.append(f"Verified Safety Check:\n{saf_obs}")
+        elif is_project:
+            notes.append(
+                "Response Guidance: The user is asking for sewing, cutting, or garment construction advice (not asking for machine dial numbers). "
+                "Do NOT repeat an earlier dial-settings block. Give helpful, practical, fabric-accurate construction, pressing, seam, and needle tips tailored to their garment, then ask 1 or 2 gentle follow-up questions."
+            )
+
+        context_block = "\n\n".join(notes).strip()
+        return context_block, trace, matched_machine
+
     def _run_hf_space(
         self,
         goal: str,
+        defect_mode: bool = False,
+        safety_mode: bool = False,
         history: Optional[List[Dict[str, str]]] = None,
         current_dials: Optional[Dict[str, Any]] = None,
         machine_override: Optional[str] = None,
@@ -872,8 +1057,18 @@ class CaliperAgent:
         if not endpoint:
             raise RuntimeError("CALIPER_HF_ENDPOINT not configured")
 
+        context_block, trace, matched_machine = self._ground_hf_space(
+            goal=goal,
+            history=history,
+            current_dials=current_dials,
+            machine_override=machine_override,
+            defect_mode=defect_mode,
+            safety_mode=safety_mode,
+        )
+
         dials_line = self._format_dials_context(current_dials)
-        user_prompt = f"{dials_line}\n{goal}".strip() if dials_line else goal
+        prompt_parts = [p for p in (dials_line, f"[Caliper Reference Context]\n{context_block}" if context_block else "", goal) if p]
+        user_prompt = "\n\n".join(prompt_parts)
         messages: List[Dict[str, str]] = [{"role": "system", "content": AGENT_SYSTEM_PROMPT}]
         if history:
             for turn in history[-6:]:
@@ -944,22 +1139,22 @@ class CaliperAgent:
                 )
 
         final_answer = sanitize_output(raw_answer)
-        matched_machine = self._find_machine_in_query(goal, machine_override) or {}
-        trace = [{
-            "step": 1,
+        trace.append({
+            "step": len(trace) + 1,
             "thought": "Generated response from custom Caliper Hugging Face Space model.",
             "tool_name": None,
             "tool_args": None,
             "observation": None,
             "answer": final_answer,
-        }]
+        })
+        dials = extract_dial_settings(trace)
         return AgentResult(
             provider="hf_space",
             final_answer=final_answer,
             trace=trace,
             stopped_reason="completed",
             machine_context=matched_machine,
-            dials=extract_dial_settings(""),
+            dials=dials,
         )
 
     def _find_machine_in_query(self, query: str, override: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -1061,6 +1256,8 @@ class CaliperAgent:
             gsm = 45.0
         elif any(k in q_lower for k in ["denim", "canvas", "duck"]):
             gsm = 450.0
+        elif any(k in q_lower for k in ["corduroy", "tweed", "twill", "flannel", "wool"]):
+            gsm = 300.0
         else:
             gsm = 200.0
 

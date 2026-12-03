@@ -145,6 +145,7 @@ def chat(payload_or_prompt: str) -> str:
             do_sample=True,
             temperature=0.25,
             top_p=0.9,
+            repetition_penalty=1.12,
             pad_token_id=tok.pad_token_id or tok.eos_token_id,
         )
 

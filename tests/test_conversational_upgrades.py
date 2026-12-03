@@ -337,6 +337,46 @@ class TestConversationalUpgrades(unittest.TestCase):
             self.assertTrue(res.stopped_reason.startswith("fallback_executed (HF Space unavailable)"))
             self.assertTrue(any("ZeroGPU quota exceeded" in msg for msg in logs.output))
 
+    def test_hf_space_grounds_tools_without_hijacking_sewing_advice(self):
+        """13. Setup queries ground real tools/dials while garment advice keeps Swatchbook focus without dial suffix."""
+        import json
+        import os
+        from unittest.mock import MagicMock, patch
+        from app import CalibrateRequest, run_calibration
+
+        post_resp = MagicMock()
+        post_resp.json.return_value = {"event_id": "evt-g"}
+        get_resp = MagicMock()
+        get_resp.text = 'event: complete\ndata: ["Use a 90/14 Jeans needle and press corduroy from the wrong side."]\n'
+
+        with (
+            patch.dict(
+                os.environ,
+                {"CALIPER_HF_ENDPOINT": "https://aryadevkota-caliperapi.hf.space", "GEMINI_API_KEY": "", "RENDER": "1"},
+                clear=False,
+            ),
+            patch("caliper.agent.CaliperAgent._check_ollama_available", return_value=False),
+            patch("httpx.post", return_value=post_resp) as mock_post,
+            patch("httpx.get", return_value=get_resp),
+        ):
+            # Setup query -> runs calculate_fabric_calibration and exposes dial proposal
+            res_setup = run_calibration(CalibrateRequest(message="Help me set up Brother SM3701 for corduroy", machine_id="brother_sm3701"))
+            self.assertEqual(res_setup["provider"], "hf_space")
+            self.assertIsNotNone(res_setup["dials"])
+            self.assertAlmostEqual(res_setup["dials"]["tension"], 4.3, places=1)
+            setup_payload = json.loads(mock_post.call_args.kwargs["json"]["data"][0])
+            self.assertIn("Verified Machine Setup Tool Output", setup_payload[-1]["content"])
+
+            # Garment advice query -> preserves clean user message, runs Swatchbook lookup, avoids calibration hijack
+            res_advice = run_calibration(CalibrateRequest(message="Do you have any advice for me to sew the corduroy tapered trousers?", machine_id="brother_sm3701"))
+            self.assertEqual(res_advice["provider"], "hf_space")
+            self.assertIsNone(res_advice["dials"])
+            advice_payload = json.loads(mock_post.call_args.kwargs["json"]["data"][0])
+            last_msg = advice_payload[-1]["content"]
+            self.assertNotIn("on my Brother SM3701", last_msg)
+            self.assertIn("Swatchbook Reference for Corduroy", last_msg)
+            self.assertNotIn("Verified Machine Setup Tool Output", last_msg)
+
 
 if __name__ == "__main__":
     unittest.main()

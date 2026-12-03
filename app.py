@@ -189,9 +189,7 @@ def run_calibration(req: CalibrateRequest):
     if os.getenv('RENDER') and provider=='auto' and not (req.api_key or os.getenv('GEMINI_API_KEY') or os.getenv('CALIPER_HF_ENDPOINT','').strip()):
         provider='deterministic'
     key=(req.api_key or '').strip() or None
-    name=f"{specs['brand']} {specs['model_name']}"
-    suffix=f' on my {name}'
-    goal=query if re.search(r'\b(brother|singer|janome|juki|bernette|baby lock)\b',query,re.I) or len(query)+len(suffix)>MAX_INPUT_LENGTH else query+suffix
+    goal=query
     checkpoint()
     result=run_agent(goal=goal,provider=provider,model=model,max_steps=6,machine_override=specs['machine_id'],api_key=key,history=history,current_dials=current)
     checkpoint()
